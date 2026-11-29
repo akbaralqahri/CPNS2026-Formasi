@@ -44,6 +44,9 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+  <symbol id="i-cmp" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
   <symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
 </svg>
 
@@ -74,6 +77,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="eyebrow" id="heroData">8.060 formasi · 95.543 kebutuhan · 3 jalur seleksi</div>
+    <p class="deadline" id="deadline" hidden></p>
     <h1>Jurusanmu bisa daftar ke <span class="hl">formasi mana saja?</span></h1>
     <p class="lede">Ketik program studi sesuai ijazah. Formasi dari CASN Nasional, Sekolah Rakyat, dan Guru Agama Sekolah Rakyat langsung tersaring, lengkap dengan lokasi, gaji, dan syarat dokumennya.</p>
     <div class="qrow">
@@ -126,7 +130,12 @@
       <div class="qdesc" id="qdesc"></div>
     </div>
     <div class="panel">
-      <div class="ph"><h2>Kebutuhan per instansi</h2><span>klik untuk menyaring</span></div>
+      <div class="ph"><h2 id="barsTitle">Kebutuhan per instansi</h2>
+        <div class="miniseg" id="barsMode" role="group" aria-label="Kelompokkan ringkasan">
+          <button type="button" data-ov="inst" aria-pressed="true">Instansi</button><button type="button" data-ov="prov" aria-pressed="false">Provinsi</button><button type="button" data-ov="ev" aria-pressed="false">Jalur</button>
+        </div>
+      </div>
+      <p class="barshint" id="barsHint">Klik batang untuk menyaring.</p>
       <div class="bars" id="bars"></div>
     </div>
   </section>
@@ -142,6 +151,7 @@
     <select id="jf" aria-label="Jenis formasi"><option value="">Semua jenis formasi</option></select>
     <label class="tg"><input type="checkbox" id="fDis"> Ramah disabilitas</label>
     <label class="tg"><input type="checkbox" id="fBelum" checked> Termasuk lokasi ditentukan instansi</label>
+    <label class="tg"><input type="checkbox" id="fTutup"> Tampilkan yang pendaftarannya sudah ditutup</label>
     <span class="sp"></span>
     <select id="sort" aria-label="Urutkan">
       <option value="kb">Urut: kebutuhan terbanyak</option>
@@ -167,5 +177,14 @@
 </footer>
 
 <dialog id="sheet" aria-label="Detail formasi"></dialog>
+<div class="cmpbar" id="cmpbar" hidden>
+  <div class="wrap">
+    <span id="cmpText"></span>
+    <button type="button" class="cta" id="cmpOpen">Bandingkan</button>
+    <button type="button" class="reset" id="cmpClear">Kosongkan</button>
+  </div>
+</div>
+<dialog id="cmpdlg" class="cmpdlg" aria-labelledby="cmpTitle"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

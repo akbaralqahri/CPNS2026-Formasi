@@ -89,6 +89,8 @@ GET https://api-rekrutmen.bkn.go.id/portal/api/spf
 - Situs SSCASN sendiri menyimpan data ini di browser (IndexedDB) selama 15 menit, lalu menyaring di sisi klien.
 - Endpoint lama 2024 (`api-sscasn.bkn.go.id`) mengembalikan HTTP 403 dan tidak dipakai.
 
+Endpoint kedua (ditemukan saat M2): `GET https://api-rekrutmen.bkn.go.id/portal/api/tahapan` berisi jadwal tiap rekrutmen per instansi (tanggal pendaftaran, pengumuman, SKD, dst.) beserta tautannya. Datanya digabung ke formasi lewat `rekrutmen_id`.
+
 ### 6.2 Cakupan data
 
 | Jalur (`nama_event`) | Baris formasi | Kebutuhan | Pengadaan | Instansi |
@@ -168,11 +170,14 @@ Kebutuhan CASN Nasional per instansi: Kementerian Kehutanan 70.000 · Mahkamah A
 
 ### 7.2 P1 — setelah MVP stabil
 
-- **F6. Ringkasan hasil.** Grafik atau tabel kecil: kebutuhan per instansi, per provinsi, dan per jalur untuk pencarian saat ini.
-- **F7. URL yang bisa dibagikan.** Contoh: `/?jurusan=S-1+AKUNTANSI&prov=jawa-tengah`.
-- **F8. Pencocokan formasi guru.** Hasil pencarian "S-1 Pendidikan Matematika" ikut menampilkan "Guru Matematika" di Sekolah Rakyat, dengan label "dicocokkan dari mapel, cek kualifikasi di pengumuman".
-- **F9. Favorit dan bandingkan.** Simpan di localStorage dan bandingkan 2–4 formasi berdampingan.
-- **F10. Tautan pengumuman instansi.** Tautan PDF pengumuman resmi per instansi, dikurasi manual (13 instansi).
+Status per 29 Nov 2026: **semua P1 selesai (M2)**.
+
+- **F6. Ringkasan hasil** ✅ Grafik kebutuhan yang bisa dialihkan per instansi, per provinsi (hanya lokasi pasti), atau per jalur. Setiap batang adalah pintasan filter.
+- **F7. URL yang bisa dibagikan** ✅ Semua filter tersimpan di URL, mis. `?jurusan=S-1+HUKUM|~akuntansi&prov=73&instansi=kemenhut&urut=gaji`. Tombol "Bagikan pencarian" memakai menu bagikan HP atau menyalin tautan.
+- **F8. Pencocokan formasi guru** ✅ (sejak M1) Label "Dicocokkan dari mapel".
+- **F9. Favorit dan bandingkan** ✅ Simpan (bintang) dan bandingkan 2–4 formasi dalam tabel berdampingan, tersimpan di browser.
+- **F10. Tautan pengumuman instansi** ✅ Tidak perlu dikurasi manual: diambil otomatis dari endpoint jadwal SSCASN (`api/tahapan`). 12 dari 13 instansi punya tautan; Kemenhut tidak mencantumkannya.
+- **Tambahan: status dan jadwal pendaftaran** ✅ Setiap formasi diberi status buka/ditutup/belum dibuka dari jadwal resmi, plus linimasa tahapan seleksi di panel detail. Formasi yang pendaftarannya sudah ditutup disembunyikan secara bawaan (bisa ditampilkan lewat toggle). Banner di atas menampilkan sisa hari pendaftaran.
 
 ### 7.3 P2 — ide lanjutan
 
@@ -338,7 +343,7 @@ Karena pendaftaran sedang berjalan, targetnya dihitung dalam hari, bukan minggu.
 |---|---|---|
 | **M0 — Pipeline data** ✅ | Script ETL, normalisasi jurusan, pemetaan lokasi, output JSON, cron | Selesai 29 Nov 2026 |
 | **M1 — MVP** ✅ | F1–F5, mobile-first, halaman Tentang, deploy GitHub Pages. Saran sinonim jurusan (P1) ikut masuk. | Selesai 29 Nov 2026, menunggu Pages diaktifkan |
-| **M2 — P1** | Ringkasan, URL bisa dibagikan, pencocokan guru, favorit dan bandingkan, tautan pengumuman | Hari 6–10 |
+| **M2 — P1** ✅ | Ringkasan, URL bisa dibagikan, pencocokan guru, favorit dan bandingkan, tautan pengumuman, status dan jadwal pendaftaran | Selesai 29 Nov 2026 |
 | **M3 — Evaluasi** | Lihat metrik dan masukan pengguna, rapikan sinonim dan pemetaan | Berkelanjutan |
 
 ---
@@ -358,7 +363,7 @@ Karena pendaftaran sedang berjalan, targetnya dihitung dalam hari, bukan minggu.
 
 ## 15. Pertanyaan terbuka
 
-1. **Batas akhir pendaftaran CASN 2026** belum dikonfirmasi. Ini menentukan seberapa ketat target rilis M1.
+1. ~~Batas akhir pendaftaran~~ → Terjawab dari `api/tahapan`: CASN Nasional 2026 dibuka 27 Nov – **21 Des 2026**. Sekolah Rakyat (8–14 Jun 2026) dan Guru Agama Sekolah Rakyat (9–15 Okt 2026) sudah ditutup.
 2. **Nama dan domain situs.** Sementara "Cari Formasi" di `akbaralqahri.github.io/CPNS2026-Formasi`. Domain sendiri bisa ditambahkan nanti.
 3. **Analitik.** Hosting sudah diputuskan (GitHub Pages). Analitik belum dipasang: Plausible, Umami, atau tanpa analitik?
 4. ~~Kanal laporan kesalahan data~~ → GitHub Issues di repo proyek (tautan ada di footer dan halaman Tentang).

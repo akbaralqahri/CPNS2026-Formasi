@@ -39,5 +39,19 @@
   "SLTA": 3,
   "SMA": 1,
   "D-I": 1
+ },
+ "pendaftaran": {
+  "Seleksi CASN Guru Agama Sekolah Rakyat 2026": {
+   "mulai": "2026-10-09T08:00:00+07:00",
+   "akhir": "2026-10-15T23:59:00+07:00"
+  },
+  "Seleksi CASN Nasional 2026": {
+   "mulai": "2026-11-27T16:45:00+07:00",
+   "akhir": "2026-12-21T23:59:00+07:00"
+  },
+  "Seleksi CASN Sekolah Rakyat 2026": {
+   "mulai": "2026-06-08T15:00:00+07:00",
+   "akhir": "2026-06-14T23:59:00+07:00"
+  }
  }
 }

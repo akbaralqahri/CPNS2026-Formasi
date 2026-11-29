@@ -91,10 +91,39 @@
   const mqWide = matchMedia("(min-width: 1080px)");
 
   let D, R = [], C = {}, byId = new Map();
-  const st = { chips: [{ type: "text", v: "AKUNTANSI" }], example: true, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", dis: false, belum: true, sort: "kb", shown: PAGE, sel: null, pendAll: false };
-  const saved = new Set();
+  const st = { chips: [{ type: "text", v: "AKUNTANSI" }], example: true, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", dis: false, belum: true, tutup: false, sort: "kb", ov: "inst", shown: PAGE, sel: null, pendAll: false };
+  const saved = new Set(), cmp = new Set();
+  const CMP_MAX = 4;
   try { JSON.parse(localStorage.getItem("cf-saved") || "[]").forEach(x => saved.add(x)); } catch (e) {}
+  try { JSON.parse(localStorage.getItem("cf-cmp") || "[]").slice(0, CMP_MAX).forEach(x => cmp.add(x)); } catch (e) {}
   const persist = () => { try { localStorage.setItem("cf-saved", JSON.stringify([...saved])); } catch (e) {} };
+  const persistCmp = () => { try { localStorage.setItem("cf-cmp", JSON.stringify([...cmp])); } catch (e) {} };
+
+  // ---------- registration status (from SSCASN schedule) ----------
+  const NOW = new Date();
+  const dShort = d => d.toLocaleDateString("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" });
+  const dLong = d => d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+  // whole calendar days left in WIB: 29 Nov -> 21 Des = 22
+  const ymd = d => d.toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+  const daysLeft = b => Math.round((Date.parse(ymd(b)) - Date.parse(ymd(NOW))) / 864e5);
+  function regStatus(rk) {
+    if (!rk || !rk.daftar_akhir) return { s: "?" };
+    const a = rk.daftar_mulai ? new Date(rk.daftar_mulai) : null, b = new Date(rk.daftar_akhir);
+    if (NOW > b) return { s: "tutup", a, b };
+    if (a && NOW < a) return { s: "belum", a, b };
+    return { s: "buka", a, b, sisa: daysLeft(b) };
+  }
+  function statusTag(r) {
+    const x = r.reg;
+    if (x.s === "buka") return `<span class="tag open">${ico("cal")}Buka s.d. ${dShort(x.b)}</span>`;
+    if (x.s === "tutup") return `<span class="tag closed">Pendaftaran ditutup ${dShort(x.b)}</span>`;
+    if (x.s === "belum") return `<span class="tag soon">Dibuka ${dShort(x.a)}</span>`;
+    return "";
+  }
+
+  // ---------- toast ----------
+  let toastT;
+  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600); }
 
   fetch("data/formasi.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(init).catch(e => {
     $("#results").innerHTML = `<div class="empty"><b>Data formasi gagal dimuat</b>${esc(e.message)}. Muat ulang halaman untuk mencoba lagi.</div>`;
@@ -112,8 +141,12 @@
         if (mp) { o.mapel = mp.mapel; o.mapelKw = mp.kata_kunci; }
         else { const m = o.jabName.toUpperCase().match(/.*\bGURU (.+?)( DAN BUDI PEKERTI)?$/); o.mapel = m ? m[1].trim() : ""; o.mapelKw = MAPEL_KW[o.mapel] || [o.mapel]; }
       }
+      o.rk = D.rekrutmen && o.rek >= 0 ? D.rekrutmen[o.rek] : null;
+      o.reg = regStatus(o.rk);
       byId.set(o.id, o); return o;
     });
+    [...cmp].forEach(id => { if (!byId.has(id)) cmp.delete(id); });
+    renderDeadline();
     const d = new Date(D.updated);
     $("#updated").textContent = "diperbarui " + d.toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }) + " WIB";
     $("#heroData").textContent = `${fmt(R.length)} formasi · ${fmt(R.reduce((s, r) => s + r.jumlah, 0))} kebutuhan · ${D.events.length} jalur seleksi · ${D.inst.length} instansi`;
@@ -124,7 +157,8 @@
     $("#prov").insertAdjacentHTML("beforeend", D.provs.map((p, i) => pc[i] ? `<option value="${i}">${esc(p)}</option>` : "").join(""));
     $("#peng").insertAdjacentHTML("beforeend", D.peng.map((p, i) => `<option value="${i}">${esc(p)}</option>`).join(""));
     $("#jf").insertAdjacentHTML("beforeend", D.jf.map((p, i) => `<option value="${i}">${esc(p.charAt(0) + p.slice(1).toLowerCase())}</option>`).join(""));
-    bind(); renderChips(); render();
+    readUrl();
+    bind(); syncControls(); renderChips(); render(); renderCmpBar();
     if (qs.get("open") && R.length) { const c = document.querySelector(".card"); if (c) openSheet(c.dataset.id); }
     if (qs.get("pop")) setPop(true);
     if (qs.get("scroll")) document.querySelector(qs.get("scroll"))?.scrollIntoView();
@@ -170,8 +204,9 @@
     return r.lvl === 4 ? 2 : null;
   }
   function filterAll() {
-    if (st.event === -2) return R.filter(r => saved.has(r.id)).map(r => (r._m = { kind: null }, r._g = 0, r));
+    if (st.event === -2) { C.hiddenClosed = 0; return R.filter(r => saved.has(r.id)).map(r => (r._m = { kind: null }, r._g = 0, r)); }
     const em = eduMatcher(), out = [];
+    let hidden = 0;
     for (const r of R) {
       const m = em ? em(r) : { kind: null };
       if (!m || !jenjangOk(r)) continue;
@@ -181,8 +216,10 @@
       if (st.peng !== "" && r.peng !== +st.peng) continue;
       if (st.jf !== "" && r.jf !== +st.jf) continue;
       const g = locGroup(r); if (g === null) continue;
+      if (!st.tutup && r.reg.s === "tutup") { hidden++; continue; }
       r._m = m; r._g = g; out.push(r);
     }
+    C.hiddenClosed = hidden;
     return out;
   }
 
@@ -204,15 +241,17 @@
     const sorter = { kb: (a, b) => b.jumlah - a.jumlah || b.gmax - a.gmax, gaji: (a, b) => b.gmax - a.gmax || b.jumlah - a.jumlah, az: (a, b) => a.jabName.localeCompare(b.jabName, "id") }[st.sort];
     const groups = [[], [], []]; rows.forEach(r => groups[r._g].push(r)); groups.forEach(g => g.sort(sorter));
     const flat = groups.flat();
-    renderOverview(flat, inEv);
+    renderOverview(flat, inEv, base);
     ["prov", "kab", "peng", "jf"].forEach(k => $("#" + k).classList.toggle("set", st[k] !== ""));
-    const nAct = ["prov", "kab", "peng", "jf"].filter(k => st[k] !== "").length + st.dis + !st.belum;
+    const nAct = ["prov", "kab", "peng", "jf"].filter(k => st[k] !== "").length + st.dis + !st.belum + st.tutup;
     $("#factive").textContent = nAct ? `${nAct} aktif` : "";
+    writeUrl();
+    const closedNote = C.hiddenClosed ? `<p class="footnote closednote">${fmt(C.hiddenClosed)} formasi lain yang cocok tidak ditampilkan karena pendaftarannya sudah ditutup. <button type="button" class="linkbtn" data-showclosed>Tampilkan juga</button></p>` : "";
 
     if (!flat.length) {
-      $("#results").innerHTML = st.event === -2
+      $("#results").innerHTML = (st.event === -2
         ? `<div class="empty"><b>Belum ada formasi tersimpan</b>Tekan ikon bintang di kartu formasi untuk menyimpannya di sini.</div>`
-        : `<div class="empty"><b>Tidak ada formasi yang cocok</b>Coba hapus beberapa filter, atau ketik nama jurusan yang lebih umum.</div>`;
+        : `<div class="empty"><b>Tidak ada formasi yang cocok</b>Coba hapus beberapa filter, atau ketik nama jurusan yang lebih umum.</div>`) + closedNote;
       st.sel = null; renderDetail(); return;
     }
     const pn = st.prov !== "" ? D.provs[+st.prov] : "";
@@ -230,13 +269,14 @@
       budget -= g.length;
     });
     if (flat.length > st.shown) html += `<button type="button" class="more" id="more">Tampilkan ${fmt(Math.min(PAGE, flat.length - st.shown))} formasi lagi <span class="num">(${fmt(st.shown)}/${fmt(flat.length)})</span></button>`;
-    if (st.prov !== "") html += `<p class="footnote">Sebagian formasi lokasinya belum terpetakan di preview ini sehingga tidak ikut saat menyaring provinsi.</p>`;
+    html += closedNote;
+    if (st.prov !== "") html += `<p class="footnote">Sebagian kecil formasi lokasinya belum terpetakan sehingga tidak ikut saat menyaring provinsi.</p>`;
     $("#results").innerHTML = html;
     if (mqWide.matches && (!st.sel || !flat.some(r => r.id === st.sel))) st.sel = flat[0].id;
     markSelected(); renderDetail();
   }
 
-  function renderOverview(flat, inEv) {
+  function renderOverview(flat, inEv, base) {
     const kb = flat.reduce((s, r) => s + r.jumlah, 0);
     const byInst = {}; flat.forEach(r => byInst[r.inst] = (byInst[r.inst] || 0) + r.jumlah);
     $("#fFormasi").textContent = fmt(flat.length);
@@ -252,15 +292,164 @@
     else if (!st.chips.length) desc = "Semua jurusan" + (st.jenjang ? ` · jenjang ${esc($("#jenjang").selectedOptions[0].text)}` : "");
     else desc = "Untuk " + st.chips.map(c => `<b>${esc(c.type === "name" ? D.pnames[c.v] : "“" + c.v.toLowerCase() + "”")}</b>`).join(", ")
       + (st.jenjang ? ` · ${esc($("#jenjang").selectedOptions[0].text)}` : "") + (st.usia ? ` · usia ${st.usia}` : "") + (st.prov !== "" ? ` · ${esc(D.provs[+st.prov])}` : "");
-    $("#qdesc").innerHTML = (st.example ? `<span class="ex">Contoh</span>` : "") + `<span>${desc}</span>`;
-    // bars: kebutuhan per instansi, before the instansi filter so every bar stays clickable
-    const all = {}; inEv.forEach(r => all[r.inst] = (all[r.inst] || 0) + r.jumlah);
+    $("#qdesc").innerHTML = (st.example ? `<span class="ex">Contoh</span>` : "") + `<span class="qd">${desc}</span>`
+      + (st.event === -2 ? "" : `<button type="button" class="sharebtn" data-share>${ico("share")}Bagikan pencarian</button>`);
+
+    // bars (F6): kebutuhan per instansi / provinsi / jalur. Each bar is a filter shortcut.
+    const MODES_OV = {
+      inst: { title: "Kebutuhan per instansi", hint: "Klik batang untuk menyaring instansi.", rows: inEv, key: r => [r.inst],
+              attr: i => `data-inst="${i}" aria-pressed="${st.inst.has(i)}"`, name: i => `${logo(D.inst[i])}<span>${esc(short(D.inst[i]))}</span>`, full: i => D.inst[i], other: "instansi lain" },
+      prov: { title: "Kebutuhan per provinsi", hint: "Hanya formasi yang lokasinya pasti (kab/kota atau provinsi). Klik untuk menyaring.", rows: flat,
+              key: r => (r.lvl <= 1 && r.prov.length === 1 ? r.prov : []),
+              attr: i => `data-prov="${i}" aria-pressed="${st.prov === String(i)}"`, name: i => `<span>${esc(D.provs[i])}</span>`, full: i => D.provs[i], other: "provinsi lain" },
+      ev: { title: "Kebutuhan per jalur", hint: "Klik untuk membuka jalur seleksi itu.", rows: base, key: r => [r.event],
+            attr: i => `data-ev="${i}" aria-pressed="${st.event === i}"`, name: i => `<span>${esc(EV_SHORT[D.events[i]] || D.events[i])}</span>`, full: i => D.events[i], other: "jalur lain" },
+    };
+    const M = MODES_OV[st.ov];
+    $("#barsTitle").textContent = M.title;
+    $("#barsHint").textContent = M.hint;
+    document.querySelectorAll("#barsMode [data-ov]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ov === st.ov)));
+    const all = {}; (st.event === -2 ? flat : M.rows).forEach(r => M.key(r).forEach(k => all[k] = (all[k] || 0) + r.jumlah));
     const ent = Object.entries(all).map(([i, v]) => [+i, v]).sort((a, b) => b[1] - a[1]);
     const top = ent.slice(0, 6), rest = ent.slice(6);
     const max = ent.length ? ent[0][1] : 1;
-    let h = top.map(([i, v]) => `<button type="button" class="bar" data-inst="${i}" aria-pressed="${st.inst.has(i)}" title="${esc(D.inst[i])}: ${fmt(v)} kebutuhan"><span class="n">${logo(D.inst[i])}<span>${esc(short(D.inst[i]))}</span></span><span class="t"><i style="width:${Math.max(0.6, v / max * 100)}%"></i></span><span class="v">${fmt(v)}</span></button>`).join("");
-    if (rest.length) { const rv = rest.reduce((s, [, v]) => s + v, 0); h += `<div class="bar other" title="${rest.length} instansi lain"><span class="n">${rest.length} instansi lain</span><span class="t"><i style="width:${Math.max(0.6, rv / max * 100)}%"></i></span><span class="v">${fmt(rv)}</span></div>`; }
-    $("#bars").innerHTML = h || `<p class="footnote" style="margin:0">Belum ada data untuk pencarian ini.</p>`;
+    let h = top.map(([i, v]) => `<button type="button" class="bar" ${M.attr(i)} title="${esc(M.full(i))}: ${fmt(v)} kebutuhan"><span class="n">${M.name(i)}</span><span class="t"><i style="width:${Math.max(0.6, v / max * 100)}%"></i></span><span class="v">${fmt(v)}</span></button>`).join("");
+    if (rest.length) { const rv = rest.reduce((s, [, v]) => s + v, 0); h += `<div class="bar other" title="${rest.length} ${M.other}"><span class="n">${rest.length} ${M.other}</span><span class="t"><i style="width:${Math.max(0.6, rv / max * 100)}%"></i></span><span class="v">${fmt(rv)}</span></div>`; }
+    $("#bars").innerHTML = h || `<p class="footnote" style="margin:0">Belum ada data untuk ringkasan ini.</p>`;
+  }
+
+  // ---------- deadline banner ----------
+  function renderDeadline() {
+    const el = $("#deadline");
+    const evs = D.events.map((e, i) => {
+      const rks = (D.rekrutmen || []).filter(r => r.event === e);
+      const b = rks.map(r => r.daftar_akhir && new Date(r.daftar_akhir)).filter(Boolean).sort((x, y) => y - x)[0];
+      const a = rks.map(r => r.daftar_mulai && new Date(r.daftar_mulai)).filter(Boolean).sort((x, y) => x - y)[0];
+      return { e, i, a, b };
+    }).filter(x => x.b);
+    if (!evs.length) { el.hidden = true; return; }
+    const open = evs.filter(x => NOW <= x.b && (!x.a || NOW >= x.a));
+    const closed = evs.filter(x => NOW > x.b);
+    let html = "";
+    if (open.length) html += open.map(x => { const sisa = daysLeft(x.b); return `${ico("cal")}<span>Pendaftaran <b>${esc(EV_SHORT[x.e] || x.e)}</b> dibuka sampai <b>${dLong(x.b)}</b> · <span class="${sisa <= 7 ? "urgent" : ""}">${sisa <= 0 ? "hari terakhir" : sisa + " hari lagi"}</span></span>`; }).join("<br>");
+    else html += `${ico("cal")}<span>Saat ini tidak ada jalur yang sedang membuka pendaftaran.</span>`;
+    if (closed.length) html += `<small>Sudah ditutup: ${closed.map(x => `${esc(EV_SHORT[x.e] || x.e)} (${dShort(x.b)})`).join(", ")}. Formasinya disembunyikan secara bawaan.</small>`;
+    el.innerHTML = html; el.hidden = false;
+  }
+
+  // ---------- shareable URL (F7) ----------
+  const evSlug = e => /guru agama/i.test(e) ? "guru-agama" : /sekolah rakyat/i.test(e) ? "sekolah-rakyat" : /nasional/i.test(e) ? "nasional" : e.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const instSlug = i => info(D.inst[i]).logo || String(i);
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    const keys = ["jurusan", "jenjang", "usia", "jalur", "prov", "kab", "instansi", "pengadaan", "formasi", "disabilitas", "tanpalokasi", "tutup", "urut"];
+    if (!keys.some(k => p.has(k))) return;
+    st.example = false;
+    st.chips = [];
+    (p.get("jurusan") || "").split("|").map(s => s.trim()).filter(Boolean).forEach(s => {
+      if (s.startsWith("~")) st.chips.push({ type: "text", v: s.slice(1).toUpperCase() });
+      else { const i = C.pnameUpper.indexOf(s.toUpperCase()); if (i >= 0) st.chips.push({ type: "name", v: i }); else st.chips.push({ type: "text", v: s.toUpperCase() }); }
+    });
+    if (p.get("jenjang")) st.jenjang = p.get("jenjang");
+    const u = parseInt(p.get("usia"), 10); if (u >= 15 && u <= 70) st.usia = u;
+    const j = p.get("jalur");
+    if (j === "tersimpan") st.event = -2; else if (j) { const i = D.events.findIndex(e => evSlug(e) === j); if (i >= 0) st.event = i; }
+    if (p.get("prov")) { const i = (D.prov_kode || []).indexOf(p.get("prov")); if (i >= 0) st.prov = String(i); }
+    if (p.get("kab") && st.prov !== "") { const i = D.kabs.indexOf(p.get("kab")); if (i >= 0) st.kab = String(i); }
+    (p.get("instansi") || "").split(",").filter(Boolean).forEach(s => { const i = D.inst.findIndex((n, k) => instSlug(k) === s); if (i >= 0) st.inst.add(i); });
+    if (p.get("pengadaan")) { const i = D.peng.indexOf(p.get("pengadaan")); if (i >= 0) st.peng = String(i); }
+    if (p.get("formasi")) { const i = D.jf.indexOf(p.get("formasi").toUpperCase()); if (i >= 0) st.jf = String(i); }
+    st.dis = p.get("disabilitas") === "1";
+    st.belum = p.get("tanpalokasi") !== "0";
+    st.tutup = p.get("tutup") === "1";
+    if (["gaji", "az"].includes(p.get("urut"))) st.sort = p.get("urut");
+  }
+  function buildQuery() {
+    if (st.example && st.event === -1 && st.prov === "" && !st.inst.size && !st.jenjang && !st.usia && st.peng === "" && st.jf === "" && !st.dis && st.belum && !st.tutup && st.sort === "kb") return "";
+    const p = new URLSearchParams();
+    if (st.chips.length) p.set("jurusan", st.chips.map(c => c.type === "name" ? D.pnames[c.v] : "~" + c.v.toLowerCase()).join("|"));
+    if (st.jenjang) p.set("jenjang", st.jenjang);
+    if (st.usia) p.set("usia", st.usia);
+    if (st.event === -2) p.set("jalur", "tersimpan"); else if (st.event >= 0) p.set("jalur", evSlug(D.events[st.event]));
+    if (st.prov !== "") p.set("prov", D.prov_kode ? D.prov_kode[+st.prov] : st.prov);
+    if (st.kab !== "") p.set("kab", D.kabs[+st.kab]);
+    if (st.inst.size) p.set("instansi", [...st.inst].map(instSlug).join(","));
+    if (st.peng !== "") p.set("pengadaan", D.peng[+st.peng]);
+    if (st.jf !== "") p.set("formasi", D.jf[+st.jf].toLowerCase());
+    if (st.dis) p.set("disabilitas", "1");
+    if (!st.belum) p.set("tanpalokasi", "0");
+    if (st.tutup) p.set("tutup", "1");
+    if (st.sort !== "kb") p.set("urut", st.sort);
+    return p.toString();
+  }
+  function writeUrl() {
+    const q = buildQuery();
+    const url = location.pathname + (q ? "?" + q : "") + location.hash;
+    if (url !== location.pathname + location.search + location.hash) { try { history.replaceState(null, "", url); } catch (e) {} }
+  }
+  function syncControls() {
+    $("#jenjang").value = st.jenjang;
+    $("#usia").value = st.usia || "";
+    $("#prov").value = st.prov;
+    $("#peng").value = st.peng;
+    $("#jf").value = st.jf;
+    $("#sort").value = st.sort;
+    $("#fDis").checked = st.dis;
+    $("#fBelum").checked = st.belum;
+    $("#fTutup").checked = st.tutup;
+  }
+  async function share() {
+    writeUrl();
+    const url = location.href;
+    const title = "Cari Formasi CASN 2026";
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ title, text: "Formasi CASN 2026 yang cocok dengan pencarianku", url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(url); toast("Tautan pencarian disalin"); }
+    catch (e) { prompt("Salin tautan ini:", url); }
+  }
+
+  // ---------- compare (F9) ----------
+  function toggleCmp(id) {
+    if (cmp.has(id)) cmp.delete(id);
+    else if (cmp.size >= CMP_MAX) { toast(`Maksimal ${CMP_MAX} formasi untuk dibandingkan`); return; }
+    else cmp.add(id);
+    persistCmp();
+    document.querySelectorAll(`[data-cmp="${id}"]`).forEach(b => b.setAttribute("aria-pressed", String(cmp.has(id))));
+    renderCmpBar();
+  }
+  function renderCmpBar() {
+    const bar = $("#cmpbar");
+    bar.hidden = cmp.size === 0;
+    document.body.classList.toggle("has-cmpbar", cmp.size > 0);
+    $("#cmpText").innerHTML = `<b>${cmp.size}</b> formasi dipilih untuk dibandingkan${cmp.size < 2 ? " · pilih minimal 2" : ""}`;
+    $("#cmpOpen").disabled = cmp.size < 2;
+  }
+  function openCmp() {
+    const items = [...cmp].map(id => byId.get(id)).filter(Boolean);
+    if (items.length < 2) return;
+    const rowsDef = [
+      ["Jalur", r => esc(EV_SHORT[D.events[r.event]] || D.events[r.event])],
+      ["Pendaftaran", r => statusTag(r) || "–"],
+      ["Pengadaan", r => esc(D.peng[r.peng])],
+      ["Lokasi", r => `<span class="lvl l${r.lvl}">${LVL[r.lvl]}</span> ${esc(locTxt(r))}`],
+      ["Kebutuhan", r => `<b class="num">${fmt(r.jumlah)}</b>`],
+      ["Penghasilan / bulan", r => gajiTxt(r, true) || "Tidak dicantumkan"],
+      ["Batas usia", r => `${r.umin}–${r.umax} tahun`],
+      ["Jenjang", r => esc(r.grp >= 0 ? D.grps[r.grp].replace(/\s*\|\s*/g, " · ") : "Lihat pengumuman")],
+      ["Jenis formasi", r => esc(D.jf[r.jf].charAt(0) + D.jf[r.jf].slice(1).toLowerCase())],
+      ["Jurusan diterima", r => { const n = D.psets[r.pset].length; return n ? `${n} nama pendidikan` : (r.isGuru ? `Sesuai mapel ${esc((r.mapel || "").toLowerCase())}` : "Tidak dicantumkan"); }],
+      ["Dokumen wajib", r => `${(D.rsets[r.req] || []).filter(x => x[1]).length} dokumen`],
+      ["Butuh STR", r => r.str ? "Ya" : "Tidak"],
+      ["Ramah disabilitas", r => r.dis ? "Ya" : "Tidak"],
+      ["Pengumuman", r => r.rk && r.rk.link_pengumuman ? `<a href="${esc(r.rk.link_pengumuman)}" target="_blank" rel="noopener">Buka ${ico("ext")}</a>` : "–"],
+    ];
+    const head = items.map(r => `<th scope="col"><div class="cmph">${logo(r.instName)}<div><b>${esc(r.jabName)}</b><small>${esc(short(r.instName))}</small></div><button type="button" class="x" data-uncmp="${r.id}" aria-label="Keluarkan dari perbandingan">${ico("x")}</button></div></th>`).join("");
+    const body = rowsDef.map(([label, f]) => `<tr><th scope="row">${label}</th>${items.map(r => `<td>${f(r)}</td>`).join("")}</tr>`).join("");
+    const dlg = $("#cmpdlg");
+    dlg.innerHTML = `<div class="detail cmpwrap"><div class="d-h cmp-h"><div><h2 id="cmpTitle">Bandingkan formasi</h2><p>${items.length} formasi berdampingan</p></div><span></span><div class="acts"><button type="button" class="x" data-close aria-label="Tutup">${ico("x")}</button></div></div>
+      <div class="d-b"><div class="cmpscroll"><table class="cmptable"><thead><tr><th scope="col" class="corner"></th>${head}</tr></thead><tbody>${body}</tbody></table></div></div></div>`;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
   function gajiTxt(r, long) {
@@ -272,6 +461,7 @@
   function card(r) {
     const jf = D.jf[r.jf], g = gajiTxt(r);
     const tags = [];
+    const stTag = statusTag(r); if (stTag) tags.push(stTag);
     if (r._m.kind === "jurusan") tags.push(`<span class="tag match">Cocok: ${esc(r._m.label)}</span>`);
     if (r._m.kind === "mapel") tags.push(`<span class="tag mapel">Dicocokkan dari mapel</span>`);
     tags.push(`<span class="tag">${esc(EV_SHORT[D.events[r.event]])}</span>`, `<span class="tag">${esc(D.peng[r.peng])}</span>`);
@@ -282,7 +472,7 @@
       <div><h3>${esc(r.jabName)}</h3><div class="sub">${esc(r.instName)}</div></div>
       <div class="loc">${ico("pin")}<span><span class="lvl l${r.lvl}">${LVL[r.lvl]}</span> ${esc(locTxt(r))}</span></div>
       <div class="fig2"><b>${fmt(r.jumlah)}</b><small>kebutuhan</small><span class="g ${g ? "" : "na"}">${g ? "Rp" + g : "Gaji tidak dicantumkan"}</span></div>
-      <div class="tags">${tags.join("")}<button type="button" class="star" data-star="${r.id}" aria-pressed="${saved.has(r.id)}" aria-label="${saved.has(r.id) ? "Hapus dari tersimpan" : "Simpan formasi"}">${ico("star")}<span>${saved.has(r.id) ? "Tersimpan" : "Simpan"}</span></button></div>
+      <div class="tags">${tags.join("")}<span class="acts2"><button type="button" class="cmpbtn" data-cmp="${r.id}" aria-pressed="${cmp.has(r.id)}" aria-label="Bandingkan formasi ini">${ico("cmp")}<span>Bandingkan</span></button><button type="button" class="star" data-star="${r.id}" aria-pressed="${saved.has(r.id)}" aria-label="${saved.has(r.id) ? "Hapus dari tersimpan" : "Simpan formasi"}">${ico("star")}<span>${saved.has(r.id) ? "Tersimpan" : "Simpan"}</span></button></span></div>
     </article>`;
   }
   function markSelected() {
@@ -325,9 +515,27 @@
         ${r.job >= 0 ? `<div class="sec"><h3>Uraian tugas</h3><p>${esc(D.jobs[r.job])}</p></div>` : ""}
         <div class="sec"><h3>Dokumen yang diunggah</h3><ol class="reqs">${reqs || "<li>Lihat pengumuman instansi</li>"}</ol></div>
         ${r.str || r.dis ? `<div class="sec"><h3>Keterangan</h3>${r.str ? "<p>Wajib memiliki STR (Surat Tanda Registrasi).</p>" : ""}${r.dis ? "<p>Dapat dilamar penyandang disabilitas.</p>" : ""}</div>` : ""}
+        ${jadwalHTML(r)}
       </div>
       <div class="d-f"><small>Syarat khusus seperti IPK dan akreditasi ada di pengumuman resmi instansi.</small>
-        <a class="cta" href="${SSCASN}" target="_blank" rel="noopener">Daftar di SSCASN ${ico("ext")}</a></div>`;
+        <span class="ctas">${r.rk && r.rk.link_pengumuman ? `<a class="cta ghost" href="${esc(r.rk.link_pengumuman)}" target="_blank" rel="noopener">Pengumuman ${ico("ext")}</a>` : ""}
+        <a class="cta" href="${SSCASN}" target="_blank" rel="noopener">${r.reg.s === "tutup" ? "Lihat di SSCASN" : "Daftar di SSCASN"} ${ico("ext")}</a></span></div>`;
+  }
+  function jadwalHTML(r) {
+    const rk = r.rk;
+    if (!rk) return "";
+    const x = r.reg;
+    const head = x.s === "buka" ? `<p class="regline open">${ico("cal")}Pendaftaran dibuka sampai <b>${dLong(x.b)}</b> · ${x.sisa <= 0 ? "hari terakhir" : x.sisa + " hari lagi"}</p>`
+      : x.s === "tutup" ? `<p class="regline closed">${ico("cal")}Pendaftaran sudah ditutup pada ${dLong(x.b)}.</p>`
+      : x.s === "belum" ? `<p class="regline soon">${ico("cal")}Pendaftaran dibuka ${dLong(x.a)} sampai ${dLong(x.b)}.</p>` : "";
+    const items = (rk.tahapan || []).filter(t => t[1] || t[2]).map(([nama, a, b, link]) => {
+      const A = a ? new Date(a) : null, B = b ? new Date(b) : null;
+      const cls = B && NOW > B ? "past" : A && NOW >= A ? "now" : "";
+      const span = A && B && dShort(A) !== dShort(B) ? `${dShort(A)} – ${dShort(B)}` : dShort(B || A);
+      return `<li class="${cls}"><span class="tn">${esc(nama)}${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener" aria-label="Tautan ${esc(nama)}">${ico("ext")}</a>` : ""}</span><span class="td">${span}</span></li>`;
+    }).join("");
+    return `<div class="sec"><h3>Jadwal seleksi ${esc(short(r.instName))}</h3>${head}${items ? `<ol class="timeline">${items}</ol>` : ""}
+      ${rk.link_pengumuman ? `<p><a href="${esc(rk.link_pengumuman)}" target="_blank" rel="noopener">Baca pengumuman resmi ${esc(short(r.instName))} ${ico("ext")}</a></p>` : `<p class="hint">Tautan pengumuman tidak dicantumkan di SSCASN. Cari di situs resmi instansi.</p>`}</div>`;
   }
   function renderDetail() {
     const el = $("#detail");
@@ -426,7 +634,24 @@
     $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-ev]"); if (b) { st.event = +b.dataset.ev; st.sel = null; rerender(); } });
     const instToggle = e => { const b = e.target.closest("[data-inst]"); if (!b || b.disabled) return; const i = +b.dataset.inst; st.inst.has(i) ? st.inst.delete(i) : st.inst.add(i); st.sel = null; rerender(); };
     $("#insts").addEventListener("click", instToggle);
-    $("#bars").addEventListener("click", instToggle);
+    $("#bars").addEventListener("click", e => {
+      const pv = e.target.closest("[data-prov]");
+      if (pv) { st.prov = st.prov === pv.dataset.prov ? "" : pv.dataset.prov; st.kab = ""; $("#prov").value = st.prov; st.sel = null; rerender(); return; }
+      const ev = e.target.closest("[data-ev]");
+      if (ev) { st.event = st.event === +ev.dataset.ev ? -1 : +ev.dataset.ev; st.sel = null; rerender(); return; }
+      instToggle(e);
+    });
+    $("#barsMode").addEventListener("click", e => { const b = e.target.closest("[data-ov]"); if (b) { st.ov = b.dataset.ov; render(); } });
+    $("#qdesc").addEventListener("click", e => { if (e.target.closest("[data-share]")) share(); });
+    $("#fTutup").addEventListener("change", e => { st.tutup = e.target.checked; rerender(); });
+    $("#cmpOpen").addEventListener("click", openCmp);
+    $("#cmpClear").addEventListener("click", () => { cmp.clear(); persistCmp(); document.querySelectorAll("[data-cmp]").forEach(b => b.setAttribute("aria-pressed", "false")); renderCmpBar(); });
+    $("#cmpdlg").addEventListener("click", e => {
+      const dlg = $("#cmpdlg");
+      const u = e.target.closest("[data-uncmp]");
+      if (u) { toggleCmp(u.dataset.uncmp); if (cmp.size >= 2) openCmp(); else dlg.close ? dlg.close() : dlg.removeAttribute("open"); return; }
+      if (e.target.closest("[data-close]") || e.target === dlg) dlg.close ? dlg.close() : dlg.removeAttribute("open");
+    });
     $("#savedTop").addEventListener("click", () => { st.event = -2; st.sel = null; rerender(); $("#tabs").scrollIntoView({ behavior: "smooth", block: "start" }); });
     $("#prov").addEventListener("change", e => { st.prov = e.target.value; st.kab = ""; st.sel = null; rerender(); });
     $("#kab").addEventListener("change", e => { st.kab = e.target.value; st.sel = null; rerender(); });
@@ -436,11 +661,13 @@
     $("#fBelum").addEventListener("change", e => { st.belum = e.target.checked; rerender(); });
     $("#sort").addEventListener("change", e => { st.sort = e.target.value; render(); });
     $("#reset").addEventListener("click", () => {
-      Object.assign(st, { prov: "", kab: "", peng: "", jf: "", dis: false, belum: true, sel: null });
-      st.inst.clear(); ["prov", "peng", "jf"].forEach(k => $("#" + k).value = ""); $("#fDis").checked = false; $("#fBelum").checked = true; rerender();
+      Object.assign(st, { prov: "", kab: "", peng: "", jf: "", dis: false, belum: true, tutup: false, sel: null });
+      st.inst.clear(); syncControls(); rerender();
     });
     $("#results").addEventListener("click", e => {
       if (e.target.closest("#more")) { st.shown += PAGE; render(); return; }
+      if (e.target.closest("[data-showclosed]")) { st.tutup = true; $("#fTutup").checked = true; rerender(); return; }
+      const cb = e.target.closest("[data-cmp]"); if (cb) { toggleCmp(cb.dataset.cmp); return; }
       const s = e.target.closest("[data-star]"); if (s) { toggleSave(s.dataset.star); return; }
       const c = e.target.closest(".card"); if (!c) return;
       if (mqWide.matches) { st.sel = c.dataset.id; st.pendAll = false; markSelected(); renderDetail(); }

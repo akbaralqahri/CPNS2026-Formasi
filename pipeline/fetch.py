@@ -24,9 +24,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 URL = "https://api-rekrutmen.bkn.go.id/portal/api/spf"
+TAHAPAN_URL = "https://api-rekrutmen.bkn.go.id/portal/api/tahapan"  # jadwal + tautan pengumuman per instansi
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 LATEST = RAW / "latest.json.gz"
+TAHAPAN = RAW / "tahapan.json"
 STATE = RAW / "latest.meta.json"
 ARCHIVE = RAW / "arsip"
 WIB = timezone(timedelta(hours=7))
@@ -39,11 +41,11 @@ class ValidationError(Exception):
     pass
 
 
-def download(retries: int = 3, timeout: int = 90) -> bytes:
+def download(url: str = URL, retries: int = 3, timeout: int = 90) -> bytes:
     last = None
     for attempt in range(1, retries + 1):
         try:
-            req = urllib.request.Request(URL, headers={"User-Agent": USER_AGENT, "Accept": "application/json", "Accept-Encoding": "gzip"})
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json", "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 body = r.read()
                 if r.headers.get("Content-Encoding") == "gzip":
@@ -77,6 +79,22 @@ def validate(payload: dict, previous_rows: int | None) -> list[dict]:
     return rows
 
 
+def fetch_tahapan() -> str:
+    """Schedule + announcement links per recruitment. Optional: a failure keeps the previous file."""
+    try:
+        payload = json.loads(download(TAHAPAN_URL, retries=2, timeout=60))
+        data = payload.get("data")
+        if payload.get("error") is not False or not isinstance(data, list) or not data:
+            raise ValidationError("respons tahapan tidak dikenal")
+        if any("rekrutmen_id" not in d or not isinstance(d.get("rekrutmen_tahapan"), list) for d in data):
+            raise ValidationError("field rekrutmen_id / rekrutmen_tahapan hilang")
+    except Exception as e:
+        return f"jadwal tidak diperbarui ({e}); data jadwal lama tetap dipakai"
+    RAW.mkdir(parents=True, exist_ok=True)
+    TAHAPAN.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
+    return f"jadwal: {len(data)} rekrutmen"
+
+
 def save(body: bytes, rows: list[dict]) -> bool:
     """Write latest + an archive copy when content changed. Returns True if data changed."""
     RAW.mkdir(parents=True, exist_ok=True)
@@ -105,6 +123,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--file", help="pakai file JSON lokal, bukan mengunduh")
     args = ap.parse_args()
+    if not args.file:
+        print(fetch_tahapan())  # independent of the formasi download below
     try:
         body = Path(args.file).read_bytes() if args.file else download()
     except Exception as e:

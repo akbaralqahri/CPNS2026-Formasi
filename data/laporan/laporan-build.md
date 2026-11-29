@@ -12,6 +12,26 @@
 | Seleksi CASN Nasional 2026 | 6.048 | 87.032 |
 | Seleksi CASN Sekolah Rakyat 2026 | 1.754 | 8.180 |
 
+## Jadwal pendaftaran per instansi
+
+| Jalur | Instansi | Pendaftaran | Tautan pengumuman |
+|---|---|---|---|
+| Seleksi CASN Guru Agama Sekolah Rakyat 2026 | Kementerian Sosial | 2026-10-09 s.d. 2026-10-15 | https://bit.ly/3TJNXvM |
+| Seleksi CASN Nasional 2026 | Badan Gizi Nasional | 2026-11-27 s.d. 2026-12-21 | https://www.bgn.go.id/news/pengumuman/pengumuman-seleksi-cpns-badan-gizi-nasional-tahun-anggaran-2026 |
+| Seleksi CASN Nasional 2026 | Badan Pemeriksa Keuangan | 2026-11-27 s.d. 2026-12-21 | https://rekrutmen-asn.bpk.go.id/ |
+| Seleksi CASN Nasional 2026 | Badan Pengawasan Keuangan dan Pembangunan | 2026-11-27 s.d. 2026-12-21 | https://rekrutmen.bpkp.go.id |
+| Seleksi CASN Nasional 2026 | Badan Siber dan Sandi Negara | 2026-11-27 s.d. 2026-12-21 | https://www.bssn.go.id/cpns-bssn-2026/ |
+| Seleksi CASN Nasional 2026 | Kejaksaan Republik Indonesia | 2026-11-27 s.d. 2026-12-21 | https://rekrutmen.kejaksaan.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Hak Asasi Manusia | 2026-11-27 s.d. 2026-12-21 | https://s.kemenham.go.id/seleksi-cpns-2026 |
+| Seleksi CASN Nasional 2026 | Kementerian Hukum | 2026-11-27 s.d. 2026-12-21 | https://casn.kemenkum.go.id/download/1 |
+| Seleksi CASN Nasional 2026 | Kementerian Kehutanan | 2026-11-27 s.d. 2026-12-21 | - |
+| Seleksi CASN Nasional 2026 | Kementerian Kelautan dan Perikanan | 2026-11-27 s.d. 2026-12-21 | https://sdmao.kkp.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Koperasi | 2026-11-27 s.d. 2026-12-21 | https://kop.go.id/pengumuman-cpns2026 |
+| Seleksi CASN Nasional 2026 | Kepolisian Negara | 2026-11-27 s.d. 2026-12-21 | https://drive.google.com/drive/folders/1yAzAmppXB4_e5RJSfW8aWE8ih-iSUCFO?usp=sharing |
+| Seleksi CASN Nasional 2026 | Mahkamah Agung RI | 2026-11-27 s.d. 2026-12-21 | https://www.mahkamahagung.go.id/media/15383 |
+| Seleksi CASN Sekolah Rakyat 2026 | Kementerian Sosial | 2026-06-08 s.d. 2026-06-14 | https://s.kemensos.go.id/1dt6 |
+| Seleksi CASN Sekolah Rakyat 2026 | Kementerian Sosial | 2026-06-08 s.d. 2026-06-14 | https://s.kemensos.go.id/1e6o |
+
 ## Cakupan lokasi (berdasarkan kebutuhan)
 
 | Tingkat lokasi | Baris | Kebutuhan | Porsi |

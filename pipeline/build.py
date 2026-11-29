@@ -24,18 +24,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jurusan import Mapel, jenjang_of, load_sinonim, nice_jabatan, split_pendidikan  # noqa: E402
+from jadwal import parse_rekrutmen  # noqa: E402
 from lokasi import LEVELS, Locator  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "latest.json.gz"
 STATE = ROOT / "data" / "raw" / "latest.meta.json"
+TAHAPAN = ROOT / "data" / "raw" / "tahapan.json"
 OUT = ROOT / "public" / "data"
 REPORT = ROOT / "data" / "laporan" / "laporan-build.md"
 PREVIEW = ROOT / "preview" / "data.json"
 KAMUS = Path(__file__).resolve().parent / "kamus"
 WIB = timezone(timedelta(hours=7))
 COLS = ["event", "peng", "inst", "jab", "jf", "lok", "jumlah", "gmin", "gmax", "umin", "umax", "pset", "job", "str", "dis",
-        "req", "grp", "lvl", "prov", "kab", "label", "id"]
+        "req", "grp", "lvl", "prov", "kab", "label", "id", "rek"]
 
 
 class Table:
@@ -67,12 +69,30 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
     prov_idx = {c: i for i, c in enumerate(prov_codes)}
 
     T = {k: Table() for k in ["events", "peng", "inst", "jab", "jf", "lok", "labels", "pnames", "jobs", "reqs", "grps", "kabs"]}
+    jadwal = {}
+    if TAHAPAN.exists():
+        for e in json.loads(TAHAPAN.read_text(encoding="utf-8")):
+            r = parse_rekrutmen(e)
+            if r["id"]:
+                jadwal[r["id"]] = r
+    rek_table, rekrutmen = Table(), []
     psets, pset_idx = [], {}
     rsets, rset_idx = [], {}
     out_rows = []
     jab_mapel = {}
     stats = {"level": Counter(), "level_kb": Counter(), "sumber": Counter(), "unmapped": Counter(), "pppk_unresolved": Counter(),
              "inst_level": defaultdict(Counter), "events": Counter(), "events_kb": Counter()}
+
+    stats["tanpa_jadwal"] = Counter()
+
+    def rek_index(rid):
+        if not rid or rid not in jadwal:
+            stats["tanpa_jadwal"][rid or "(kosong)"] += 1
+            return -1
+        i = rek_table(rid)
+        if i == len(rekrutmen):
+            rekrutmen.append(jadwal[rid])
+        return i
 
     for x in rows:
         names = tuple(sorted({T["pnames"](n) for n in split_pendidikan(x.get("nama_pendidikan"))}))
@@ -100,6 +120,7 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
             pset_idx[names], T["jobs"](x.get("jobdesc")), 1 if str(x.get("is_butuh_str")) == "1" else 0,
             1 if str(x.get("is_disabilitas")) == "1" else 0, rset_idx[req], T["grps"](x.get("group_pendidikan")),
             LEVELS.index(L.level), [prov_idx[p] for p in L.prov], kab_i, T["labels"](L.label), x["id"],
+            rek_index(x.get("rekrutmen_id")),
         ])
         kb = x["jumlah"]
         stats["level"][L.level] += 1
@@ -132,8 +153,12 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
         "provs": [loc.prov[c] for c in prov_codes], "prov_kode": prov_codes,
         "instansi_info": {n: instansi_kamus.get(n, {}) for n in T["inst"].items},
         "mapel": {str(k): v for k, v in sorted(jab_mapel.items())},
+        "rekrutmen": rekrutmen,
         "rows": out_rows,
     }
+    daftar = defaultdict(list)
+    for r in rekrutmen:
+        daftar[r["event"]].append(r)
     meta = {
         "updated": updated,
         "berubah_terakhir": state.get("berubah_terakhir"),
@@ -145,8 +170,11 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
         "nama_pendidikan": len(T["pnames"].items),
         "lokasi_level_kebutuhan": {lv: stats["level_kb"][lv] for lv in LEVELS},
         "jenjang_pendidikan": dict(jenjang.most_common()),
+        "pendaftaran": {e: {"mulai": min((r["daftar_mulai"] for r in rs if r["daftar_mulai"]), default=None),
+                            "akhir": max((r["daftar_akhir"] for r in rs if r["daftar_akhir"]), default=None)}
+                        for e, rs in daftar.items()},
     }
-    report = render_report(meta, stats, instansi_kamus, T["inst"].items, total_kb)
+    report = render_report(meta, stats, instansi_kamus, T["inst"].items, total_kb, rekrutmen)
     return formasi, meta, report
 
 
@@ -155,7 +183,7 @@ def num(v: int) -> str:
     return f"{v:,}".replace(",", ".")
 
 
-def render_report(meta, stats, instansi_kamus, inst_names, total_kb) -> str:
+def render_report(meta, stats, instansi_kamus, inst_names, total_kb, rekrutmen) -> str:
     pct = lambda v: f"{v / total_kb * 100:.1f}%" if total_kb else "-"
     lines = [
         "# Laporan build data formasi",
@@ -171,6 +199,12 @@ def render_report(meta, stats, instansi_kamus, inst_names, total_kb) -> str:
     ]
     for e, v in meta["jalur"].items():
         lines.append(f"| {e} | {v['formasi']:,} | {v['kebutuhan']:,} |".replace(",", "."))
+    lines += ["", "## Jadwal pendaftaran per instansi", "", "| Jalur | Instansi | Pendaftaran | Tautan pengumuman |", "|---|---|---|---|"]
+    for r in sorted(rekrutmen, key=lambda r: (r["event"], r["instansi"])):
+        span = f"{(r['daftar_mulai'] or '?')[:10]} s.d. {(r['daftar_akhir'] or '?')[:10]}"
+        lines.append(f"| {r['event']} | {r['instansi']} | {span} | {r['link_pengumuman'] or '-'} |")
+    if stats["tanpa_jadwal"]:
+        lines.append(f"\n{sum(stats['tanpa_jadwal'].values())} baris formasi tidak punya jadwal (rekrutmen_id tidak ada di api/tahapan).")
     lines += ["", "## Cakupan lokasi (berdasarkan kebutuhan)", "", "| Tingkat lokasi | Baris | Kebutuhan | Porsi |", "|---|---:|---:|---:|"]
     for lv in LEVELS:
         lines.append(f"| {lv} | {stats['level'][lv]:,} | {stats['level_kb'][lv]:,} | {pct(stats['level_kb'][lv])} |".replace(",", "."))

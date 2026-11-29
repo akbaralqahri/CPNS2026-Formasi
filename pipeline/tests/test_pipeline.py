@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fetch import ValidationError, validate  # noqa: E402
+from jadwal import parse_rekrutmen  # noqa: E402
 from jurusan import Mapel, jenjang_of, nice_jabatan, split_pendidikan  # noqa: E402
 from lokasi import Locator  # noqa: E402
 
@@ -86,6 +87,31 @@ class TestJurusan(unittest.TestCase):
         self.assertEqual(m.of("Guru Ahli Pertama - GURU MATEMATIKA"), ("MATEMATIKA", ["MATEMATIKA"]))
         self.assertIn("PGSD", m.of("Guru Ahli Pertama - GURU KELAS-SD")[1])
         self.assertIsNone(m.of("PENELAAH TEKNIS KEBIJAKAN"))
+
+
+class TestJadwal(unittest.TestCase):
+    ENTRY = {
+        "rekrutmen_id": "r1", "rekrutmen_instansi_nama": "Kementerian Koperasi ", "event_nama": "Seleksi CASN Nasional 2026",
+        "rekrutmen_tahapan": [
+            {"nama": "Pendaftaran", "urutan": 3, "tanggal_mulai": "2026-11-27 21:00:00", "tanggal_akhir": "2026-12-21 23:59:00", "link": " https://kop.go.id/pengumuman-cpns2026"},
+            {"nama": None, "urutan": 1, "tanggal_mulai": "2026-11-26 00:01:00", "tanggal_akhir": "2026-11-29 23:59:00", "link": " https://kop.go.id/pengumuman-cpns2026"},
+            {"nama": "Pengumuman Lowongan", "urutan": 2, "tanggal_mulai": "2026-11-25 23:59:00", "tanggal_akhir": "2026-12-09 23:59:00", "link": ""},
+            {"nama": "Pelaksanaan SKD/Selkom", "urutan": 9, "tanggal_mulai": None, "tanggal_akhir": None, "link": "bukan url"},
+        ],
+    }
+
+    def test_registration_window_and_link(self):
+        r = parse_rekrutmen(self.ENTRY)
+        self.assertEqual(r["daftar_mulai"], "2026-11-27T21:00:00+07:00")
+        self.assertEqual(r["daftar_akhir"], "2026-12-21T23:59:00+07:00")
+        # "Pengumuman Lowongan" has no link -> falls back to the first stage; whitespace trimmed
+        self.assertEqual(r["link_pengumuman"], "https://kop.go.id/pengumuman-cpns2026")
+        self.assertEqual(r["instansi"], "Kementerian Koperasi")
+
+    def test_named_stages_sorted_and_bad_links_dropped(self):
+        r = parse_rekrutmen(self.ENTRY)
+        self.assertEqual([t[0] for t in r["tahapan"]], ["Pengumuman Lowongan", "Pendaftaran", "Pelaksanaan SKD/Selkom"])
+        self.assertIsNone(r["tahapan"][2][3])
 
 
 class TestValidasi(unittest.TestCase):

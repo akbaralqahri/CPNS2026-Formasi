@@ -29,7 +29,9 @@ python -I pipeline/build.py --preview
 python -I -m unittest discover -s pipeline/tests -v
 ```
 
-`fetch.py` keluar dengan kode 1 jika unduhan gagal dan kode 2 jika data gagal validasi. Dalam dua kasus itu data lama tidak ditimpa. Validasinya: respons `error: false`, field wajib ada, tidak ada id ganda, jumlah kebutuhan valid, dan jumlah baris tidak turun lebih dari 20% sekaligus.
+`fetch.py` juga mengambil jadwal seleksi dari `api/tahapan` ke `data/raw/tahapan.json`, terpisah dari data formasi. Kalau jadwal gagal diambil, file jadwal lama tetap dipakai. `build.py` menggabungkan jadwal ke tiap formasi lewat `rekrutmen_id` (status pendaftaran, linimasa, dan tautan pengumuman).
+
+`fetch.py` keluar dengan kode 1 jika unduhan formasi gagal dan kode 2 jika data gagal validasi. Dalam dua kasus itu data lama tidak ditimpa. Validasinya: respons `error: false`, field wajib ada, tidak ada id ganda, jumlah kebutuhan valid, dan jumlah baris tidak turun lebih dari 20% sekaligus.
 
 Jadwal otomatis ada di `.github/workflows/update-data.yml` (setiap 6 jam, dan bisa dijalankan manual).
 
