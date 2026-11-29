@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from jurusan import Mapel, jenjang_of, nice_jabatan, split_pendidikan  # noqa: E402
+from jurusan import Mapel, jenjang_of, load_sinonim, nice_jabatan, split_pendidikan  # noqa: E402
 from lokasi import LEVELS, Locator  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,6 +121,8 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
     formasi = {
         "versi": 1,
         "updated": updated,
+        "berubah_terakhir": state.get("berubah_terakhir"),
+        "sinonim": load_sinonim(),
         "cols": COLS,
         "levels": LEVELS,
         "events": T["events"].items, "peng": T["peng"].items, "inst": T["inst"].items, "jab": T["jab"].items,

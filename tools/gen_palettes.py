@@ -2,7 +2,7 @@
 - 4 base palettes with light + dark variants.
 - 4 "space" themes ported from the portfolio's css/themes.css: dark values flattened to opaque tokens,
   plus hand-picked light companions (same accents, deepened to >= 4.5:1 on white).
-Usage: python -I preview/tools/gen_palettes.py preview/index.html
+Usage: python -I tools/gen_palettes.py public/assets/style.css public/assets/app.js
 """
 import sys, re, json
 
@@ -88,12 +88,14 @@ css = "\n".join(out)
 
 sw = {n: {m: {"bg": v[0], "surface": v[1], "accent": v[8], "soft": v[10], "a2": v[12], "a3": v[13]} for m, v in ALL[n].items()} for n in ALL}
 
-path = sys.argv[1]
-html = open(path, encoding="utf-8").read()
+css_path, js_path = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else sys.argv[1]
+html = open(css_path, encoding="utf-8").read()
 html, n = re.subn(r"/\* PALETTES:START.*?PALETTES:END \*/", lambda m: css, html, flags=re.S)
 assert n == 1, "marker not found"
-html, n2 = re.subn(r"const SWATCH = .*?;\n", lambda m: "const SWATCH = " + json.dumps(sw) + ";\n", html, flags=re.S)
+open(css_path, "w", encoding="utf-8").write(html)
+js = open(js_path, encoding="utf-8").read()
+js, n2 = re.subn(r"const SWATCH = .*?;\n", lambda m: "const SWATCH = " + json.dumps(sw) + ";\n", js, flags=re.S)
 assert n2 == 1, "SWATCH not found"
-open(path, "w", encoding="utf-8").write(html)
+open(js_path, "w", encoding="utf-8").write(js)
 print("ok", len(css), "bytes")
 for n, v in SPACE.items(): print(n, dict(zip(KEYS, v)))

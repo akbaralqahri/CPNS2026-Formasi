@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "site",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8790", "--bind", "127.0.0.1", "--directory", "E:/Muhammad Ali Akbar/Ngoding CUYYY/CPNS 2026"],
+      "port": 8790, "autoPort": false
+    },
+    {
       "name": "preview",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "E:/Muhammad Ali Akbar/Ngoding CUYYY/CPNS 2026/preview"],

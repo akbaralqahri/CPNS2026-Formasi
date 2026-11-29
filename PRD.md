@@ -309,7 +309,9 @@ Halaman: `/` (beranda dan pencarian), `/formasi/[id]` (detail), `/tentang` (sumb
    - `meta.json`: waktu pembaruan, jumlah total, versi
 5. Simpan snapshot mentah bertanggal untuk riwayat dan untuk fitur perubahan di P2.
 
-**Frontend:** situs statis (rekomendasi: Astro atau Next.js static export + React). Pencarian dan filter berjalan di klien, karena 8.060 baris masih ringan. Pencarian fuzzy memakai MiniSearch atau Fuse.js.
+**Frontend (diputuskan saat M1):** situs statis HTML + CSS + JavaScript biasa tanpa framework dan tanpa langkah build, di folder `public/`. Alasannya: preview desain sudah lengkap dalam bentuk ini, sehingga paling cepat dirilis selama pendaftaran berjalan. Pencarian dan filter berjalan di klien, karena 8.060 baris masih ringan (~1,4 MB JSON, ~300 KB setelah kompresi). Pencarian memakai pencocokan kata, belum fuzzy. Framework baru dipertimbangkan bila fitur P1/P2 membutuhkannya.
+
+**Hosting:** GitHub Pages di repo `akbaralqahri/CPNS2026-Formasi`. Workflow `update-data.yml` memperbarui data setiap 6 jam, lalu `deploy-pages.yml` men-deploy folder `public/`.
 
 **Kenapa statis:** biaya nol, cepat, tahan lonjakan trafik di akhir masa pendaftaran, dan tidak ada server yang perlu dijaga.
 
@@ -334,8 +336,8 @@ Karena pendaftaran sedang berjalan, targetnya dihitung dalam hari, bukan minggu.
 
 | Tahap | Isi | Perkiraan |
 |---|---|---|
-| **M0 — Pipeline data** | Script ETL, normalisasi jurusan, pemetaan lokasi, output JSON, cron | Hari 1–2 |
-| **M1 — MVP** | F1–F5, mobile-first, deploy ke domain publik | Hari 3–5 |
+| **M0 — Pipeline data** ✅ | Script ETL, normalisasi jurusan, pemetaan lokasi, output JSON, cron | Selesai 29 Nov 2026 |
+| **M1 — MVP** ✅ | F1–F5, mobile-first, halaman Tentang, deploy GitHub Pages. Saran sinonim jurusan (P1) ikut masuk. | Selesai 29 Nov 2026, menunggu Pages diaktifkan |
 | **M2 — P1** | Ringkasan, URL bisa dibagikan, pencocokan guru, favorit dan bandingkan, tautan pengumuman | Hari 6–10 |
 | **M3 — Evaluasi** | Lihat metrik dan masukan pengguna, rapikan sinonim dan pemetaan | Berkelanjutan |
 
@@ -357,9 +359,9 @@ Karena pendaftaran sedang berjalan, targetnya dihitung dalam hari, bukan minggu.
 ## 15. Pertanyaan terbuka
 
 1. **Batas akhir pendaftaran CASN 2026** belum dikonfirmasi. Ini menentukan seberapa ketat target rilis M1.
-2. **Nama dan domain situs.** Perlu nama yang jelas bukan resmi. Contoh: "Cek Formasi", "FormasiKu", "Cari Formasi".
-3. **Hosting dan analitik.** Vercel atau Cloudflare Pages? Analitik pakai Plausible, Umami, atau tanpa analitik?
-4. **Kanal laporan kesalahan data.** Form sederhana, GitHub Issues, atau email?
+2. **Nama dan domain situs.** Sementara "Cari Formasi" di `akbaralqahri.github.io/CPNS2026-Formasi`. Domain sendiri bisa ditambahkan nanti.
+3. **Analitik.** Hosting sudah diputuskan (GitHub Pages). Analitik belum dipasang: Plausible, Umami, atau tanpa analitik?
+4. ~~Kanal laporan kesalahan data~~ → GitHub Issues di repo proyek (tautan ada di footer dan halaman Tentang).
 5. **Tautan per formasi ke SSCASN.** Situs SSCASN belum terlihat punya URL per formasi, jadi sementara arahkan ke halaman daftar formasi beserta instruksi filternya. Perlu dicek lagi.
 6. **Mengikuti tahap seleksi berikutnya.** Apakah dashboard nanti ikut menampilkan info pengumuman hasil atau jadwal SKD, atau tetap fokus ke formasi?
 

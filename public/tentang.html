@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tentang · Cari Formasi CASN 2026</title>
+<meta name="description" content="Sumber data, cara kerja, dan batasan situs Cari Formasi CASN 2026. Situs tidak resmi yang membantu pelamar menemukan formasi sesuai jurusan.">
+<link rel="canonical" href="https://akbaralqahri.github.io/CPNS2026-Formasi/tentang.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var r = document.documentElement, p = "sunset", m = null;
+  try { p = localStorage.getItem("cf-palette") || p; m = localStorage.getItem("cf-theme"); } catch (e) {}
+  var space = { sunset: 1, royal: 1, aurora: 1, ocean: 1 };
+  if (p !== "tosca") r.setAttribute("data-palette", p);
+  if (space[p]) r.setAttribute("data-style", "space");
+  if (m === "light" || m === "dark") r.setAttribute("data-theme", m);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .doc { max-width: 760px; padding-block: 32px 56px; }
+  .doc h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 8px 0 12px; letter-spacing: -0.02em; text-wrap: balance; }
+  .doc h2 { font-size: 18px; margin: 32px 0 8px; }
+  .doc p, .doc li { color: var(--ink-2); max-width: 68ch; }
+  .doc ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .doc table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+  .doc th, .doc td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .doc th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .doc .tw { overflow-x: auto; }
+  .back { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; text-decoration: none; }
+  :root[data-style="space"] .doc h1 { text-transform: uppercase; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" style="text-decoration:none;color:inherit"><span class="mark"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><b>Cari Formasi</b><span>CASN 2026</span></a>
+    <div class="hmeta"><span class="pill">Bukan situs resmi BKN</span></div>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <a class="back" href="./">← Kembali ke pencarian</a>
+  <div class="eyebrow">Tentang situs ini</div>
+  <h1>Cara kerja Cari Formasi</h1>
+  <p>Cari Formasi membantu pelamar CASN 2026 menemukan formasi yang bisa dilamar berdasarkan jurusan, jenjang, usia, dan lokasi penempatan. Semua jalur ditampilkan sekaligus: CASN Nasional, Sekolah Rakyat, dan Guru Agama Sekolah Rakyat.</p>
+
+  <h2>Ini bukan situs resmi</h2>
+  <p>Situs ini dibuat secara pribadi dan tidak berafiliasi dengan BKN maupun instansi mana pun. Pendaftaran tetap dilakukan di <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">sscasn.bkn.go.id</a>. Logo yang tampil adalah milik masing-masing instansi dan dipakai hanya untuk menandai instansinya.</p>
+
+  <h2>Sumber dan kesegaran data</h2>
+  <ul>
+    <li>Data diambil dari daftar formasi publik SSCASN secara otomatis setiap 6 jam. Waktu pembaruan terakhir tampil di bagian atas halaman pencarian.</li>
+    <li>Data hanya disimpan jika lolos pemeriksaan otomatis, misalnya tidak ada formasi ganda dan jumlah formasi tidak turun drastis. Jika pemeriksaan gagal, situs tetap memakai data terakhir yang benar.</li>
+    <li>Data jumlah pelamar tidak tersedia di sumber, jadi situs ini tidak menghitung rasio keketatan.</li>
+  </ul>
+
+  <h2>Cara pencocokan jurusan</h2>
+  <ul>
+    <li>Jurusan dicocokkan dengan nama pendidikan yang tercantum di SSCASN. Ketik sebagian nama, misalnya "akuntansi", untuk mencakup semua variannya.</li>
+    <li>Saran "Mungkin juga cocok" hanya saran. Kelinieran ijazah tetap ditentukan instansi.</li>
+    <li>Formasi guru Sekolah Rakyat tidak mencantumkan jurusan, jadi dicocokkan lewat nama mapel dan diberi label "Dicocokkan dari mapel".</li>
+  </ul>
+
+  <h2>Arti tingkat lokasi</h2>
+  <p>Data SSCASN tidak punya kolom provinsi, dan banyak formasi hanya menyebut wilayah kerja yang luas. Karena itu setiap formasi diberi tingkat lokasi:</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Label</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td>Kab/Kota</td><td>Penempatan tercatat sampai kabupaten atau kota.</td></tr>
+        <tr><td>Provinsi</td><td>Penempatan tercatat sampai provinsi, misalnya kantor tingkat provinsi.</td></tr>
+        <tr><td>Wilayah</td><td>Hanya disebut wilayah atau pulau, misalnya "Wilayah Kalimantan". Provinsi pastinya ditentukan instansi.</td></tr>
+        <tr><td>Kantor pusat</td><td>Unit kantor pusat instansi, umumnya di Jakarta dan sekitarnya.</td></tr>
+        <tr><td>Ditentukan instansi</td><td>Lokasi tidak disebut di data SSCASN.</td></tr>
+        <tr><td>Belum dipetakan</td><td>Unit daerah yang lokasinya belum kami pastikan.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Saat kamu menyaring provinsi, hasil dibagi menjadi "Pasti di provinsi ini" dan "Mungkin ditempatkan di provinsi ini", supaya formasi tingkat wilayah tidak hilang dan tidak juga terkesan pasti dekat rumah.</p>
+
+  <h2>Privasi</h2>
+  <p>Situs ini tidak memakai akun dan tidak mengirim data pencarianmu ke mana pun. Formasi yang kamu simpan dan pilihan tema hanya tersimpan di browser perangkatmu sendiri.</p>
+
+  <h2>Menemukan data yang salah?</h2>
+  <p>Laporkan lewat <a href="https://github.com/akbaralqahri/CPNS2026-Formasi/issues/new" target="_blank" rel="noopener">GitHub Issues</a>. Sertakan nama jabatan, instansi, dan apa yang salah.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sumber: daftar formasi publik di <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">sscasn.bkn.go.id</a>. Situs ini tidak berafiliasi dengan BKN.</span>
+  </div>
+</footer>
+</body>
+</html>
