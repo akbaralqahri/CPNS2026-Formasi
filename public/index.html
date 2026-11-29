@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-style="space">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="@ali.akbaralqahri">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cari Formasi CASN 2026 · Formasi sesuai jurusanmu</title>
 <meta name="description" content="Ketik jurusanmu dan lihat semua formasi CASN 2026 yang bisa kamu lamar: CASN Nasional, Sekolah Rakyat, dan Guru Agama Sekolah Rakyat, lengkap dengan lokasi, gaji, dan syarat dokumen. Situs tidak resmi, data dari SSCASN.">
@@ -16,20 +17,17 @@
 <meta name="theme-color" content="#FBF6F2" media="(prefers-color-scheme: light)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
-/* Apply the saved theme (default Sunset Signal) before first paint, so the page never flashes another palette. */
+/* Apply the saved light/dark choice before first paint (theme is always Sunset Signal). */
 (function () {
-  var r = document.documentElement, p = "sunset", m = null;
+  var r = document.documentElement, m = null;
   window.__cfHostTheme = r.getAttribute("data-theme");
-  try { p = localStorage.getItem("cf-palette") || p; m = localStorage.getItem("cf-theme"); } catch (e) {}
-  var space = { sunset: 1, royal: 1, aurora: 1, ocean: 1 };
-  if (p !== "tosca") r.setAttribute("data-palette", p);
-  if (space[p]) r.setAttribute("data-style", "space");
+  try { m = localStorage.getItem("cf-theme"); } catch (e) {}
   if (m === "light" || m === "dark") r.setAttribute("data-theme", m);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/app.js" defer></script>
 </head>
@@ -59,15 +57,6 @@
       <button type="button" class="savedbtn" id="savedTop"><svg class="i"><use href="#i-star"/></svg>Tersimpan <span class="num" id="savedN">0</span></button>
     </div>
     <div class="ctrls">
-      <div class="pal">
-        <button type="button" class="palbtn" id="palBtn" aria-expanded="false" aria-controls="palPop"><span class="sw"></span><span class="lbl" id="palName">Tosca</span><span class="sr">Ganti palet warna</span></button>
-        <div class="pop" id="palPop" role="dialog" aria-label="Pilih palet warna" hidden>
-          <p class="pop-h">Palet warna</p>
-          <div id="palList"></div>
-          <p class="pop-h">Mode tampilan</p>
-          <div class="modes" id="modesPop"></div>
-        </div>
-      </div>
       <div class="themeseg" id="themeSeg" role="group" aria-label="Mode tampilan"></div>
     </div>
   </div>
@@ -173,6 +162,7 @@
     <span>Sumber: daftar formasi publik di <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">sscasn.bkn.go.id</a>. Situs ini tidak berafiliasi dengan BKN. Logo adalah milik masing-masing instansi.</span>
     <span>Selalu cek persyaratan lengkap di pengumuman resmi instansi sebelum mendaftar.</span>
     <nav class="flinks" aria-label="Tautan bawah"><a href="tentang.html">Tentang &amp; cara kerja</a><a href="https://github.com/akbaralqahri/CPNS2026-Formasi/issues/new" target="_blank" rel="noopener">Laporkan data yang salah</a><a href="https://github.com/akbaralqahri/CPNS2026-Formasi" target="_blank" rel="noopener">Kode sumber</a></nav>
+    <p class="copy">© 2026 Cari Formasi · Dibuat oleh <b>@ali.akbaralqahri</b></p>
   </div>
 </footer>
 

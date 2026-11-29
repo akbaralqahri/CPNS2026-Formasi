@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-style="space">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="@ali.akbaralqahri">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tentang · Cari Formasi CASN 2026</title>
 <meta name="description" content="Sumber data, cara kerja, dan batasan situs Cari Formasi CASN 2026. Situs tidak resmi yang membantu pelamar menemukan formasi sesuai jurusan.">
 <link rel="canonical" href="https://akbaralqahri.github.io/CPNS2026-Formasi/tentang.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
+/* Apply the saved light/dark choice before first paint (theme is always Sunset Signal). */
 (function () {
-  var r = document.documentElement, p = "sunset", m = null;
-  try { p = localStorage.getItem("cf-palette") || p; m = localStorage.getItem("cf-theme"); } catch (e) {}
-  var space = { sunset: 1, royal: 1, aurora: 1, ocean: 1 };
-  if (p !== "tosca") r.setAttribute("data-palette", p);
-  if (space[p]) r.setAttribute("data-style", "space");
+  var r = document.documentElement, m = null;
+  window.__cfHostTheme = r.getAttribute("data-theme");
+  try { m = localStorage.getItem("cf-theme"); } catch (e) {}
   if (m === "light" || m === "dark") r.setAttribute("data-theme", m);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .doc { max-width: 760px; padding-block: 32px 56px; }
@@ -85,7 +85,7 @@
   <p>Saat kamu menyaring provinsi, hasil dibagi menjadi "Pasti di provinsi ini" dan "Mungkin ditempatkan di provinsi ini", supaya formasi tingkat wilayah tidak hilang dan tidak juga terkesan pasti dekat rumah.</p>
 
   <h2>Privasi</h2>
-  <p>Situs ini tidak memakai akun dan tidak mengirim data pencarianmu ke mana pun. Formasi yang kamu simpan dan pilihan tema hanya tersimpan di browser perangkatmu sendiri.</p>
+  <p>Situs ini tidak memakai akun dan tidak mengirim data pencarianmu ke mana pun. Formasi yang kamu simpan, formasi yang dipilih untuk dibandingkan, dan pilihan mode terang/gelap hanya tersimpan di browser perangkatmu sendiri.</p>
 
   <h2>Menemukan data yang salah?</h2>
   <p>Laporkan lewat <a href="https://github.com/akbaralqahri/CPNS2026-Formasi/issues/new" target="_blank" rel="noopener">GitHub Issues</a>. Sertakan nama jabatan, instansi, dan apa yang salah.</p>
@@ -94,6 +94,7 @@
 <footer>
   <div class="wrap">
     <span>Sumber: daftar formasi publik di <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">sscasn.bkn.go.id</a>. Situs ini tidak berafiliasi dengan BKN.</span>
+    <p class="copy">© 2026 Cari Formasi · Dibuat oleh <b>@ali.akbaralqahri</b></p>
   </div>
 </footer>
 </body>

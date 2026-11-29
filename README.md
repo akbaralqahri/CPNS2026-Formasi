@@ -40,8 +40,12 @@ Lalu buka http://localhost:8790.
 
 ## Mengubah warna tema
 
-Warna ada di `tools/gen_palettes.py`. Setelah mengubahnya, jalankan:
+Situs memakai satu tema, Sunset Signal, dengan mode terang dan gelap. Warnanya ada di `tools/gen_palettes.py`. Setelah mengubahnya, jalankan:
 
 ```powershell
-python -I tools/gen_palettes.py public/assets/style.css public/assets/app.js
+python -I tools/gen_palettes.py public/assets/style.css
 ```
+
+---
+
+© 2026 Cari Formasi · Dibuat oleh @ali.akbaralqahri

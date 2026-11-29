@@ -18,53 +18,23 @@
   const logoFile = n => info(n).logo || INST[n]?.[2];
   const logo = n => logoFile(n) ? `<span class="logo"><img src="logo/${esc(logoFile(n))}.webp" alt="" loading="lazy" decoding="async"></span>` : `<span class="logo txt">${esc(mono(n))}</span>`;
 
-  // ---------- appearance: palette + light/dark ----------
-  const SWATCH = {"tosca": {"light": {"bg": "#F2F5F4", "surface": "#FFFFFF", "accent": "#0B6B5D", "soft": "#D9EEE8", "a2": "#0B8A6F", "a3": "#0B6B5D"}, "dark": {"bg": "#0D1413", "surface": "#141E1C", "accent": "#4CB9A4", "soft": "#163632", "a2": "#34A089", "a3": "#4CB9A4"}}, "biru": {"light": {"bg": "#F2F5FA", "surface": "#FFFFFF", "accent": "#1F4FA3", "soft": "#DCE6F8", "a2": "#2E64C8", "a3": "#1F4FA3"}, "dark": {"bg": "#0B111D", "surface": "#121A29", "accent": "#7FA8F2", "soft": "#1A2A4C", "a2": "#5B8DEB", "a3": "#7FA8F2"}}, "merah": {"light": {"bg": "#F8F4F4", "surface": "#FFFFFF", "accent": "#A5182C", "soft": "#F7DFE2", "a2": "#C42B3F", "a3": "#A5182C"}, "dark": {"bg": "#140D0E", "surface": "#1D1415", "accent": "#F2828F", "soft": "#3E1B21", "a2": "#E0596A", "a3": "#F2828F"}}, "ungu": {"light": {"bg": "#F5F3FA", "surface": "#FFFFFF", "accent": "#5232A8", "soft": "#E8E1F8", "a2": "#6A48C9", "a3": "#5232A8"}, "dark": {"bg": "#100D18", "surface": "#181423", "accent": "#B09CF5", "soft": "#2C2350", "a2": "#9277E8", "a3": "#B09CF5"}}, "sunset": {"light": {"bg": "#FBF6F2", "surface": "#FFFFFF", "accent": "#A8620C", "soft": "#FAEBD3", "a2": "#D24A2A", "a3": "#0E8C7A"}, "dark": {"bg": "#120B0A", "surface": "#1E1614", "accent": "#F6C453", "soft": "#3A2D1C", "a2": "#FF7A59", "a3": "#5EEAD4"}}, "royal": {"light": {"bg": "#F8F5FB", "surface": "#FFFFFF", "accent": "#9C6A12", "soft": "#F6ECD6", "a2": "#6A45D3", "a3": "#C93582"}, "dark": {"bg": "#10091C", "surface": "#1A1220", "accent": "#F5C96A", "soft": "#362A2A", "a2": "#A78BFA", "a3": "#F472B6"}}, "aurora": {"light": {"bg": "#F3F6FA", "surface": "#FFFFFF", "accent": "#9A6E0E", "soft": "#F5EBD2", "a2": "#1F6AC8", "a3": "#0B8A7C"}, "dark": {"bg": "#06101C", "surface": "#111A25", "accent": "#E2B84B", "soft": "#2C2F2A", "a2": "#4DA3FF", "a3": "#2DD4BF"}}, "ocean": {"light": {"bg": "#F1F8FA", "surface": "#FFFFFF", "accent": "#0A7C92", "soft": "#D6EEF3", "a2": "#2C67CC", "a3": "#4F8A0E"}, "dark": {"bg": "#04131A", "surface": "#0D1D24", "accent": "#22D3EE", "soft": "#10353E", "a2": "#60A5FA", "a3": "#A3E635"}}};
-  const PAL_INFO = {
-    tosca: ["Tosca", "Hijau tosca yang tenang, nyaman dibaca lama"], biru: ["Biru Samudra", "Biru formal yang akrab dengan situs instansi"],
-    merah: ["Merah Putih", "Aksen merah, terasa nasional dan tegas"], ungu: ["Ungu Nila", "Ungu lembut, kesan lebih modern"],
-    sunset: ["Sunset Signal", "Emas, koral, dan tosca di langit senja", true], royal: ["Royal Nebula", "Emas, ungu, dan merah muda ala nebula", true],
-    aurora: ["Aurora Gold", "Emas, biru, dan tosca di langit malam", true], ocean: ["Ocean Circuit", "Sian, biru, dan hijau limau", true],
-  };
-  const isSpace = k => !!PAL_INFO[k][2];
+  // ---------- appearance: single theme (Sunset Signal) + light/dark/auto ----------
   const MODES = [["auto", "auto", "Otomatis"], ["light", "sun", "Terang"], ["dark", "moon", "Gelap"]];
   const root = document.documentElement, hostTheme = "__cfHostTheme" in window ? window.__cfHostTheme : root.getAttribute("data-theme");
   const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-  const DEFAULT_PAL = "sunset";
-  const ap = { pal: PAL_INFO[load("cf-palette")] ? load("cf-palette") : DEFAULT_PAL, mode: ["auto", "light", "dark"].includes(load("cf-theme")) ? load("cf-theme") : "auto" };
+  const ap = { mode: ["auto", "light", "dark"].includes(load("cf-theme")) ? load("cf-theme") : "auto" };
   function applyAppearance() {
-    if (ap.pal === "tosca") root.removeAttribute("data-palette"); else root.setAttribute("data-palette", ap.pal);
-    if (isSpace(ap.pal)) root.setAttribute("data-style", "space"); else root.removeAttribute("data-style");
     if (ap.mode === "auto") { if (hostTheme) root.setAttribute("data-theme", hostTheme); else root.removeAttribute("data-theme"); }
     else root.setAttribute("data-theme", ap.mode);
-    $("#palName").textContent = PAL_INFO[ap.pal][0];
-    const modeBtns = full => MODES.map(([v, ic, label]) => `<button type="button" data-mode="${v}" aria-pressed="${ap.mode === v}" title="${label}">${ico(ic)}<span${full ? "" : ' class="sr"'}>${label}</span></button>`).join("");
-    $("#themeSeg").innerHTML = modeBtns(false);
-    $("#modesPop").innerHTML = modeBtns(true);
-    const opt = k => {
-      const s = SWATCH[k] || {};
-      const bar = c => isSpace(k) ? `linear-gradient(90deg,${c.accent},${c.a2},${c.a3})` : c.accent;
-      const mini = (m, label) => { const c = s[m] || {}; return `<span class="mini" style="background:${c.bg}"><span class="card-s" style="background:${c.surface}"><i style="background:${bar(c)};width:75%"></i><i style="background:${c.soft};width:100%"></i></span><em style="color:${c.accent}">${label}</em></span>`; };
-      return `<button type="button" class="palopt" data-pal="${k}" aria-pressed="${ap.pal === k}"><span><b>${PAL_INFO[k][0]}</b><small>${PAL_INFO[k][1]}</small></span><span class="minis">${mini("light", "Terang")}${mini("dark", "Gelap")}</span></button>`;
-    };
-    const keys = Object.keys(PAL_INFO);
-    $("#palList").innerHTML = `<p class="palgroup">Tema portofolio</p>` + keys.filter(isSpace).map(opt).join("")
-      + `<p class="palgroup">Palet standar</p>` + keys.filter(k => !isSpace(k)).map(opt).join("");
+    $("#themeSeg").innerHTML = MODES.map(([v, ic, label]) => `<button type="button" data-mode="${v}" aria-pressed="${ap.mode === v}" title="Mode ${label.toLowerCase()}">${ico(ic)}<span class="sr">Mode ${label.toLowerCase()}</span></button>`).join("");
   }
-  const qs = new URLSearchParams(location.search); // ?palette=biru&mode=dark (local review only)
-  if (PAL_INFO[qs.get("palette")]) ap.pal = qs.get("palette");
+  const qs = new URLSearchParams(location.search); // ?mode=dark (local review)
   if (["auto", "light", "dark"].includes(qs.get("mode"))) ap.mode = qs.get("mode");
   applyAppearance();
-  const pop = $("#palPop"), palBtn = $("#palBtn");
-  const setPop = open => { pop.hidden = !open; palBtn.setAttribute("aria-expanded", String(open)); };
-  palBtn.addEventListener("click", e => { e.stopPropagation(); setPop(pop.hidden); });
   document.addEventListener("click", e => {
-    const m = e.target.closest("[data-mode]"); if (m) { ap.mode = m.dataset.mode; save("cf-theme", ap.mode); applyAppearance(); return; }
-    const p = e.target.closest("[data-pal]"); if (p) { ap.pal = p.dataset.pal; save("cf-palette", ap.pal); applyAppearance(); return; }
-    if (!pop.hidden && !e.target.closest(".pal")) setPop(false);
+    const m = e.target.closest("[data-mode]"); if (m) { ap.mode = m.dataset.mode; save("cf-theme", ap.mode); applyAppearance(); }
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) { setPop(false); palBtn.focus(); } });
   const LVL = ["Kab/Kota", "Provinsi", "Wilayah", "Kantor pusat", "Ditentukan instansi", "Belum dipetakan"];
   const MAPEL_KW = {
     "BAHASA INDONESIA": ["BAHASA INDONESIA", "SASTRA INDONESIA"], "BAHASA INGGRIS": ["BAHASA INGGRIS", "SASTRA INGGRIS"],
@@ -160,7 +130,6 @@
     readUrl();
     bind(); syncControls(); renderChips(); render(); renderCmpBar();
     if (qs.get("open") && R.length) { const c = document.querySelector(".card"); if (c) openSheet(c.dataset.id); }
-    if (qs.get("pop")) setPop(true);
     if (qs.get("scroll")) document.querySelector(qs.get("scroll"))?.scrollIntoView();
   }
 

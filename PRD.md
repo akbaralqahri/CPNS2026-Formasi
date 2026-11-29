@@ -190,11 +190,9 @@ Status per 29 Nov 2026: **semua P1 selesai (M2)**.
 
 Acuan visual ada di preview `preview/index.html`.
 
-- **Tema bawaan: Sunset Signal.** Tema ini diambil dari portofolio pemilik (`css/themes.css`): latar gelap #120B0A, aksen emas #F6C453, koral #FF7A59, dan tosca #5EEAD4. Font Space Grotesk untuk teks dan Fira Code untuk angka serta label.
-- **Pilihan tema untuk pengguna** (tersimpan di browser), semuanya punya versi terang dan gelap:
-  - Tema portofolio: Sunset Signal, Royal Nebula, Aurora Gold, Ocean Circuit. Versi terangnya memakai tiga aksen yang sama tetapi digelapkan supaya kontras teks minimal 4,5:1 di latar putih.
-  - Palet standar: Tosca, Biru Samudra, Merah Putih, Ungu Nila.
-- **Mode tampilan:** otomatis (mengikuti perangkat, bawaan), terang, atau gelap. Berlaku untuk semua tema.
+- **Satu tema: Sunset Signal** (pemilih tema dihapus setelah M2). Tema ini diambil dari portofolio pemilik (`css/themes.css`): latar gelap #120B0A, aksen emas #F6C453, koral #FF7A59, dan tosca #5EEAD4. Versi terangnya memakai tiga aksen yang sama tetapi digelapkan supaya kontras teks minimal 4,5:1 di latar putih. Font Space Grotesk untuk teks dan Fira Code untuk angka serta label. Warna dibuat oleh `tools/gen_palettes.py`.
+- **Mode tampilan:** otomatis (mengikuti perangkat, bawaan), terang, atau gelap, lewat tiga tombol di header. Pilihan tersimpan di browser.
+- **Kredit:** footer setiap halaman memuat "© 2026 Cari Formasi · Dibuat oleh @ali.akbaralqahri", juga tag `meta author`.
 - **Logo instansi** ditampilkan di chip filter, kartu formasi, panel detail, dan grafik. Logo diambil dari aset publik SSCASN dan disimpan sendiri. Logo BKN tidak dipakai.
 - **Tata letak:** di desktop, daftar formasi dengan panel detail di samping. Di HP, daftar formasi dengan detail sebagai lembar dari bawah dan filter yang bisa dilipat.
 - Tema dipasang sebelum halaman tampil, supaya tidak ada kedipan warna saat halaman dibuka.
