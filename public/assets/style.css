@@ -324,6 +324,12 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-direction: column; 
 .deadline svg { color: var(--good); margin-top: 2px; }
 .deadline .urgent { color: var(--rose); font-weight: 700; }
 .deadline small { flex-basis: 100%; color: var(--muted); font-size: 12.5px; padding-left: 24px; }
+/* segmented switch for the bars panel (Instansi / Provinsi / Jalur) */
+.miniseg { display: inline-flex; flex: 0 0 auto; background: var(--sunken); border-radius: 10px; padding: 3px; gap: 2px; }
+.miniseg button { border: 0; background: transparent; border-radius: 7px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; line-height: 1.2; color: var(--muted); cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.miniseg button:hover { color: var(--ink); }
+.miniseg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent); }
+.miniseg button:focus-visible { outline-offset: 0; }
 .barshint { margin: -4px 0 10px; font-size: 12px; color: var(--muted); }
 .tag.open { background: var(--good-soft); color: var(--good); display: inline-flex; align-items: center; gap: 4px; }
 .tag.open svg { width: 12px; height: 12px; }
