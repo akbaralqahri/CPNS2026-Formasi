@@ -35,6 +35,26 @@
   document.addEventListener("click", e => {
     const m = e.target.closest("[data-mode]"); if (m) { ap.mode = m.dataset.mode; save("cf-theme", ap.mode); applyAppearance(); }
   });
+
+  // ---------- first-visit disclaimer (shown once per browser; reopen from the footer) ----------
+  const WELCOME_KEY = "cf-disclaimer-v1";
+  const welcome = $("#welcome");
+  function openWelcome() {
+    if (!welcome || welcome.open) return;
+    if (welcome.showModal) welcome.showModal(); else welcome.setAttribute("open", "");
+    $("#wOk").focus();
+  }
+  function closeWelcome() {
+    save(WELCOME_KEY, "1");
+    if (welcome.close) welcome.close(); else welcome.removeAttribute("open");
+  }
+  if (welcome) {
+    $("#wOk").addEventListener("click", closeWelcome);
+    welcome.addEventListener("cancel", () => save(WELCOME_KEY, "1")); // Esc also counts as "read"
+    welcome.addEventListener("click", e => { if (e.target === welcome) closeWelcome(); });
+    $("#openWelcome")?.addEventListener("click", openWelcome);
+    if (load(WELCOME_KEY) !== "1" && qs.get("intro") !== "0") openWelcome();
+  }
   const LVL = ["Kab/Kota", "Provinsi", "Wilayah", "Kantor pusat", "Ditentukan instansi", "Belum dipetakan"];
   const MAPEL_KW = {
     "BAHASA INDONESIA": ["BAHASA INDONESIA", "SASTRA INDONESIA"], "BAHASA INGGRIS": ["BAHASA INGGRIS", "SASTRA INGGRIS"],

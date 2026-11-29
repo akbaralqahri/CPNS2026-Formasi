@@ -192,7 +192,8 @@ Acuan visual ada di preview `preview/index.html`.
 
 - **Satu tema: Sunset Signal** (pemilih tema dihapus setelah M2). Tema ini diambil dari portofolio pemilik (`css/themes.css`): latar gelap #120B0A, aksen emas #F6C453, koral #FF7A59, dan tosca #5EEAD4. Versi terangnya memakai tiga aksen yang sama tetapi digelapkan supaya kontras teks minimal 4,5:1 di latar putih. Font Space Grotesk untuk teks dan Fira Code untuk angka serta label. Warna dibuat oleh `tools/gen_palettes.py`.
 - **Mode tampilan:** otomatis (mengikuti perangkat, bawaan), terang, atau gelap, lewat tiga tombol di header. Pilihan tersimpan di browser.
-- **Kredit:** footer setiap halaman memuat "© 2026 Cari Formasi · Dibuat oleh @ali.akbaralqahri", juga tag `meta author`.
+- **Kredit:** footer setiap halaman memuat "© 2026 Cari Formasi · Dibuat oleh @ali.akbaralqahri" (tertaut ke https://www.instagram.com/ali.akbaralqahri/), juga tag `meta author`.
+- **Popup disclaimer** saat kunjungan pertama: situs tidak resmi, data otomatis dari SSCASN bisa terlambat atau keliru, gratis tanpa meminta data pribadi, dan kontak Instagram pembuat. Muncul sekali per browser (`localStorage` `cf-disclaimer-v1`). Bisa dibuka lagi dari tautan "Disclaimer" di footer. Kalau isi disclaimer berubah penting, naikkan versinya menjadi `v2` supaya muncul lagi untuk semua pengunjung.
 - **Logo instansi** ditampilkan di chip filter, kartu formasi, panel detail, dan grafik. Logo diambil dari aset publik SSCASN dan disimpan sendiri. Logo BKN tidak dipakai.
 - **Tata letak:** di desktop, daftar formasi dengan panel detail di samping. Di HP, daftar formasi dengan detail sebagai lembar dari bawah dan filter yang bisa dilipat.
 - Tema dipasang sebelum halaman tampil, supaya tidak ada kedipan warna saat halaman dibuka.

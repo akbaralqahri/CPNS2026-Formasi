@@ -42,6 +42,7 @@
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
   <symbol id="i-cmp" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
@@ -161,8 +162,8 @@
   <div class="wrap">
     <span>Sumber: daftar formasi publik di <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">sscasn.bkn.go.id</a>. Situs ini tidak berafiliasi dengan BKN. Logo adalah milik masing-masing instansi.</span>
     <span>Selalu cek persyaratan lengkap di pengumuman resmi instansi sebelum mendaftar.</span>
-    <nav class="flinks" aria-label="Tautan bawah"><a href="tentang.html">Tentang &amp; cara kerja</a><a href="https://github.com/akbaralqahri/CPNS2026-Formasi/issues/new" target="_blank" rel="noopener">Laporkan data yang salah</a><a href="https://github.com/akbaralqahri/CPNS2026-Formasi" target="_blank" rel="noopener">Kode sumber</a></nav>
-    <p class="copy">© 2026 Cari Formasi · Dibuat oleh <b>@ali.akbaralqahri</b></p>
+    <nav class="flinks" aria-label="Tautan bawah"><a href="tentang.html">Tentang &amp; cara kerja</a><button type="button" class="flink" id="openWelcome">Disclaimer</button><a href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener">Kontak (Instagram)</a><a href="https://github.com/akbaralqahri/CPNS2026-Formasi/issues/new" target="_blank" rel="noopener">Laporkan data yang salah</a><a href="https://github.com/akbaralqahri/CPNS2026-Formasi" target="_blank" rel="noopener">Kode sumber</a></nav>
+    <p class="copy">© 2026 Cari Formasi · Dibuat oleh <a href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener"><b>@ali.akbaralqahri</b></a></p>
   </div>
 </footer>
 
@@ -175,6 +176,30 @@
   </div>
 </div>
 <dialog id="cmpdlg" class="cmpdlg" aria-labelledby="cmpTitle"></dialog>
+<dialog id="welcome" class="welcome" aria-labelledby="wTitle" aria-describedby="wDesc">
+  <div class="wbox">
+    <div class="wh">
+      <span class="mark"><svg class="i"><use href="#i-search"/></svg></span>
+      <div>
+        <p class="weyebrow">Sebelum mulai</p>
+        <h2 id="wTitle">Cari Formasi bukan situs resmi</h2>
+      </div>
+    </div>
+    <p id="wDesc" class="wlead">Situs ini dibuat secara pribadi untuk membantu pelamar menemukan formasi CASN 2026 yang sesuai jurusan. Mohon baca poin berikut:</p>
+    <ul class="wlist">
+      <li><svg class="i"><use href="#i-info"/></svg><span><b>Tidak berafiliasi dengan BKN</b> maupun instansi mana pun. Pendaftaran hanya dilakukan di <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">sscasn.bkn.go.id</a>.</span></li>
+      <li><svg class="i"><use href="#i-cal"/></svg><span><b>Data diambil otomatis dari SSCASN</b> setiap 6 jam, jadi bisa terlambat atau keliru. Selalu cek pengumuman resmi instansi sebelum mendaftar.</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span><b>Gratis dan tanpa akun.</b> Situs ini tidak pernah meminta biaya, kata sandi, atau data pribadi. Waspadai pihak yang mengatasnamakan situs ini.</span></li>
+    </ul>
+    <div class="wcontact">
+      <span>Ada pertanyaan, data yang salah, atau masukan? Hubungi pembuatnya:</span>
+      <a class="igbtn" href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>@ali.akbaralqahri</a>
+    </div>
+    <div class="wf">
+      <button type="button" class="cta" id="wOk">Saya mengerti, lanjutkan</button>
+    </div>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
