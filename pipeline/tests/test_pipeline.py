@@ -1,0 +1,117 @@
+"""Unit tests for the data pipeline. Run: python -I -m unittest discover -s pipeline/tests -v"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fetch import ValidationError, validate  # noqa: E402
+from jurusan import Mapel, jenjang_of, nice_jabatan, split_pendidikan  # noqa: E402
+from lokasi import Locator  # noqa: E402
+
+LOC = Locator()
+
+
+def where(lokasi, peng="CPNS"):
+    L = LOC.locate(lokasi, peng)
+    return L.level, [LOC.prov[p] for p in L.prov], (LOC.kab[L.kab]["tampil"] if L.kab else None)
+
+
+class TestLokasi(unittest.TestCase):
+    def test_pppk_kabkota_and_spelling_variants(self):
+        self.assertEqual(where("Kab. Temanggung", "PPPK Guru"), ("kabkota", ["Jawa Tengah"], "Kab. Temanggung"))
+        self.assertEqual(where("Kota Palangka Raya", "PPPK Guru")[1], ["Kalimantan Tengah"])
+        self.assertEqual(where("Kab. Pangkajene Kepulauan", "PPPK Guru")[1], ["Sulawesi Selatan"])
+        self.assertEqual(where("Kab. halmahera Utara", "PPPK Guru")[1], ["Maluku Utara"])
+        self.assertEqual(where("Prov. DKI Jakarta", "PPPK Guru"), ("provinsi", ["DKI Jakarta"], None))
+
+    def test_kab_vs_kota_with_same_name(self):
+        self.assertEqual(where("Kota Bekasi", "PPPK Guru")[2], "Kota Bekasi")
+        self.assertEqual(where("Kab. Bekasi", "PPPK Guru")[2], "Kab. Bekasi")
+        bgn = "Badan Gizi Nasional | KPPG Kelas II Kota Tasikmalaya | Subbagian Tata Usaha KPPG Kelas II Kota Tasikmalaya"
+        self.assertEqual(where(bgn)[2], "Kota Tasikmalaya")
+
+    def test_bgn_regional_offices(self):
+        self.assertEqual(where("Badan Gizi Nasional | KPPG Kelas II Pemalang | Subbagian Tata Usaha KPPG Kelas II Pemalang"),
+                         ("kabkota", ["Jawa Tengah"], "Kab. Pemalang"))
+        self.assertEqual(where("Badan Gizi Nasional | KPPG Kelas II Cianjur 1 | Subbagian Tata Usaha")[2], "Kab. Cianjur")
+        self.assertEqual(where("Badan Gizi Nasional | KPPG Kelas I Jawa Tengah | Bidang Pemantauan")[:2], ("provinsi", ["Jawa Tengah"]))
+
+    def test_region_level(self):
+        level, provs, _ = where("Kementerian Kehutanan | Direktorat Jenderal Gakkum | Balai Penegakan Hukum Kehutanan Wilayah Kalimantan | Seksi I")
+        self.assertEqual(level, "wilayah")
+        self.assertEqual(len(provs), 5)
+        self.assertEqual(where("Regional Sumatera")[0], "wilayah")
+
+    def test_undetermined(self):
+        self.assertEqual(where("PTKR - MAHKAMAH AGUNG RI")[0], "belum_ditentukan")
+        self.assertEqual(where("Kementerian Hukum - Kantor Wilayah")[0], "belum_ditentukan")
+
+    def test_police_abbreviations(self):
+        self.assertEqual(where("KEPOLISIAN NEGARA REPUBLIK INDONESIA | POLDA JATENG | BIDKUM POLDA JATENG")[:2], ("provinsi", ["Jawa Tengah"]))
+        self.assertEqual(where("KEPOLISIAN NEGARA REPUBLIK INDONESIA | POLDA METRO JAYA | SPRIPIM")[1], ["DKI Jakarta"])
+
+    def test_known_false_positives_stay_fixed(self):
+        # name collisions that once mapped to the wrong province
+        self.assertEqual(where("Kementerian Kehutanan | Ditjen KSDAE | Balai Taman Nasional Batang Gadis | Subbagian Tata Usaha")[1], ["Sumatera Utara"])
+        self.assertEqual(where("Kementerian Kehutanan | Ditjen PDASRH | Balai Pengelolaan Daerah Aliran Sungai Kapuas | Seksi")[1], ["Kalimantan Barat"])
+        self.assertEqual(where("Kementerian Kehutanan | Ditjen PDASRH | Balai Pengelolaan Daerah Aliran Sungai Waehapu Batu Merah")[1], ["Maluku"])
+        self.assertEqual(where("Kementerian Kelautan dan Perikanan | DJPT | Pelabuhan Perikanan Pantai Teluk Batang")[1], ["Kalimantan Barat"])
+
+    def test_words_inside_other_words_do_not_match(self):
+        # "LOKA" must not match inside "LOKAL"/"ALOKASI"
+        level = where("Kementerian Kehutanan | Direktorat Jenderal Planologi | Subdirektorat Rencana Makro Kehutanan dan Alokasi Pemanfaatan")[0]
+        self.assertEqual(level, "pusat")
+
+    def test_head_office(self):
+        self.assertEqual(where("Badan Pengawasan Keuangan dan Pembangunan | SEKRETARIAT UTAMA | BIRO KEUANGAN")[0], "pusat")
+
+
+class TestJurusan(unittest.TestCase):
+    def test_split(self):
+        self.assertEqual(split_pendidikan("S-1 AKUNTANSI | S-1 MANAJEMEN | S-1 AKUNTANSI"), ["S-1 AKUNTANSI", "S-1 MANAJEMEN"])
+        self.assertEqual(split_pendidikan(None), [])
+
+    def test_jenjang(self):
+        self.assertEqual(jenjang_of("D-IV AKUNTANSI"), "D-IV")
+        self.assertEqual(jenjang_of("D-III KEHUTANAN"), "D-III")
+        self.assertEqual(jenjang_of("SLTA KEJURUAN TEKNIK"), "SLTA KEJURUAN")
+
+    def test_nice_jabatan(self):
+        self.assertEqual(nice_jabatan("PENELAAH TEKNIS KEBIJAKAN"), "Penelaah Teknis Kebijakan")
+        self.assertEqual(nice_jabatan("Guru Ahli Pertama - GURU MATEMATIKA"), "Guru Matematika")
+        self.assertEqual(nice_jabatan("Guru Ahli Pertama - GURU AGAMA ISLAM DAN BUDI PEKERTI"), "Guru Agama Islam dan Budi Pekerti")
+
+    def test_mapel(self):
+        m = Mapel()
+        self.assertEqual(m.of("Guru Ahli Pertama - GURU MATEMATIKA"), ("MATEMATIKA", ["MATEMATIKA"]))
+        self.assertIn("PGSD", m.of("Guru Ahli Pertama - GURU KELAS-SD")[1])
+        self.assertIsNone(m.of("PENELAAH TEKNIS KEBIJAKAN"))
+
+
+class TestValidasi(unittest.TestCase):
+    def rows(self, n):
+        return [{"id": str(i), "nama_event": "E", "jenis_pengadaan": "CPNS", "instansi": "I", "nama_jabatan": "J",
+                 "jenis_formasi": "UMUM", "lokasi_formasi": "L", "jumlah": 1} for i in range(n)]
+
+    def test_accepts_good_payload(self):
+        self.assertEqual(len(validate({"error": False, "data": self.rows(200)}, 210)), 200)
+
+    def test_rejects_error_flag_and_big_drop(self):
+        with self.assertRaises(ValidationError):
+            validate({"error": True, "data": self.rows(200)}, None)
+        with self.assertRaises(ValidationError):
+            validate({"error": False, "data": self.rows(150)}, 1000)
+
+    def test_rejects_duplicates_and_missing_fields(self):
+        rows = self.rows(200)
+        rows[1]["id"] = "0"
+        with self.assertRaises(ValidationError):
+            validate({"error": False, "data": rows}, None)
+        rows = self.rows(200)
+        del rows[0]["lokasi_formasi"]
+        with self.assertRaises(ValidationError):
+            validate({"error": False, "data": rows}, None)
+
+
+if __name__ == "__main__":
+    unittest.main()

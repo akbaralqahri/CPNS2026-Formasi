@@ -1,0 +1,4271 @@
+{
+ "sumber": "github.com/cahyadsn/wilayah db/wilayah.sql (MIT), Kepmendagri 2025",
+ "provinsi": {
+  "11": {
+   "nama": "Aceh",
+   "tampil": "Aceh"
+  },
+  "12": {
+   "nama": "Sumatera Utara",
+   "tampil": "Sumatera Utara"
+  },
+  "13": {
+   "nama": "Sumatera Barat",
+   "tampil": "Sumatera Barat"
+  },
+  "14": {
+   "nama": "Riau",
+   "tampil": "Riau"
+  },
+  "15": {
+   "nama": "Jambi",
+   "tampil": "Jambi"
+  },
+  "16": {
+   "nama": "Sumatera Selatan",
+   "tampil": "Sumatera Selatan"
+  },
+  "17": {
+   "nama": "Bengkulu",
+   "tampil": "Bengkulu"
+  },
+  "18": {
+   "nama": "Lampung",
+   "tampil": "Lampung"
+  },
+  "19": {
+   "nama": "Kepulauan Bangka Belitung",
+   "tampil": "Kep. Bangka Belitung"
+  },
+  "21": {
+   "nama": "Kepulauan Riau",
+   "tampil": "Kepulauan Riau"
+  },
+  "31": {
+   "nama": "Daerah Khusus Ibukota Jakarta",
+   "tampil": "DKI Jakarta"
+  },
+  "32": {
+   "nama": "Jawa Barat",
+   "tampil": "Jawa Barat"
+  },
+  "33": {
+   "nama": "Jawa Tengah",
+   "tampil": "Jawa Tengah"
+  },
+  "34": {
+   "nama": "Daerah Istimewa Yogyakarta",
+   "tampil": "DI Yogyakarta"
+  },
+  "35": {
+   "nama": "Jawa Timur",
+   "tampil": "Jawa Timur"
+  },
+  "36": {
+   "nama": "Banten",
+   "tampil": "Banten"
+  },
+  "51": {
+   "nama": "Bali",
+   "tampil": "Bali"
+  },
+  "52": {
+   "nama": "Nusa Tenggara Barat",
+   "tampil": "Nusa Tenggara Barat"
+  },
+  "53": {
+   "nama": "Nusa Tenggara Timur",
+   "tampil": "Nusa Tenggara Timur"
+  },
+  "61": {
+   "nama": "Kalimantan Barat",
+   "tampil": "Kalimantan Barat"
+  },
+  "62": {
+   "nama": "Kalimantan Tengah",
+   "tampil": "Kalimantan Tengah"
+  },
+  "63": {
+   "nama": "Kalimantan Selatan",
+   "tampil": "Kalimantan Selatan"
+  },
+  "64": {
+   "nama": "Kalimantan Timur",
+   "tampil": "Kalimantan Timur"
+  },
+  "65": {
+   "nama": "Kalimantan Utara",
+   "tampil": "Kalimantan Utara"
+  },
+  "71": {
+   "nama": "Sulawesi Utara",
+   "tampil": "Sulawesi Utara"
+  },
+  "72": {
+   "nama": "Sulawesi Tengah",
+   "tampil": "Sulawesi Tengah"
+  },
+  "73": {
+   "nama": "Sulawesi Selatan",
+   "tampil": "Sulawesi Selatan"
+  },
+  "74": {
+   "nama": "Sulawesi Tenggara",
+   "tampil": "Sulawesi Tenggara"
+  },
+  "75": {
+   "nama": "Gorontalo",
+   "tampil": "Gorontalo"
+  },
+  "76": {
+   "nama": "Sulawesi Barat",
+   "tampil": "Sulawesi Barat"
+  },
+  "81": {
+   "nama": "Maluku",
+   "tampil": "Maluku"
+  },
+  "82": {
+   "nama": "Maluku Utara",
+   "tampil": "Maluku Utara"
+  },
+  "91": {
+   "nama": "Papua",
+   "tampil": "Papua"
+  },
+  "92": {
+   "nama": "Papua Barat",
+   "tampil": "Papua Barat"
+  },
+  "93": {
+   "nama": "Papua Selatan",
+   "tampil": "Papua Selatan"
+  },
+  "94": {
+   "nama": "Papua Tengah",
+   "tampil": "Papua Tengah"
+  },
+  "95": {
+   "nama": "Papua Pegunungan",
+   "tampil": "Papua Pegunungan"
+  },
+  "96": {
+   "nama": "Papua Barat Daya",
+   "tampil": "Papua Barat Daya"
+  }
+ },
+ "kabkota": [
+  {
+   "kode": "11.01",
+   "nama": "Kabupaten Aceh Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Selatan",
+   "tampil": "Kab. Aceh Selatan",
+   "prov": "11"
+  },
+  {
+   "kode": "11.02",
+   "nama": "Kabupaten Aceh Tenggara",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Tenggara",
+   "tampil": "Kab. Aceh Tenggara",
+   "prov": "11"
+  },
+  {
+   "kode": "11.03",
+   "nama": "Kabupaten Aceh Timur",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Timur",
+   "tampil": "Kab. Aceh Timur",
+   "prov": "11"
+  },
+  {
+   "kode": "11.04",
+   "nama": "Kabupaten Aceh Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Tengah",
+   "tampil": "Kab. Aceh Tengah",
+   "prov": "11"
+  },
+  {
+   "kode": "11.05",
+   "nama": "Kabupaten Aceh Barat",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Barat",
+   "tampil": "Kab. Aceh Barat",
+   "prov": "11"
+  },
+  {
+   "kode": "11.06",
+   "nama": "Kabupaten Aceh Besar",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Besar",
+   "tampil": "Kab. Aceh Besar",
+   "prov": "11"
+  },
+  {
+   "kode": "11.07",
+   "nama": "Kabupaten Pidie",
+   "jenis": "Kabupaten",
+   "inti": "Pidie",
+   "tampil": "Kab. Pidie",
+   "prov": "11"
+  },
+  {
+   "kode": "11.08",
+   "nama": "Kabupaten Aceh Utara",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Utara",
+   "tampil": "Kab. Aceh Utara",
+   "prov": "11"
+  },
+  {
+   "kode": "11.09",
+   "nama": "Kabupaten Simeulue",
+   "jenis": "Kabupaten",
+   "inti": "Simeulue",
+   "tampil": "Kab. Simeulue",
+   "prov": "11"
+  },
+  {
+   "kode": "11.10",
+   "nama": "Kabupaten Aceh Singkil",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Singkil",
+   "tampil": "Kab. Aceh Singkil",
+   "prov": "11"
+  },
+  {
+   "kode": "11.11",
+   "nama": "Kabupaten Bireuen",
+   "jenis": "Kabupaten",
+   "inti": "Bireuen",
+   "tampil": "Kab. Bireuen",
+   "prov": "11"
+  },
+  {
+   "kode": "11.12",
+   "nama": "Kabupaten Aceh Barat Daya",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Barat Daya",
+   "tampil": "Kab. Aceh Barat Daya",
+   "prov": "11"
+  },
+  {
+   "kode": "11.13",
+   "nama": "Kabupaten Gayo Lues",
+   "jenis": "Kabupaten",
+   "inti": "Gayo Lues",
+   "tampil": "Kab. Gayo Lues",
+   "prov": "11"
+  },
+  {
+   "kode": "11.14",
+   "nama": "Kabupaten Aceh Jaya",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Jaya",
+   "tampil": "Kab. Aceh Jaya",
+   "prov": "11"
+  },
+  {
+   "kode": "11.15",
+   "nama": "Kabupaten Nagan Raya",
+   "jenis": "Kabupaten",
+   "inti": "Nagan Raya",
+   "tampil": "Kab. Nagan Raya",
+   "prov": "11"
+  },
+  {
+   "kode": "11.16",
+   "nama": "Kabupaten Aceh Tamiang",
+   "jenis": "Kabupaten",
+   "inti": "Aceh Tamiang",
+   "tampil": "Kab. Aceh Tamiang",
+   "prov": "11"
+  },
+  {
+   "kode": "11.17",
+   "nama": "Kabupaten Bener Meriah",
+   "jenis": "Kabupaten",
+   "inti": "Bener Meriah",
+   "tampil": "Kab. Bener Meriah",
+   "prov": "11"
+  },
+  {
+   "kode": "11.18",
+   "nama": "Kabupaten Pidie Jaya",
+   "jenis": "Kabupaten",
+   "inti": "Pidie Jaya",
+   "tampil": "Kab. Pidie Jaya",
+   "prov": "11"
+  },
+  {
+   "kode": "11.71",
+   "nama": "Kota Banda Aceh",
+   "jenis": "Kota",
+   "inti": "Banda Aceh",
+   "tampil": "Kota Banda Aceh",
+   "prov": "11"
+  },
+  {
+   "kode": "11.72",
+   "nama": "Kota Sabang",
+   "jenis": "Kota",
+   "inti": "Sabang",
+   "tampil": "Kota Sabang",
+   "prov": "11"
+  },
+  {
+   "kode": "11.73",
+   "nama": "Kota Lhokseumawe",
+   "jenis": "Kota",
+   "inti": "Lhokseumawe",
+   "tampil": "Kota Lhokseumawe",
+   "prov": "11"
+  },
+  {
+   "kode": "11.74",
+   "nama": "Kota Langsa",
+   "jenis": "Kota",
+   "inti": "Langsa",
+   "tampil": "Kota Langsa",
+   "prov": "11"
+  },
+  {
+   "kode": "11.75",
+   "nama": "Kota Subulussalam",
+   "jenis": "Kota",
+   "inti": "Subulussalam",
+   "tampil": "Kota Subulussalam",
+   "prov": "11"
+  },
+  {
+   "kode": "12.01",
+   "nama": "Kabupaten Tapanuli Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Tapanuli Tengah",
+   "tampil": "Kab. Tapanuli Tengah",
+   "prov": "12"
+  },
+  {
+   "kode": "12.02",
+   "nama": "Kabupaten Tapanuli Utara",
+   "jenis": "Kabupaten",
+   "inti": "Tapanuli Utara",
+   "tampil": "Kab. Tapanuli Utara",
+   "prov": "12"
+  },
+  {
+   "kode": "12.03",
+   "nama": "Kabupaten Tapanuli Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Tapanuli Selatan",
+   "tampil": "Kab. Tapanuli Selatan",
+   "prov": "12"
+  },
+  {
+   "kode": "12.04",
+   "nama": "Kabupaten Nias",
+   "jenis": "Kabupaten",
+   "inti": "Nias",
+   "tampil": "Kab. Nias",
+   "prov": "12"
+  },
+  {
+   "kode": "12.05",
+   "nama": "Kabupaten Langkat",
+   "jenis": "Kabupaten",
+   "inti": "Langkat",
+   "tampil": "Kab. Langkat",
+   "prov": "12"
+  },
+  {
+   "kode": "12.06",
+   "nama": "Kabupaten Karo",
+   "jenis": "Kabupaten",
+   "inti": "Karo",
+   "tampil": "Kab. Karo",
+   "prov": "12"
+  },
+  {
+   "kode": "12.07",
+   "nama": "Kabupaten Deli Serdang",
+   "jenis": "Kabupaten",
+   "inti": "Deli Serdang",
+   "tampil": "Kab. Deli Serdang",
+   "prov": "12"
+  },
+  {
+   "kode": "12.08",
+   "nama": "Kabupaten Simalungun",
+   "jenis": "Kabupaten",
+   "inti": "Simalungun",
+   "tampil": "Kab. Simalungun",
+   "prov": "12"
+  },
+  {
+   "kode": "12.09",
+   "nama": "Kabupaten Asahan",
+   "jenis": "Kabupaten",
+   "inti": "Asahan",
+   "tampil": "Kab. Asahan",
+   "prov": "12"
+  },
+  {
+   "kode": "12.10",
+   "nama": "Kabupaten Labuhanbatu",
+   "jenis": "Kabupaten",
+   "inti": "Labuhanbatu",
+   "tampil": "Kab. Labuhanbatu",
+   "prov": "12"
+  },
+  {
+   "kode": "12.11",
+   "nama": "Kabupaten Dairi",
+   "jenis": "Kabupaten",
+   "inti": "Dairi",
+   "tampil": "Kab. Dairi",
+   "prov": "12"
+  },
+  {
+   "kode": "12.12",
+   "nama": "Kabupaten Toba",
+   "jenis": "Kabupaten",
+   "inti": "Toba",
+   "tampil": "Kab. Toba",
+   "prov": "12"
+  },
+  {
+   "kode": "12.13",
+   "nama": "Kabupaten Mandailing Natal",
+   "jenis": "Kabupaten",
+   "inti": "Mandailing Natal",
+   "tampil": "Kab. Mandailing Natal",
+   "prov": "12"
+  },
+  {
+   "kode": "12.14",
+   "nama": "Kabupaten Nias Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Nias Selatan",
+   "tampil": "Kab. Nias Selatan",
+   "prov": "12"
+  },
+  {
+   "kode": "12.15",
+   "nama": "Kabupaten Pakpak Bharat",
+   "jenis": "Kabupaten",
+   "inti": "Pakpak Bharat",
+   "tampil": "Kab. Pakpak Bharat",
+   "prov": "12"
+  },
+  {
+   "kode": "12.16",
+   "nama": "Kabupaten Humbang Hasundutan",
+   "jenis": "Kabupaten",
+   "inti": "Humbang Hasundutan",
+   "tampil": "Kab. Humbang Hasundutan",
+   "prov": "12"
+  },
+  {
+   "kode": "12.17",
+   "nama": "Kabupaten Samosir",
+   "jenis": "Kabupaten",
+   "inti": "Samosir",
+   "tampil": "Kab. Samosir",
+   "prov": "12"
+  },
+  {
+   "kode": "12.18",
+   "nama": "Kabupaten Serdang Bedagai",
+   "jenis": "Kabupaten",
+   "inti": "Serdang Bedagai",
+   "tampil": "Kab. Serdang Bedagai",
+   "prov": "12"
+  },
+  {
+   "kode": "12.19",
+   "nama": "Kabupaten Batu Bara",
+   "jenis": "Kabupaten",
+   "inti": "Batu Bara",
+   "tampil": "Kab. Batu Bara",
+   "prov": "12"
+  },
+  {
+   "kode": "12.20",
+   "nama": "Kabupaten Padang Lawas Utara",
+   "jenis": "Kabupaten",
+   "inti": "Padang Lawas Utara",
+   "tampil": "Kab. Padang Lawas Utara",
+   "prov": "12"
+  },
+  {
+   "kode": "12.21",
+   "nama": "Kabupaten Padang Lawas",
+   "jenis": "Kabupaten",
+   "inti": "Padang Lawas",
+   "tampil": "Kab. Padang Lawas",
+   "prov": "12"
+  },
+  {
+   "kode": "12.22",
+   "nama": "Kabupaten Labuhanbatu Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Labuhanbatu Selatan",
+   "tampil": "Kab. Labuhanbatu Selatan",
+   "prov": "12"
+  },
+  {
+   "kode": "12.23",
+   "nama": "Kabupaten Labuhanbatu Utara",
+   "jenis": "Kabupaten",
+   "inti": "Labuhanbatu Utara",
+   "tampil": "Kab. Labuhanbatu Utara",
+   "prov": "12"
+  },
+  {
+   "kode": "12.24",
+   "nama": "Kabupaten Nias Utara",
+   "jenis": "Kabupaten",
+   "inti": "Nias Utara",
+   "tampil": "Kab. Nias Utara",
+   "prov": "12"
+  },
+  {
+   "kode": "12.25",
+   "nama": "Kabupaten Nias Barat",
+   "jenis": "Kabupaten",
+   "inti": "Nias Barat",
+   "tampil": "Kab. Nias Barat",
+   "prov": "12"
+  },
+  {
+   "kode": "12.71",
+   "nama": "Kota Medan",
+   "jenis": "Kota",
+   "inti": "Medan",
+   "tampil": "Kota Medan",
+   "prov": "12"
+  },
+  {
+   "kode": "12.72",
+   "nama": "Kota Pematangsiantar",
+   "jenis": "Kota",
+   "inti": "Pematangsiantar",
+   "tampil": "Kota Pematangsiantar",
+   "prov": "12"
+  },
+  {
+   "kode": "12.73",
+   "nama": "Kota Sibolga",
+   "jenis": "Kota",
+   "inti": "Sibolga",
+   "tampil": "Kota Sibolga",
+   "prov": "12"
+  },
+  {
+   "kode": "12.74",
+   "nama": "Kota Tanjungbalai",
+   "jenis": "Kota",
+   "inti": "Tanjungbalai",
+   "tampil": "Kota Tanjungbalai",
+   "prov": "12"
+  },
+  {
+   "kode": "12.75",
+   "nama": "Kota Binjai",
+   "jenis": "Kota",
+   "inti": "Binjai",
+   "tampil": "Kota Binjai",
+   "prov": "12"
+  },
+  {
+   "kode": "12.76",
+   "nama": "Kota Tebing Tinggi",
+   "jenis": "Kota",
+   "inti": "Tebing Tinggi",
+   "tampil": "Kota Tebing Tinggi",
+   "prov": "12"
+  },
+  {
+   "kode": "12.77",
+   "nama": "Kota Padangsidimpuan",
+   "jenis": "Kota",
+   "inti": "Padangsidimpuan",
+   "tampil": "Kota Padangsidimpuan",
+   "prov": "12"
+  },
+  {
+   "kode": "12.78",
+   "nama": "Kota Gunungsitoli",
+   "jenis": "Kota",
+   "inti": "Gunungsitoli",
+   "tampil": "Kota Gunungsitoli",
+   "prov": "12"
+  },
+  {
+   "kode": "13.01",
+   "nama": "Kabupaten Pesisir Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Pesisir Selatan",
+   "tampil": "Kab. Pesisir Selatan",
+   "prov": "13"
+  },
+  {
+   "kode": "13.02",
+   "nama": "Kabupaten Solok",
+   "jenis": "Kabupaten",
+   "inti": "Solok",
+   "tampil": "Kab. Solok",
+   "prov": "13"
+  },
+  {
+   "kode": "13.03",
+   "nama": "Kabupaten Sijunjung",
+   "jenis": "Kabupaten",
+   "inti": "Sijunjung",
+   "tampil": "Kab. Sijunjung",
+   "prov": "13"
+  },
+  {
+   "kode": "13.04",
+   "nama": "Kabupaten Tanah Datar",
+   "jenis": "Kabupaten",
+   "inti": "Tanah Datar",
+   "tampil": "Kab. Tanah Datar",
+   "prov": "13"
+  },
+  {
+   "kode": "13.05",
+   "nama": "Kabupaten Padang Pariaman",
+   "jenis": "Kabupaten",
+   "inti": "Padang Pariaman",
+   "tampil": "Kab. Padang Pariaman",
+   "prov": "13"
+  },
+  {
+   "kode": "13.06",
+   "nama": "Kabupaten Agam",
+   "jenis": "Kabupaten",
+   "inti": "Agam",
+   "tampil": "Kab. Agam",
+   "prov": "13"
+  },
+  {
+   "kode": "13.07",
+   "nama": "Kabupaten Lima Puluh Kota",
+   "jenis": "Kabupaten",
+   "inti": "Lima Puluh Kota",
+   "tampil": "Kab. Lima Puluh Kota",
+   "prov": "13"
+  },
+  {
+   "kode": "13.08",
+   "nama": "Kabupaten Pasaman",
+   "jenis": "Kabupaten",
+   "inti": "Pasaman",
+   "tampil": "Kab. Pasaman",
+   "prov": "13"
+  },
+  {
+   "kode": "13.09",
+   "nama": "Kabupaten Kepulauan Mentawai",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Mentawai",
+   "tampil": "Kab. Kepulauan Mentawai",
+   "prov": "13"
+  },
+  {
+   "kode": "13.10",
+   "nama": "Kabupaten Dharmasraya",
+   "jenis": "Kabupaten",
+   "inti": "Dharmasraya",
+   "tampil": "Kab. Dharmasraya",
+   "prov": "13"
+  },
+  {
+   "kode": "13.11",
+   "nama": "Kabupaten Solok Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Solok Selatan",
+   "tampil": "Kab. Solok Selatan",
+   "prov": "13"
+  },
+  {
+   "kode": "13.12",
+   "nama": "Kabupaten Pasaman Barat",
+   "jenis": "Kabupaten",
+   "inti": "Pasaman Barat",
+   "tampil": "Kab. Pasaman Barat",
+   "prov": "13"
+  },
+  {
+   "kode": "13.71",
+   "nama": "Kota Padang",
+   "jenis": "Kota",
+   "inti": "Padang",
+   "tampil": "Kota Padang",
+   "prov": "13"
+  },
+  {
+   "kode": "13.72",
+   "nama": "Kota Solok",
+   "jenis": "Kota",
+   "inti": "Solok",
+   "tampil": "Kota Solok",
+   "prov": "13"
+  },
+  {
+   "kode": "13.73",
+   "nama": "Kota Sawahlunto",
+   "jenis": "Kota",
+   "inti": "Sawahlunto",
+   "tampil": "Kota Sawahlunto",
+   "prov": "13"
+  },
+  {
+   "kode": "13.74",
+   "nama": "Kota Padang Panjang",
+   "jenis": "Kota",
+   "inti": "Padang Panjang",
+   "tampil": "Kota Padang Panjang",
+   "prov": "13"
+  },
+  {
+   "kode": "13.75",
+   "nama": "Kota Bukittinggi",
+   "jenis": "Kota",
+   "inti": "Bukittinggi",
+   "tampil": "Kota Bukittinggi",
+   "prov": "13"
+  },
+  {
+   "kode": "13.76",
+   "nama": "Kota Payakumbuh",
+   "jenis": "Kota",
+   "inti": "Payakumbuh",
+   "tampil": "Kota Payakumbuh",
+   "prov": "13"
+  },
+  {
+   "kode": "13.77",
+   "nama": "Kota Pariaman",
+   "jenis": "Kota",
+   "inti": "Pariaman",
+   "tampil": "Kota Pariaman",
+   "prov": "13"
+  },
+  {
+   "kode": "14.01",
+   "nama": "Kabupaten Kampar",
+   "jenis": "Kabupaten",
+   "inti": "Kampar",
+   "tampil": "Kab. Kampar",
+   "prov": "14"
+  },
+  {
+   "kode": "14.02",
+   "nama": "Kabupaten Indragiri Hulu",
+   "jenis": "Kabupaten",
+   "inti": "Indragiri Hulu",
+   "tampil": "Kab. Indragiri Hulu",
+   "prov": "14"
+  },
+  {
+   "kode": "14.03",
+   "nama": "Kabupaten Bengkalis",
+   "jenis": "Kabupaten",
+   "inti": "Bengkalis",
+   "tampil": "Kab. Bengkalis",
+   "prov": "14"
+  },
+  {
+   "kode": "14.04",
+   "nama": "Kabupaten Indragiri Hilir",
+   "jenis": "Kabupaten",
+   "inti": "Indragiri Hilir",
+   "tampil": "Kab. Indragiri Hilir",
+   "prov": "14"
+  },
+  {
+   "kode": "14.05",
+   "nama": "Kabupaten Pelalawan",
+   "jenis": "Kabupaten",
+   "inti": "Pelalawan",
+   "tampil": "Kab. Pelalawan",
+   "prov": "14"
+  },
+  {
+   "kode": "14.06",
+   "nama": "Kabupaten Rokan Hulu",
+   "jenis": "Kabupaten",
+   "inti": "Rokan Hulu",
+   "tampil": "Kab. Rokan Hulu",
+   "prov": "14"
+  },
+  {
+   "kode": "14.07",
+   "nama": "Kabupaten Rokan Hilir",
+   "jenis": "Kabupaten",
+   "inti": "Rokan Hilir",
+   "tampil": "Kab. Rokan Hilir",
+   "prov": "14"
+  },
+  {
+   "kode": "14.08",
+   "nama": "Kabupaten Siak",
+   "jenis": "Kabupaten",
+   "inti": "Siak",
+   "tampil": "Kab. Siak",
+   "prov": "14"
+  },
+  {
+   "kode": "14.09",
+   "nama": "Kabupaten Kuantan Singingi",
+   "jenis": "Kabupaten",
+   "inti": "Kuantan Singingi",
+   "tampil": "Kab. Kuantan Singingi",
+   "prov": "14"
+  },
+  {
+   "kode": "14.10",
+   "nama": "Kabupaten Kepulauan Meranti",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Meranti",
+   "tampil": "Kab. Kepulauan Meranti",
+   "prov": "14"
+  },
+  {
+   "kode": "14.71",
+   "nama": "Kota Pekanbaru",
+   "jenis": "Kota",
+   "inti": "Pekanbaru",
+   "tampil": "Kota Pekanbaru",
+   "prov": "14"
+  },
+  {
+   "kode": "14.72",
+   "nama": "Kota Dumai",
+   "jenis": "Kota",
+   "inti": "Dumai",
+   "tampil": "Kota Dumai",
+   "prov": "14"
+  },
+  {
+   "kode": "15.01",
+   "nama": "Kabupaten Kerinci",
+   "jenis": "Kabupaten",
+   "inti": "Kerinci",
+   "tampil": "Kab. Kerinci",
+   "prov": "15"
+  },
+  {
+   "kode": "15.02",
+   "nama": "Kabupaten Merangin",
+   "jenis": "Kabupaten",
+   "inti": "Merangin",
+   "tampil": "Kab. Merangin",
+   "prov": "15"
+  },
+  {
+   "kode": "15.03",
+   "nama": "Kabupaten Sarolangun",
+   "jenis": "Kabupaten",
+   "inti": "Sarolangun",
+   "tampil": "Kab. Sarolangun",
+   "prov": "15"
+  },
+  {
+   "kode": "15.04",
+   "nama": "Kabupaten Batanghari",
+   "jenis": "Kabupaten",
+   "inti": "Batanghari",
+   "tampil": "Kab. Batanghari",
+   "prov": "15"
+  },
+  {
+   "kode": "15.05",
+   "nama": "Kabupaten Muaro Jambi",
+   "jenis": "Kabupaten",
+   "inti": "Muaro Jambi",
+   "tampil": "Kab. Muaro Jambi",
+   "prov": "15"
+  },
+  {
+   "kode": "15.06",
+   "nama": "Kabupaten Tanjung Jabung Barat",
+   "jenis": "Kabupaten",
+   "inti": "Tanjung Jabung Barat",
+   "tampil": "Kab. Tanjung Jabung Barat",
+   "prov": "15"
+  },
+  {
+   "kode": "15.07",
+   "nama": "Kabupaten Tanjung Jabung Timur",
+   "jenis": "Kabupaten",
+   "inti": "Tanjung Jabung Timur",
+   "tampil": "Kab. Tanjung Jabung Timur",
+   "prov": "15"
+  },
+  {
+   "kode": "15.08",
+   "nama": "Kabupaten Bungo",
+   "jenis": "Kabupaten",
+   "inti": "Bungo",
+   "tampil": "Kab. Bungo",
+   "prov": "15"
+  },
+  {
+   "kode": "15.09",
+   "nama": "Kabupaten Tebo",
+   "jenis": "Kabupaten",
+   "inti": "Tebo",
+   "tampil": "Kab. Tebo",
+   "prov": "15"
+  },
+  {
+   "kode": "15.71",
+   "nama": "Kota Jambi",
+   "jenis": "Kota",
+   "inti": "Jambi",
+   "tampil": "Kota Jambi",
+   "prov": "15"
+  },
+  {
+   "kode": "15.72",
+   "nama": "Kota Sungai Penuh",
+   "jenis": "Kota",
+   "inti": "Sungai Penuh",
+   "tampil": "Kota Sungai Penuh",
+   "prov": "15"
+  },
+  {
+   "kode": "16.01",
+   "nama": "Kabupaten Ogan Komering Ulu",
+   "jenis": "Kabupaten",
+   "inti": "Ogan Komering Ulu",
+   "tampil": "Kab. Ogan Komering Ulu",
+   "prov": "16"
+  },
+  {
+   "kode": "16.02",
+   "nama": "Kabupaten Ogan Komering Ilir",
+   "jenis": "Kabupaten",
+   "inti": "Ogan Komering Ilir",
+   "tampil": "Kab. Ogan Komering Ilir",
+   "prov": "16"
+  },
+  {
+   "kode": "16.03",
+   "nama": "Kabupaten Muara Enim",
+   "jenis": "Kabupaten",
+   "inti": "Muara Enim",
+   "tampil": "Kab. Muara Enim",
+   "prov": "16"
+  },
+  {
+   "kode": "16.04",
+   "nama": "Kabupaten Lahat",
+   "jenis": "Kabupaten",
+   "inti": "Lahat",
+   "tampil": "Kab. Lahat",
+   "prov": "16"
+  },
+  {
+   "kode": "16.05",
+   "nama": "Kabupaten Musi Rawas",
+   "jenis": "Kabupaten",
+   "inti": "Musi Rawas",
+   "tampil": "Kab. Musi Rawas",
+   "prov": "16"
+  },
+  {
+   "kode": "16.06",
+   "nama": "Kabupaten Musi Banyuasin",
+   "jenis": "Kabupaten",
+   "inti": "Musi Banyuasin",
+   "tampil": "Kab. Musi Banyuasin",
+   "prov": "16"
+  },
+  {
+   "kode": "16.07",
+   "nama": "Kabupaten Banyuasin",
+   "jenis": "Kabupaten",
+   "inti": "Banyuasin",
+   "tampil": "Kab. Banyuasin",
+   "prov": "16"
+  },
+  {
+   "kode": "16.08",
+   "nama": "Kabupaten Ogan Komering Ulu Timur",
+   "jenis": "Kabupaten",
+   "inti": "Ogan Komering Ulu Timur",
+   "tampil": "Kab. Ogan Komering Ulu Timur",
+   "prov": "16"
+  },
+  {
+   "kode": "16.09",
+   "nama": "Kabupaten Ogan Komering Ulu Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Ogan Komering Ulu Selatan",
+   "tampil": "Kab. Ogan Komering Ulu Selatan",
+   "prov": "16"
+  },
+  {
+   "kode": "16.10",
+   "nama": "Kabupaten Ogan Ilir",
+   "jenis": "Kabupaten",
+   "inti": "Ogan Ilir",
+   "tampil": "Kab. Ogan Ilir",
+   "prov": "16"
+  },
+  {
+   "kode": "16.11",
+   "nama": "Kabupaten Empat Lawang",
+   "jenis": "Kabupaten",
+   "inti": "Empat Lawang",
+   "tampil": "Kab. Empat Lawang",
+   "prov": "16"
+  },
+  {
+   "kode": "16.12",
+   "nama": "Kabupaten Penukal Abab Lematang Ilir",
+   "jenis": "Kabupaten",
+   "inti": "Penukal Abab Lematang Ilir",
+   "tampil": "Kab. Penukal Abab Lematang Ilir",
+   "prov": "16"
+  },
+  {
+   "kode": "16.13",
+   "nama": "Kabupaten Musi Rawas Utara",
+   "jenis": "Kabupaten",
+   "inti": "Musi Rawas Utara",
+   "tampil": "Kab. Musi Rawas Utara",
+   "prov": "16"
+  },
+  {
+   "kode": "16.71",
+   "nama": "Kota Palembang",
+   "jenis": "Kota",
+   "inti": "Palembang",
+   "tampil": "Kota Palembang",
+   "prov": "16"
+  },
+  {
+   "kode": "16.72",
+   "nama": "Kota Pagar Alam",
+   "jenis": "Kota",
+   "inti": "Pagar Alam",
+   "tampil": "Kota Pagar Alam",
+   "prov": "16"
+  },
+  {
+   "kode": "16.73",
+   "nama": "Kota Lubuk Linggau",
+   "jenis": "Kota",
+   "inti": "Lubuk Linggau",
+   "tampil": "Kota Lubuk Linggau",
+   "prov": "16"
+  },
+  {
+   "kode": "16.74",
+   "nama": "Kota Prabumulih",
+   "jenis": "Kota",
+   "inti": "Prabumulih",
+   "tampil": "Kota Prabumulih",
+   "prov": "16"
+  },
+  {
+   "kode": "17.01",
+   "nama": "Kabupaten Bengkulu Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Bengkulu Selatan",
+   "tampil": "Kab. Bengkulu Selatan",
+   "prov": "17"
+  },
+  {
+   "kode": "17.02",
+   "nama": "Kabupaten Rejang Lebong",
+   "jenis": "Kabupaten",
+   "inti": "Rejang Lebong",
+   "tampil": "Kab. Rejang Lebong",
+   "prov": "17"
+  },
+  {
+   "kode": "17.03",
+   "nama": "Kabupaten Bengkulu Utara",
+   "jenis": "Kabupaten",
+   "inti": "Bengkulu Utara",
+   "tampil": "Kab. Bengkulu Utara",
+   "prov": "17"
+  },
+  {
+   "kode": "17.04",
+   "nama": "Kabupaten Kaur",
+   "jenis": "Kabupaten",
+   "inti": "Kaur",
+   "tampil": "Kab. Kaur",
+   "prov": "17"
+  },
+  {
+   "kode": "17.05",
+   "nama": "Kabupaten Seluma",
+   "jenis": "Kabupaten",
+   "inti": "Seluma",
+   "tampil": "Kab. Seluma",
+   "prov": "17"
+  },
+  {
+   "kode": "17.06",
+   "nama": "Kabupaten Mukomuko",
+   "jenis": "Kabupaten",
+   "inti": "Mukomuko",
+   "tampil": "Kab. Mukomuko",
+   "prov": "17"
+  },
+  {
+   "kode": "17.07",
+   "nama": "Kabupaten Lebong",
+   "jenis": "Kabupaten",
+   "inti": "Lebong",
+   "tampil": "Kab. Lebong",
+   "prov": "17"
+  },
+  {
+   "kode": "17.08",
+   "nama": "Kabupaten Kepahiang",
+   "jenis": "Kabupaten",
+   "inti": "Kepahiang",
+   "tampil": "Kab. Kepahiang",
+   "prov": "17"
+  },
+  {
+   "kode": "17.09",
+   "nama": "Kabupaten Bengkulu Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Bengkulu Tengah",
+   "tampil": "Kab. Bengkulu Tengah",
+   "prov": "17"
+  },
+  {
+   "kode": "17.71",
+   "nama": "Kota Bengkulu",
+   "jenis": "Kota",
+   "inti": "Bengkulu",
+   "tampil": "Kota Bengkulu",
+   "prov": "17"
+  },
+  {
+   "kode": "18.01",
+   "nama": "Kabupaten Lampung Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Lampung Selatan",
+   "tampil": "Kab. Lampung Selatan",
+   "prov": "18"
+  },
+  {
+   "kode": "18.02",
+   "nama": "Kabupaten Lampung Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Lampung Tengah",
+   "tampil": "Kab. Lampung Tengah",
+   "prov": "18"
+  },
+  {
+   "kode": "18.03",
+   "nama": "Kabupaten Lampung Utara",
+   "jenis": "Kabupaten",
+   "inti": "Lampung Utara",
+   "tampil": "Kab. Lampung Utara",
+   "prov": "18"
+  },
+  {
+   "kode": "18.04",
+   "nama": "Kabupaten Lampung Barat",
+   "jenis": "Kabupaten",
+   "inti": "Lampung Barat",
+   "tampil": "Kab. Lampung Barat",
+   "prov": "18"
+  },
+  {
+   "kode": "18.05",
+   "nama": "Kabupaten Tulang Bawang",
+   "jenis": "Kabupaten",
+   "inti": "Tulang Bawang",
+   "tampil": "Kab. Tulang Bawang",
+   "prov": "18"
+  },
+  {
+   "kode": "18.06",
+   "nama": "Kabupaten Tanggamus",
+   "jenis": "Kabupaten",
+   "inti": "Tanggamus",
+   "tampil": "Kab. Tanggamus",
+   "prov": "18"
+  },
+  {
+   "kode": "18.07",
+   "nama": "Kabupaten Lampung Timur",
+   "jenis": "Kabupaten",
+   "inti": "Lampung Timur",
+   "tampil": "Kab. Lampung Timur",
+   "prov": "18"
+  },
+  {
+   "kode": "18.08",
+   "nama": "Kabupaten Way Kanan",
+   "jenis": "Kabupaten",
+   "inti": "Way Kanan",
+   "tampil": "Kab. Way Kanan",
+   "prov": "18"
+  },
+  {
+   "kode": "18.09",
+   "nama": "Kabupaten Pesawaran",
+   "jenis": "Kabupaten",
+   "inti": "Pesawaran",
+   "tampil": "Kab. Pesawaran",
+   "prov": "18"
+  },
+  {
+   "kode": "18.10",
+   "nama": "Kabupaten Pringsewu",
+   "jenis": "Kabupaten",
+   "inti": "Pringsewu",
+   "tampil": "Kab. Pringsewu",
+   "prov": "18"
+  },
+  {
+   "kode": "18.11",
+   "nama": "Kabupaten Mesuji",
+   "jenis": "Kabupaten",
+   "inti": "Mesuji",
+   "tampil": "Kab. Mesuji",
+   "prov": "18"
+  },
+  {
+   "kode": "18.12",
+   "nama": "Kabupaten Tulang Bawang Barat",
+   "jenis": "Kabupaten",
+   "inti": "Tulang Bawang Barat",
+   "tampil": "Kab. Tulang Bawang Barat",
+   "prov": "18"
+  },
+  {
+   "kode": "18.13",
+   "nama": "Kabupaten Pesisir Barat",
+   "jenis": "Kabupaten",
+   "inti": "Pesisir Barat",
+   "tampil": "Kab. Pesisir Barat",
+   "prov": "18"
+  },
+  {
+   "kode": "18.71",
+   "nama": "Kota Bandar Lampung",
+   "jenis": "Kota",
+   "inti": "Bandar Lampung",
+   "tampil": "Kota Bandar Lampung",
+   "prov": "18"
+  },
+  {
+   "kode": "18.72",
+   "nama": "Kota Metro",
+   "jenis": "Kota",
+   "inti": "Metro",
+   "tampil": "Kota Metro",
+   "prov": "18"
+  },
+  {
+   "kode": "19.01",
+   "nama": "Kabupaten Bangka",
+   "jenis": "Kabupaten",
+   "inti": "Bangka",
+   "tampil": "Kab. Bangka",
+   "prov": "19"
+  },
+  {
+   "kode": "19.02",
+   "nama": "Kabupaten Belitung",
+   "jenis": "Kabupaten",
+   "inti": "Belitung",
+   "tampil": "Kab. Belitung",
+   "prov": "19"
+  },
+  {
+   "kode": "19.03",
+   "nama": "Kabupaten Bangka Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Bangka Selatan",
+   "tampil": "Kab. Bangka Selatan",
+   "prov": "19"
+  },
+  {
+   "kode": "19.04",
+   "nama": "Kabupaten Bangka Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Bangka Tengah",
+   "tampil": "Kab. Bangka Tengah",
+   "prov": "19"
+  },
+  {
+   "kode": "19.05",
+   "nama": "Kabupaten Bangka Barat",
+   "jenis": "Kabupaten",
+   "inti": "Bangka Barat",
+   "tampil": "Kab. Bangka Barat",
+   "prov": "19"
+  },
+  {
+   "kode": "19.06",
+   "nama": "Kabupaten Belitung Timur",
+   "jenis": "Kabupaten",
+   "inti": "Belitung Timur",
+   "tampil": "Kab. Belitung Timur",
+   "prov": "19"
+  },
+  {
+   "kode": "19.71",
+   "nama": "Kota Pangkal Pinang",
+   "jenis": "Kota",
+   "inti": "Pangkal Pinang",
+   "tampil": "Kota Pangkal Pinang",
+   "prov": "19"
+  },
+  {
+   "kode": "21.01",
+   "nama": "Kabupaten Bintan",
+   "jenis": "Kabupaten",
+   "inti": "Bintan",
+   "tampil": "Kab. Bintan",
+   "prov": "21"
+  },
+  {
+   "kode": "21.02",
+   "nama": "Kabupaten Karimun",
+   "jenis": "Kabupaten",
+   "inti": "Karimun",
+   "tampil": "Kab. Karimun",
+   "prov": "21"
+  },
+  {
+   "kode": "21.03",
+   "nama": "Kabupaten Natuna",
+   "jenis": "Kabupaten",
+   "inti": "Natuna",
+   "tampil": "Kab. Natuna",
+   "prov": "21"
+  },
+  {
+   "kode": "21.04",
+   "nama": "Kabupaten Lingga",
+   "jenis": "Kabupaten",
+   "inti": "Lingga",
+   "tampil": "Kab. Lingga",
+   "prov": "21"
+  },
+  {
+   "kode": "21.05",
+   "nama": "Kabupaten Kepulauan Anambas",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Anambas",
+   "tampil": "Kab. Kepulauan Anambas",
+   "prov": "21"
+  },
+  {
+   "kode": "21.71",
+   "nama": "Kota Batam",
+   "jenis": "Kota",
+   "inti": "Batam",
+   "tampil": "Kota Batam",
+   "prov": "21"
+  },
+  {
+   "kode": "21.72",
+   "nama": "Kota Tanjung Pinang",
+   "jenis": "Kota",
+   "inti": "Tanjung Pinang",
+   "tampil": "Kota Tanjung Pinang",
+   "prov": "21"
+  },
+  {
+   "kode": "31.01",
+   "nama": "Kabupaten Administrasi Kepulauan Seribu",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Seribu",
+   "tampil": "Kab. Kepulauan Seribu",
+   "prov": "31"
+  },
+  {
+   "kode": "31.71",
+   "nama": "Kota Administrasi Jakarta Pusat",
+   "jenis": "Kota",
+   "inti": "Jakarta Pusat",
+   "tampil": "Kota Jakarta Pusat",
+   "prov": "31"
+  },
+  {
+   "kode": "31.72",
+   "nama": "Kota Administrasi Jakarta Utara",
+   "jenis": "Kota",
+   "inti": "Jakarta Utara",
+   "tampil": "Kota Jakarta Utara",
+   "prov": "31"
+  },
+  {
+   "kode": "31.73",
+   "nama": "Kota Administrasi Jakarta Barat",
+   "jenis": "Kota",
+   "inti": "Jakarta Barat",
+   "tampil": "Kota Jakarta Barat",
+   "prov": "31"
+  },
+  {
+   "kode": "31.74",
+   "nama": "Kota Administrasi Jakarta Selatan",
+   "jenis": "Kota",
+   "inti": "Jakarta Selatan",
+   "tampil": "Kota Jakarta Selatan",
+   "prov": "31"
+  },
+  {
+   "kode": "31.75",
+   "nama": "Kota Administrasi Jakarta Timur",
+   "jenis": "Kota",
+   "inti": "Jakarta Timur",
+   "tampil": "Kota Jakarta Timur",
+   "prov": "31"
+  },
+  {
+   "kode": "32.01",
+   "nama": "Kabupaten Bogor",
+   "jenis": "Kabupaten",
+   "inti": "Bogor",
+   "tampil": "Kab. Bogor",
+   "prov": "32"
+  },
+  {
+   "kode": "32.02",
+   "nama": "Kabupaten Sukabumi",
+   "jenis": "Kabupaten",
+   "inti": "Sukabumi",
+   "tampil": "Kab. Sukabumi",
+   "prov": "32"
+  },
+  {
+   "kode": "32.03",
+   "nama": "Kabupaten Cianjur",
+   "jenis": "Kabupaten",
+   "inti": "Cianjur",
+   "tampil": "Kab. Cianjur",
+   "prov": "32"
+  },
+  {
+   "kode": "32.04",
+   "nama": "Kabupaten Bandung",
+   "jenis": "Kabupaten",
+   "inti": "Bandung",
+   "tampil": "Kab. Bandung",
+   "prov": "32"
+  },
+  {
+   "kode": "32.05",
+   "nama": "Kabupaten Garut",
+   "jenis": "Kabupaten",
+   "inti": "Garut",
+   "tampil": "Kab. Garut",
+   "prov": "32"
+  },
+  {
+   "kode": "32.06",
+   "nama": "Kabupaten Tasikmalaya",
+   "jenis": "Kabupaten",
+   "inti": "Tasikmalaya",
+   "tampil": "Kab. Tasikmalaya",
+   "prov": "32"
+  },
+  {
+   "kode": "32.07",
+   "nama": "Kabupaten Ciamis",
+   "jenis": "Kabupaten",
+   "inti": "Ciamis",
+   "tampil": "Kab. Ciamis",
+   "prov": "32"
+  },
+  {
+   "kode": "32.08",
+   "nama": "Kabupaten Kuningan",
+   "jenis": "Kabupaten",
+   "inti": "Kuningan",
+   "tampil": "Kab. Kuningan",
+   "prov": "32"
+  },
+  {
+   "kode": "32.09",
+   "nama": "Kabupaten Cirebon",
+   "jenis": "Kabupaten",
+   "inti": "Cirebon",
+   "tampil": "Kab. Cirebon",
+   "prov": "32"
+  },
+  {
+   "kode": "32.10",
+   "nama": "Kabupaten Majalengka",
+   "jenis": "Kabupaten",
+   "inti": "Majalengka",
+   "tampil": "Kab. Majalengka",
+   "prov": "32"
+  },
+  {
+   "kode": "32.11",
+   "nama": "Kabupaten Sumedang",
+   "jenis": "Kabupaten",
+   "inti": "Sumedang",
+   "tampil": "Kab. Sumedang",
+   "prov": "32"
+  },
+  {
+   "kode": "32.12",
+   "nama": "Kabupaten Indramayu",
+   "jenis": "Kabupaten",
+   "inti": "Indramayu",
+   "tampil": "Kab. Indramayu",
+   "prov": "32"
+  },
+  {
+   "kode": "32.13",
+   "nama": "Kabupaten Subang",
+   "jenis": "Kabupaten",
+   "inti": "Subang",
+   "tampil": "Kab. Subang",
+   "prov": "32"
+  },
+  {
+   "kode": "32.14",
+   "nama": "Kabupaten Purwakarta",
+   "jenis": "Kabupaten",
+   "inti": "Purwakarta",
+   "tampil": "Kab. Purwakarta",
+   "prov": "32"
+  },
+  {
+   "kode": "32.15",
+   "nama": "Kabupaten Karawang",
+   "jenis": "Kabupaten",
+   "inti": "Karawang",
+   "tampil": "Kab. Karawang",
+   "prov": "32"
+  },
+  {
+   "kode": "32.16",
+   "nama": "Kabupaten Bekasi",
+   "jenis": "Kabupaten",
+   "inti": "Bekasi",
+   "tampil": "Kab. Bekasi",
+   "prov": "32"
+  },
+  {
+   "kode": "32.17",
+   "nama": "Kabupaten Bandung Barat",
+   "jenis": "Kabupaten",
+   "inti": "Bandung Barat",
+   "tampil": "Kab. Bandung Barat",
+   "prov": "32"
+  },
+  {
+   "kode": "32.18",
+   "nama": "Kabupaten Pangandaran",
+   "jenis": "Kabupaten",
+   "inti": "Pangandaran",
+   "tampil": "Kab. Pangandaran",
+   "prov": "32"
+  },
+  {
+   "kode": "32.71",
+   "nama": "Kota Bogor",
+   "jenis": "Kota",
+   "inti": "Bogor",
+   "tampil": "Kota Bogor",
+   "prov": "32"
+  },
+  {
+   "kode": "32.72",
+   "nama": "Kota Sukabumi",
+   "jenis": "Kota",
+   "inti": "Sukabumi",
+   "tampil": "Kota Sukabumi",
+   "prov": "32"
+  },
+  {
+   "kode": "32.73",
+   "nama": "Kota Bandung",
+   "jenis": "Kota",
+   "inti": "Bandung",
+   "tampil": "Kota Bandung",
+   "prov": "32"
+  },
+  {
+   "kode": "32.74",
+   "nama": "Kota Cirebon",
+   "jenis": "Kota",
+   "inti": "Cirebon",
+   "tampil": "Kota Cirebon",
+   "prov": "32"
+  },
+  {
+   "kode": "32.75",
+   "nama": "Kota Bekasi",
+   "jenis": "Kota",
+   "inti": "Bekasi",
+   "tampil": "Kota Bekasi",
+   "prov": "32"
+  },
+  {
+   "kode": "32.76",
+   "nama": "Kota Depok",
+   "jenis": "Kota",
+   "inti": "Depok",
+   "tampil": "Kota Depok",
+   "prov": "32"
+  },
+  {
+   "kode": "32.77",
+   "nama": "Kota Cimahi",
+   "jenis": "Kota",
+   "inti": "Cimahi",
+   "tampil": "Kota Cimahi",
+   "prov": "32"
+  },
+  {
+   "kode": "32.78",
+   "nama": "Kota Tasikmalaya",
+   "jenis": "Kota",
+   "inti": "Tasikmalaya",
+   "tampil": "Kota Tasikmalaya",
+   "prov": "32"
+  },
+  {
+   "kode": "32.79",
+   "nama": "Kota Banjar",
+   "jenis": "Kota",
+   "inti": "Banjar",
+   "tampil": "Kota Banjar",
+   "prov": "32"
+  },
+  {
+   "kode": "33.01",
+   "nama": "Kabupaten Cilacap",
+   "jenis": "Kabupaten",
+   "inti": "Cilacap",
+   "tampil": "Kab. Cilacap",
+   "prov": "33"
+  },
+  {
+   "kode": "33.02",
+   "nama": "Kabupaten Banyumas",
+   "jenis": "Kabupaten",
+   "inti": "Banyumas",
+   "tampil": "Kab. Banyumas",
+   "prov": "33"
+  },
+  {
+   "kode": "33.03",
+   "nama": "Kabupaten Purbalingga",
+   "jenis": "Kabupaten",
+   "inti": "Purbalingga",
+   "tampil": "Kab. Purbalingga",
+   "prov": "33"
+  },
+  {
+   "kode": "33.04",
+   "nama": "Kabupaten Banjarnegara",
+   "jenis": "Kabupaten",
+   "inti": "Banjarnegara",
+   "tampil": "Kab. Banjarnegara",
+   "prov": "33"
+  },
+  {
+   "kode": "33.05",
+   "nama": "Kabupaten Kebumen",
+   "jenis": "Kabupaten",
+   "inti": "Kebumen",
+   "tampil": "Kab. Kebumen",
+   "prov": "33"
+  },
+  {
+   "kode": "33.06",
+   "nama": "Kabupaten Purworejo",
+   "jenis": "Kabupaten",
+   "inti": "Purworejo",
+   "tampil": "Kab. Purworejo",
+   "prov": "33"
+  },
+  {
+   "kode": "33.07",
+   "nama": "Kabupaten Wonosobo",
+   "jenis": "Kabupaten",
+   "inti": "Wonosobo",
+   "tampil": "Kab. Wonosobo",
+   "prov": "33"
+  },
+  {
+   "kode": "33.08",
+   "nama": "Kabupaten Magelang",
+   "jenis": "Kabupaten",
+   "inti": "Magelang",
+   "tampil": "Kab. Magelang",
+   "prov": "33"
+  },
+  {
+   "kode": "33.09",
+   "nama": "Kabupaten Boyolali",
+   "jenis": "Kabupaten",
+   "inti": "Boyolali",
+   "tampil": "Kab. Boyolali",
+   "prov": "33"
+  },
+  {
+   "kode": "33.10",
+   "nama": "Kabupaten Klaten",
+   "jenis": "Kabupaten",
+   "inti": "Klaten",
+   "tampil": "Kab. Klaten",
+   "prov": "33"
+  },
+  {
+   "kode": "33.11",
+   "nama": "Kabupaten Sukoharjo",
+   "jenis": "Kabupaten",
+   "inti": "Sukoharjo",
+   "tampil": "Kab. Sukoharjo",
+   "prov": "33"
+  },
+  {
+   "kode": "33.12",
+   "nama": "Kabupaten Wonogiri",
+   "jenis": "Kabupaten",
+   "inti": "Wonogiri",
+   "tampil": "Kab. Wonogiri",
+   "prov": "33"
+  },
+  {
+   "kode": "33.13",
+   "nama": "Kabupaten Karanganyar",
+   "jenis": "Kabupaten",
+   "inti": "Karanganyar",
+   "tampil": "Kab. Karanganyar",
+   "prov": "33"
+  },
+  {
+   "kode": "33.14",
+   "nama": "Kabupaten Sragen",
+   "jenis": "Kabupaten",
+   "inti": "Sragen",
+   "tampil": "Kab. Sragen",
+   "prov": "33"
+  },
+  {
+   "kode": "33.15",
+   "nama": "Kabupaten Grobogan",
+   "jenis": "Kabupaten",
+   "inti": "Grobogan",
+   "tampil": "Kab. Grobogan",
+   "prov": "33"
+  },
+  {
+   "kode": "33.16",
+   "nama": "Kabupaten Blora",
+   "jenis": "Kabupaten",
+   "inti": "Blora",
+   "tampil": "Kab. Blora",
+   "prov": "33"
+  },
+  {
+   "kode": "33.17",
+   "nama": "Kabupaten Rembang",
+   "jenis": "Kabupaten",
+   "inti": "Rembang",
+   "tampil": "Kab. Rembang",
+   "prov": "33"
+  },
+  {
+   "kode": "33.18",
+   "nama": "Kabupaten Pati",
+   "jenis": "Kabupaten",
+   "inti": "Pati",
+   "tampil": "Kab. Pati",
+   "prov": "33"
+  },
+  {
+   "kode": "33.19",
+   "nama": "Kabupaten Kudus",
+   "jenis": "Kabupaten",
+   "inti": "Kudus",
+   "tampil": "Kab. Kudus",
+   "prov": "33"
+  },
+  {
+   "kode": "33.20",
+   "nama": "Kabupaten Jepara",
+   "jenis": "Kabupaten",
+   "inti": "Jepara",
+   "tampil": "Kab. Jepara",
+   "prov": "33"
+  },
+  {
+   "kode": "33.21",
+   "nama": "Kabupaten Demak",
+   "jenis": "Kabupaten",
+   "inti": "Demak",
+   "tampil": "Kab. Demak",
+   "prov": "33"
+  },
+  {
+   "kode": "33.22",
+   "nama": "Kabupaten Semarang",
+   "jenis": "Kabupaten",
+   "inti": "Semarang",
+   "tampil": "Kab. Semarang",
+   "prov": "33"
+  },
+  {
+   "kode": "33.23",
+   "nama": "Kabupaten Temanggung",
+   "jenis": "Kabupaten",
+   "inti": "Temanggung",
+   "tampil": "Kab. Temanggung",
+   "prov": "33"
+  },
+  {
+   "kode": "33.24",
+   "nama": "Kabupaten Kendal",
+   "jenis": "Kabupaten",
+   "inti": "Kendal",
+   "tampil": "Kab. Kendal",
+   "prov": "33"
+  },
+  {
+   "kode": "33.25",
+   "nama": "Kabupaten Batang",
+   "jenis": "Kabupaten",
+   "inti": "Batang",
+   "tampil": "Kab. Batang",
+   "prov": "33"
+  },
+  {
+   "kode": "33.26",
+   "nama": "Kabupaten Pekalongan",
+   "jenis": "Kabupaten",
+   "inti": "Pekalongan",
+   "tampil": "Kab. Pekalongan",
+   "prov": "33"
+  },
+  {
+   "kode": "33.27",
+   "nama": "Kabupaten Pemalang",
+   "jenis": "Kabupaten",
+   "inti": "Pemalang",
+   "tampil": "Kab. Pemalang",
+   "prov": "33"
+  },
+  {
+   "kode": "33.28",
+   "nama": "Kabupaten Tegal",
+   "jenis": "Kabupaten",
+   "inti": "Tegal",
+   "tampil": "Kab. Tegal",
+   "prov": "33"
+  },
+  {
+   "kode": "33.29",
+   "nama": "Kabupaten Brebes",
+   "jenis": "Kabupaten",
+   "inti": "Brebes",
+   "tampil": "Kab. Brebes",
+   "prov": "33"
+  },
+  {
+   "kode": "33.71",
+   "nama": "Kota Magelang",
+   "jenis": "Kota",
+   "inti": "Magelang",
+   "tampil": "Kota Magelang",
+   "prov": "33"
+  },
+  {
+   "kode": "33.72",
+   "nama": "Kota Surakarta",
+   "jenis": "Kota",
+   "inti": "Surakarta",
+   "tampil": "Kota Surakarta",
+   "prov": "33"
+  },
+  {
+   "kode": "33.73",
+   "nama": "Kota Salatiga",
+   "jenis": "Kota",
+   "inti": "Salatiga",
+   "tampil": "Kota Salatiga",
+   "prov": "33"
+  },
+  {
+   "kode": "33.74",
+   "nama": "Kota Semarang",
+   "jenis": "Kota",
+   "inti": "Semarang",
+   "tampil": "Kota Semarang",
+   "prov": "33"
+  },
+  {
+   "kode": "33.75",
+   "nama": "Kota Pekalongan",
+   "jenis": "Kota",
+   "inti": "Pekalongan",
+   "tampil": "Kota Pekalongan",
+   "prov": "33"
+  },
+  {
+   "kode": "33.76",
+   "nama": "Kota Tegal",
+   "jenis": "Kota",
+   "inti": "Tegal",
+   "tampil": "Kota Tegal",
+   "prov": "33"
+  },
+  {
+   "kode": "34.01",
+   "nama": "Kabupaten Kulon Progo",
+   "jenis": "Kabupaten",
+   "inti": "Kulon Progo",
+   "tampil": "Kab. Kulon Progo",
+   "prov": "34"
+  },
+  {
+   "kode": "34.02",
+   "nama": "Kabupaten Bantul",
+   "jenis": "Kabupaten",
+   "inti": "Bantul",
+   "tampil": "Kab. Bantul",
+   "prov": "34"
+  },
+  {
+   "kode": "34.03",
+   "nama": "Kabupaten Gunungkidul",
+   "jenis": "Kabupaten",
+   "inti": "Gunungkidul",
+   "tampil": "Kab. Gunungkidul",
+   "prov": "34"
+  },
+  {
+   "kode": "34.04",
+   "nama": "Kabupaten Sleman",
+   "jenis": "Kabupaten",
+   "inti": "Sleman",
+   "tampil": "Kab. Sleman",
+   "prov": "34"
+  },
+  {
+   "kode": "34.71",
+   "nama": "Kota Yogyakarta",
+   "jenis": "Kota",
+   "inti": "Yogyakarta",
+   "tampil": "Kota Yogyakarta",
+   "prov": "34"
+  },
+  {
+   "kode": "35.01",
+   "nama": "Kabupaten Pacitan",
+   "jenis": "Kabupaten",
+   "inti": "Pacitan",
+   "tampil": "Kab. Pacitan",
+   "prov": "35"
+  },
+  {
+   "kode": "35.02",
+   "nama": "Kabupaten Ponorogo",
+   "jenis": "Kabupaten",
+   "inti": "Ponorogo",
+   "tampil": "Kab. Ponorogo",
+   "prov": "35"
+  },
+  {
+   "kode": "35.03",
+   "nama": "Kabupaten Trenggalek",
+   "jenis": "Kabupaten",
+   "inti": "Trenggalek",
+   "tampil": "Kab. Trenggalek",
+   "prov": "35"
+  },
+  {
+   "kode": "35.04",
+   "nama": "Kabupaten Tulungagung",
+   "jenis": "Kabupaten",
+   "inti": "Tulungagung",
+   "tampil": "Kab. Tulungagung",
+   "prov": "35"
+  },
+  {
+   "kode": "35.05",
+   "nama": "Kabupaten Blitar",
+   "jenis": "Kabupaten",
+   "inti": "Blitar",
+   "tampil": "Kab. Blitar",
+   "prov": "35"
+  },
+  {
+   "kode": "35.06",
+   "nama": "Kabupaten Kediri",
+   "jenis": "Kabupaten",
+   "inti": "Kediri",
+   "tampil": "Kab. Kediri",
+   "prov": "35"
+  },
+  {
+   "kode": "35.07",
+   "nama": "Kabupaten Malang",
+   "jenis": "Kabupaten",
+   "inti": "Malang",
+   "tampil": "Kab. Malang",
+   "prov": "35"
+  },
+  {
+   "kode": "35.08",
+   "nama": "Kabupaten Lumajang",
+   "jenis": "Kabupaten",
+   "inti": "Lumajang",
+   "tampil": "Kab. Lumajang",
+   "prov": "35"
+  },
+  {
+   "kode": "35.09",
+   "nama": "Kabupaten Jember",
+   "jenis": "Kabupaten",
+   "inti": "Jember",
+   "tampil": "Kab. Jember",
+   "prov": "35"
+  },
+  {
+   "kode": "35.10",
+   "nama": "Kabupaten Banyuwangi",
+   "jenis": "Kabupaten",
+   "inti": "Banyuwangi",
+   "tampil": "Kab. Banyuwangi",
+   "prov": "35"
+  },
+  {
+   "kode": "35.11",
+   "nama": "Kabupaten Bondowoso",
+   "jenis": "Kabupaten",
+   "inti": "Bondowoso",
+   "tampil": "Kab. Bondowoso",
+   "prov": "35"
+  },
+  {
+   "kode": "35.12",
+   "nama": "Kabupaten Situbondo",
+   "jenis": "Kabupaten",
+   "inti": "Situbondo",
+   "tampil": "Kab. Situbondo",
+   "prov": "35"
+  },
+  {
+   "kode": "35.13",
+   "nama": "Kabupaten Probolinggo",
+   "jenis": "Kabupaten",
+   "inti": "Probolinggo",
+   "tampil": "Kab. Probolinggo",
+   "prov": "35"
+  },
+  {
+   "kode": "35.14",
+   "nama": "Kabupaten Pasuruan",
+   "jenis": "Kabupaten",
+   "inti": "Pasuruan",
+   "tampil": "Kab. Pasuruan",
+   "prov": "35"
+  },
+  {
+   "kode": "35.15",
+   "nama": "Kabupaten Sidoarjo",
+   "jenis": "Kabupaten",
+   "inti": "Sidoarjo",
+   "tampil": "Kab. Sidoarjo",
+   "prov": "35"
+  },
+  {
+   "kode": "35.16",
+   "nama": "Kabupaten Mojokerto",
+   "jenis": "Kabupaten",
+   "inti": "Mojokerto",
+   "tampil": "Kab. Mojokerto",
+   "prov": "35"
+  },
+  {
+   "kode": "35.17",
+   "nama": "Kabupaten Jombang",
+   "jenis": "Kabupaten",
+   "inti": "Jombang",
+   "tampil": "Kab. Jombang",
+   "prov": "35"
+  },
+  {
+   "kode": "35.18",
+   "nama": "Kabupaten Nganjuk",
+   "jenis": "Kabupaten",
+   "inti": "Nganjuk",
+   "tampil": "Kab. Nganjuk",
+   "prov": "35"
+  },
+  {
+   "kode": "35.19",
+   "nama": "Kabupaten Madiun",
+   "jenis": "Kabupaten",
+   "inti": "Madiun",
+   "tampil": "Kab. Madiun",
+   "prov": "35"
+  },
+  {
+   "kode": "35.20",
+   "nama": "Kabupaten Magetan",
+   "jenis": "Kabupaten",
+   "inti": "Magetan",
+   "tampil": "Kab. Magetan",
+   "prov": "35"
+  },
+  {
+   "kode": "35.21",
+   "nama": "Kabupaten Ngawi",
+   "jenis": "Kabupaten",
+   "inti": "Ngawi",
+   "tampil": "Kab. Ngawi",
+   "prov": "35"
+  },
+  {
+   "kode": "35.22",
+   "nama": "Kabupaten Bojonegoro",
+   "jenis": "Kabupaten",
+   "inti": "Bojonegoro",
+   "tampil": "Kab. Bojonegoro",
+   "prov": "35"
+  },
+  {
+   "kode": "35.23",
+   "nama": "Kabupaten Tuban",
+   "jenis": "Kabupaten",
+   "inti": "Tuban",
+   "tampil": "Kab. Tuban",
+   "prov": "35"
+  },
+  {
+   "kode": "35.24",
+   "nama": "Kabupaten Lamongan",
+   "jenis": "Kabupaten",
+   "inti": "Lamongan",
+   "tampil": "Kab. Lamongan",
+   "prov": "35"
+  },
+  {
+   "kode": "35.25",
+   "nama": "Kabupaten Gresik",
+   "jenis": "Kabupaten",
+   "inti": "Gresik",
+   "tampil": "Kab. Gresik",
+   "prov": "35"
+  },
+  {
+   "kode": "35.26",
+   "nama": "Kabupaten Bangkalan",
+   "jenis": "Kabupaten",
+   "inti": "Bangkalan",
+   "tampil": "Kab. Bangkalan",
+   "prov": "35"
+  },
+  {
+   "kode": "35.27",
+   "nama": "Kabupaten Sampang",
+   "jenis": "Kabupaten",
+   "inti": "Sampang",
+   "tampil": "Kab. Sampang",
+   "prov": "35"
+  },
+  {
+   "kode": "35.28",
+   "nama": "Kabupaten Pamekasan",
+   "jenis": "Kabupaten",
+   "inti": "Pamekasan",
+   "tampil": "Kab. Pamekasan",
+   "prov": "35"
+  },
+  {
+   "kode": "35.29",
+   "nama": "Kabupaten Sumenep",
+   "jenis": "Kabupaten",
+   "inti": "Sumenep",
+   "tampil": "Kab. Sumenep",
+   "prov": "35"
+  },
+  {
+   "kode": "35.71",
+   "nama": "Kota Kediri",
+   "jenis": "Kota",
+   "inti": "Kediri",
+   "tampil": "Kota Kediri",
+   "prov": "35"
+  },
+  {
+   "kode": "35.72",
+   "nama": "Kota Blitar",
+   "jenis": "Kota",
+   "inti": "Blitar",
+   "tampil": "Kota Blitar",
+   "prov": "35"
+  },
+  {
+   "kode": "35.73",
+   "nama": "Kota Malang",
+   "jenis": "Kota",
+   "inti": "Malang",
+   "tampil": "Kota Malang",
+   "prov": "35"
+  },
+  {
+   "kode": "35.74",
+   "nama": "Kota Probolinggo",
+   "jenis": "Kota",
+   "inti": "Probolinggo",
+   "tampil": "Kota Probolinggo",
+   "prov": "35"
+  },
+  {
+   "kode": "35.75",
+   "nama": "Kota Pasuruan",
+   "jenis": "Kota",
+   "inti": "Pasuruan",
+   "tampil": "Kota Pasuruan",
+   "prov": "35"
+  },
+  {
+   "kode": "35.76",
+   "nama": "Kota Mojokerto",
+   "jenis": "Kota",
+   "inti": "Mojokerto",
+   "tampil": "Kota Mojokerto",
+   "prov": "35"
+  },
+  {
+   "kode": "35.77",
+   "nama": "Kota Madiun",
+   "jenis": "Kota",
+   "inti": "Madiun",
+   "tampil": "Kota Madiun",
+   "prov": "35"
+  },
+  {
+   "kode": "35.78",
+   "nama": "Kota Surabaya",
+   "jenis": "Kota",
+   "inti": "Surabaya",
+   "tampil": "Kota Surabaya",
+   "prov": "35"
+  },
+  {
+   "kode": "35.79",
+   "nama": "Kota Batu",
+   "jenis": "Kota",
+   "inti": "Batu",
+   "tampil": "Kota Batu",
+   "prov": "35"
+  },
+  {
+   "kode": "36.01",
+   "nama": "Kabupaten Pandeglang",
+   "jenis": "Kabupaten",
+   "inti": "Pandeglang",
+   "tampil": "Kab. Pandeglang",
+   "prov": "36"
+  },
+  {
+   "kode": "36.02",
+   "nama": "Kabupaten Lebak",
+   "jenis": "Kabupaten",
+   "inti": "Lebak",
+   "tampil": "Kab. Lebak",
+   "prov": "36"
+  },
+  {
+   "kode": "36.03",
+   "nama": "Kabupaten Tangerang",
+   "jenis": "Kabupaten",
+   "inti": "Tangerang",
+   "tampil": "Kab. Tangerang",
+   "prov": "36"
+  },
+  {
+   "kode": "36.04",
+   "nama": "Kabupaten Serang",
+   "jenis": "Kabupaten",
+   "inti": "Serang",
+   "tampil": "Kab. Serang",
+   "prov": "36"
+  },
+  {
+   "kode": "36.71",
+   "nama": "Kota Tangerang",
+   "jenis": "Kota",
+   "inti": "Tangerang",
+   "tampil": "Kota Tangerang",
+   "prov": "36"
+  },
+  {
+   "kode": "36.72",
+   "nama": "Kota Cilegon",
+   "jenis": "Kota",
+   "inti": "Cilegon",
+   "tampil": "Kota Cilegon",
+   "prov": "36"
+  },
+  {
+   "kode": "36.73",
+   "nama": "Kota Serang",
+   "jenis": "Kota",
+   "inti": "Serang",
+   "tampil": "Kota Serang",
+   "prov": "36"
+  },
+  {
+   "kode": "36.74",
+   "nama": "Kota Tangerang Selatan",
+   "jenis": "Kota",
+   "inti": "Tangerang Selatan",
+   "tampil": "Kota Tangerang Selatan",
+   "prov": "36"
+  },
+  {
+   "kode": "51.01",
+   "nama": "Kabupaten Jembrana",
+   "jenis": "Kabupaten",
+   "inti": "Jembrana",
+   "tampil": "Kab. Jembrana",
+   "prov": "51"
+  },
+  {
+   "kode": "51.02",
+   "nama": "Kabupaten Tabanan",
+   "jenis": "Kabupaten",
+   "inti": "Tabanan",
+   "tampil": "Kab. Tabanan",
+   "prov": "51"
+  },
+  {
+   "kode": "51.03",
+   "nama": "Kabupaten Badung",
+   "jenis": "Kabupaten",
+   "inti": "Badung",
+   "tampil": "Kab. Badung",
+   "prov": "51"
+  },
+  {
+   "kode": "51.04",
+   "nama": "Kabupaten Gianyar",
+   "jenis": "Kabupaten",
+   "inti": "Gianyar",
+   "tampil": "Kab. Gianyar",
+   "prov": "51"
+  },
+  {
+   "kode": "51.05",
+   "nama": "Kabupaten Klungkung",
+   "jenis": "Kabupaten",
+   "inti": "Klungkung",
+   "tampil": "Kab. Klungkung",
+   "prov": "51"
+  },
+  {
+   "kode": "51.06",
+   "nama": "Kabupaten Bangli",
+   "jenis": "Kabupaten",
+   "inti": "Bangli",
+   "tampil": "Kab. Bangli",
+   "prov": "51"
+  },
+  {
+   "kode": "51.07",
+   "nama": "Kabupaten Karangasem",
+   "jenis": "Kabupaten",
+   "inti": "Karangasem",
+   "tampil": "Kab. Karangasem",
+   "prov": "51"
+  },
+  {
+   "kode": "51.08",
+   "nama": "Kabupaten Buleleng",
+   "jenis": "Kabupaten",
+   "inti": "Buleleng",
+   "tampil": "Kab. Buleleng",
+   "prov": "51"
+  },
+  {
+   "kode": "51.71",
+   "nama": "Kota Denpasar",
+   "jenis": "Kota",
+   "inti": "Denpasar",
+   "tampil": "Kota Denpasar",
+   "prov": "51"
+  },
+  {
+   "kode": "52.01",
+   "nama": "Kabupaten Lombok Barat",
+   "jenis": "Kabupaten",
+   "inti": "Lombok Barat",
+   "tampil": "Kab. Lombok Barat",
+   "prov": "52"
+  },
+  {
+   "kode": "52.02",
+   "nama": "Kabupaten Lombok Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Lombok Tengah",
+   "tampil": "Kab. Lombok Tengah",
+   "prov": "52"
+  },
+  {
+   "kode": "52.03",
+   "nama": "Kabupaten Lombok Timur",
+   "jenis": "Kabupaten",
+   "inti": "Lombok Timur",
+   "tampil": "Kab. Lombok Timur",
+   "prov": "52"
+  },
+  {
+   "kode": "52.04",
+   "nama": "Kabupaten Sumbawa",
+   "jenis": "Kabupaten",
+   "inti": "Sumbawa",
+   "tampil": "Kab. Sumbawa",
+   "prov": "52"
+  },
+  {
+   "kode": "52.05",
+   "nama": "Kabupaten Dompu",
+   "jenis": "Kabupaten",
+   "inti": "Dompu",
+   "tampil": "Kab. Dompu",
+   "prov": "52"
+  },
+  {
+   "kode": "52.06",
+   "nama": "Kabupaten Bima",
+   "jenis": "Kabupaten",
+   "inti": "Bima",
+   "tampil": "Kab. Bima",
+   "prov": "52"
+  },
+  {
+   "kode": "52.07",
+   "nama": "Kabupaten Sumbawa Barat",
+   "jenis": "Kabupaten",
+   "inti": "Sumbawa Barat",
+   "tampil": "Kab. Sumbawa Barat",
+   "prov": "52"
+  },
+  {
+   "kode": "52.08",
+   "nama": "Kabupaten Lombok Utara",
+   "jenis": "Kabupaten",
+   "inti": "Lombok Utara",
+   "tampil": "Kab. Lombok Utara",
+   "prov": "52"
+  },
+  {
+   "kode": "52.71",
+   "nama": "Kota Mataram",
+   "jenis": "Kota",
+   "inti": "Mataram",
+   "tampil": "Kota Mataram",
+   "prov": "52"
+  },
+  {
+   "kode": "52.72",
+   "nama": "Kota Bima",
+   "jenis": "Kota",
+   "inti": "Bima",
+   "tampil": "Kota Bima",
+   "prov": "52"
+  },
+  {
+   "kode": "53.01",
+   "nama": "Kabupaten Kupang",
+   "jenis": "Kabupaten",
+   "inti": "Kupang",
+   "tampil": "Kab. Kupang",
+   "prov": "53"
+  },
+  {
+   "kode": "53.02",
+   "nama": "Kabupaten Timor Tengah Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Timor Tengah Selatan",
+   "tampil": "Kab. Timor Tengah Selatan",
+   "prov": "53"
+  },
+  {
+   "kode": "53.03",
+   "nama": "Kabupaten Timor Tengah Utara",
+   "jenis": "Kabupaten",
+   "inti": "Timor Tengah Utara",
+   "tampil": "Kab. Timor Tengah Utara",
+   "prov": "53"
+  },
+  {
+   "kode": "53.04",
+   "nama": "Kabupaten Belu",
+   "jenis": "Kabupaten",
+   "inti": "Belu",
+   "tampil": "Kab. Belu",
+   "prov": "53"
+  },
+  {
+   "kode": "53.05",
+   "nama": "Kabupaten Alor",
+   "jenis": "Kabupaten",
+   "inti": "Alor",
+   "tampil": "Kab. Alor",
+   "prov": "53"
+  },
+  {
+   "kode": "53.06",
+   "nama": "Kabupaten Flores Timur",
+   "jenis": "Kabupaten",
+   "inti": "Flores Timur",
+   "tampil": "Kab. Flores Timur",
+   "prov": "53"
+  },
+  {
+   "kode": "53.07",
+   "nama": "Kabupaten Sikka",
+   "jenis": "Kabupaten",
+   "inti": "Sikka",
+   "tampil": "Kab. Sikka",
+   "prov": "53"
+  },
+  {
+   "kode": "53.08",
+   "nama": "Kabupaten Ende",
+   "jenis": "Kabupaten",
+   "inti": "Ende",
+   "tampil": "Kab. Ende",
+   "prov": "53"
+  },
+  {
+   "kode": "53.09",
+   "nama": "Kabupaten Ngada",
+   "jenis": "Kabupaten",
+   "inti": "Ngada",
+   "tampil": "Kab. Ngada",
+   "prov": "53"
+  },
+  {
+   "kode": "53.10",
+   "nama": "Kabupaten Manggarai",
+   "jenis": "Kabupaten",
+   "inti": "Manggarai",
+   "tampil": "Kab. Manggarai",
+   "prov": "53"
+  },
+  {
+   "kode": "53.11",
+   "nama": "Kabupaten Sumba Timur",
+   "jenis": "Kabupaten",
+   "inti": "Sumba Timur",
+   "tampil": "Kab. Sumba Timur",
+   "prov": "53"
+  },
+  {
+   "kode": "53.12",
+   "nama": "Kabupaten Sumba Barat",
+   "jenis": "Kabupaten",
+   "inti": "Sumba Barat",
+   "tampil": "Kab. Sumba Barat",
+   "prov": "53"
+  },
+  {
+   "kode": "53.13",
+   "nama": "Kabupaten Lembata",
+   "jenis": "Kabupaten",
+   "inti": "Lembata",
+   "tampil": "Kab. Lembata",
+   "prov": "53"
+  },
+  {
+   "kode": "53.14",
+   "nama": "Kabupaten Rote Ndao",
+   "jenis": "Kabupaten",
+   "inti": "Rote Ndao",
+   "tampil": "Kab. Rote Ndao",
+   "prov": "53"
+  },
+  {
+   "kode": "53.15",
+   "nama": "Kabupaten Manggarai Barat",
+   "jenis": "Kabupaten",
+   "inti": "Manggarai Barat",
+   "tampil": "Kab. Manggarai Barat",
+   "prov": "53"
+  },
+  {
+   "kode": "53.16",
+   "nama": "Kabupaten Nagekeo",
+   "jenis": "Kabupaten",
+   "inti": "Nagekeo",
+   "tampil": "Kab. Nagekeo",
+   "prov": "53"
+  },
+  {
+   "kode": "53.17",
+   "nama": "Kabupaten Sumba Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Sumba Tengah",
+   "tampil": "Kab. Sumba Tengah",
+   "prov": "53"
+  },
+  {
+   "kode": "53.18",
+   "nama": "Kabupaten Sumba Barat Daya",
+   "jenis": "Kabupaten",
+   "inti": "Sumba Barat Daya",
+   "tampil": "Kab. Sumba Barat Daya",
+   "prov": "53"
+  },
+  {
+   "kode": "53.19",
+   "nama": "Kabupaten Manggarai Timur",
+   "jenis": "Kabupaten",
+   "inti": "Manggarai Timur",
+   "tampil": "Kab. Manggarai Timur",
+   "prov": "53"
+  },
+  {
+   "kode": "53.20",
+   "nama": "Kabupaten Sabu Raijua",
+   "jenis": "Kabupaten",
+   "inti": "Sabu Raijua",
+   "tampil": "Kab. Sabu Raijua",
+   "prov": "53"
+  },
+  {
+   "kode": "53.21",
+   "nama": "Kabupaten Malaka",
+   "jenis": "Kabupaten",
+   "inti": "Malaka",
+   "tampil": "Kab. Malaka",
+   "prov": "53"
+  },
+  {
+   "kode": "53.71",
+   "nama": "Kota Kupang",
+   "jenis": "Kota",
+   "inti": "Kupang",
+   "tampil": "Kota Kupang",
+   "prov": "53"
+  },
+  {
+   "kode": "61.01",
+   "nama": "Kabupaten Sambas",
+   "jenis": "Kabupaten",
+   "inti": "Sambas",
+   "tampil": "Kab. Sambas",
+   "prov": "61"
+  },
+  {
+   "kode": "61.02",
+   "nama": "Kabupaten Mempawah",
+   "jenis": "Kabupaten",
+   "inti": "Mempawah",
+   "tampil": "Kab. Mempawah",
+   "prov": "61"
+  },
+  {
+   "kode": "61.03",
+   "nama": "Kabupaten Sanggau",
+   "jenis": "Kabupaten",
+   "inti": "Sanggau",
+   "tampil": "Kab. Sanggau",
+   "prov": "61"
+  },
+  {
+   "kode": "61.04",
+   "nama": "Kabupaten Ketapang",
+   "jenis": "Kabupaten",
+   "inti": "Ketapang",
+   "tampil": "Kab. Ketapang",
+   "prov": "61"
+  },
+  {
+   "kode": "61.05",
+   "nama": "Kabupaten Sintang",
+   "jenis": "Kabupaten",
+   "inti": "Sintang",
+   "tampil": "Kab. Sintang",
+   "prov": "61"
+  },
+  {
+   "kode": "61.06",
+   "nama": "Kabupaten Kapuas Hulu",
+   "jenis": "Kabupaten",
+   "inti": "Kapuas Hulu",
+   "tampil": "Kab. Kapuas Hulu",
+   "prov": "61"
+  },
+  {
+   "kode": "61.07",
+   "nama": "Kabupaten Bengkayang",
+   "jenis": "Kabupaten",
+   "inti": "Bengkayang",
+   "tampil": "Kab. Bengkayang",
+   "prov": "61"
+  },
+  {
+   "kode": "61.08",
+   "nama": "Kabupaten Landak",
+   "jenis": "Kabupaten",
+   "inti": "Landak",
+   "tampil": "Kab. Landak",
+   "prov": "61"
+  },
+  {
+   "kode": "61.09",
+   "nama": "Kabupaten Sekadau",
+   "jenis": "Kabupaten",
+   "inti": "Sekadau",
+   "tampil": "Kab. Sekadau",
+   "prov": "61"
+  },
+  {
+   "kode": "61.10",
+   "nama": "Kabupaten Melawi",
+   "jenis": "Kabupaten",
+   "inti": "Melawi",
+   "tampil": "Kab. Melawi",
+   "prov": "61"
+  },
+  {
+   "kode": "61.11",
+   "nama": "Kabupaten Kayong Utara",
+   "jenis": "Kabupaten",
+   "inti": "Kayong Utara",
+   "tampil": "Kab. Kayong Utara",
+   "prov": "61"
+  },
+  {
+   "kode": "61.12",
+   "nama": "Kabupaten Kubu Raya",
+   "jenis": "Kabupaten",
+   "inti": "Kubu Raya",
+   "tampil": "Kab. Kubu Raya",
+   "prov": "61"
+  },
+  {
+   "kode": "61.71",
+   "nama": "Kota Pontianak",
+   "jenis": "Kota",
+   "inti": "Pontianak",
+   "tampil": "Kota Pontianak",
+   "prov": "61"
+  },
+  {
+   "kode": "61.72",
+   "nama": "Kota Singkawang",
+   "jenis": "Kota",
+   "inti": "Singkawang",
+   "tampil": "Kota Singkawang",
+   "prov": "61"
+  },
+  {
+   "kode": "62.01",
+   "nama": "Kabupaten Kotawaringin Barat",
+   "jenis": "Kabupaten",
+   "inti": "Kotawaringin Barat",
+   "tampil": "Kab. Kotawaringin Barat",
+   "prov": "62"
+  },
+  {
+   "kode": "62.02",
+   "nama": "Kabupaten Kotawaringin Timur",
+   "jenis": "Kabupaten",
+   "inti": "Kotawaringin Timur",
+   "tampil": "Kab. Kotawaringin Timur",
+   "prov": "62"
+  },
+  {
+   "kode": "62.03",
+   "nama": "Kabupaten Kapuas",
+   "jenis": "Kabupaten",
+   "inti": "Kapuas",
+   "tampil": "Kab. Kapuas",
+   "prov": "62"
+  },
+  {
+   "kode": "62.04",
+   "nama": "Kabupaten Barito Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Barito Selatan",
+   "tampil": "Kab. Barito Selatan",
+   "prov": "62"
+  },
+  {
+   "kode": "62.05",
+   "nama": "Kabupaten Barito Utara",
+   "jenis": "Kabupaten",
+   "inti": "Barito Utara",
+   "tampil": "Kab. Barito Utara",
+   "prov": "62"
+  },
+  {
+   "kode": "62.06",
+   "nama": "Kabupaten Katingan",
+   "jenis": "Kabupaten",
+   "inti": "Katingan",
+   "tampil": "Kab. Katingan",
+   "prov": "62"
+  },
+  {
+   "kode": "62.07",
+   "nama": "Kabupaten Seruyan",
+   "jenis": "Kabupaten",
+   "inti": "Seruyan",
+   "tampil": "Kab. Seruyan",
+   "prov": "62"
+  },
+  {
+   "kode": "62.08",
+   "nama": "Kabupaten Sukamara",
+   "jenis": "Kabupaten",
+   "inti": "Sukamara",
+   "tampil": "Kab. Sukamara",
+   "prov": "62"
+  },
+  {
+   "kode": "62.09",
+   "nama": "Kabupaten Lamandau",
+   "jenis": "Kabupaten",
+   "inti": "Lamandau",
+   "tampil": "Kab. Lamandau",
+   "prov": "62"
+  },
+  {
+   "kode": "62.10",
+   "nama": "Kabupaten Gunung Mas",
+   "jenis": "Kabupaten",
+   "inti": "Gunung Mas",
+   "tampil": "Kab. Gunung Mas",
+   "prov": "62"
+  },
+  {
+   "kode": "62.11",
+   "nama": "Kabupaten Pulang Pisau",
+   "jenis": "Kabupaten",
+   "inti": "Pulang Pisau",
+   "tampil": "Kab. Pulang Pisau",
+   "prov": "62"
+  },
+  {
+   "kode": "62.12",
+   "nama": "Kabupaten Murung Raya",
+   "jenis": "Kabupaten",
+   "inti": "Murung Raya",
+   "tampil": "Kab. Murung Raya",
+   "prov": "62"
+  },
+  {
+   "kode": "62.13",
+   "nama": "Kabupaten Barito Timur",
+   "jenis": "Kabupaten",
+   "inti": "Barito Timur",
+   "tampil": "Kab. Barito Timur",
+   "prov": "62"
+  },
+  {
+   "kode": "62.71",
+   "nama": "Kota Palangkaraya",
+   "jenis": "Kota",
+   "inti": "Palangkaraya",
+   "tampil": "Kota Palangkaraya",
+   "prov": "62"
+  },
+  {
+   "kode": "63.01",
+   "nama": "Kabupaten Tanah Laut",
+   "jenis": "Kabupaten",
+   "inti": "Tanah Laut",
+   "tampil": "Kab. Tanah Laut",
+   "prov": "63"
+  },
+  {
+   "kode": "63.02",
+   "nama": "Kabupaten Kotabaru",
+   "jenis": "Kabupaten",
+   "inti": "Kotabaru",
+   "tampil": "Kab. Kotabaru",
+   "prov": "63"
+  },
+  {
+   "kode": "63.03",
+   "nama": "Kabupaten Banjar",
+   "jenis": "Kabupaten",
+   "inti": "Banjar",
+   "tampil": "Kab. Banjar",
+   "prov": "63"
+  },
+  {
+   "kode": "63.04",
+   "nama": "Kabupaten Barito Kuala",
+   "jenis": "Kabupaten",
+   "inti": "Barito Kuala",
+   "tampil": "Kab. Barito Kuala",
+   "prov": "63"
+  },
+  {
+   "kode": "63.05",
+   "nama": "Kabupaten Tapin",
+   "jenis": "Kabupaten",
+   "inti": "Tapin",
+   "tampil": "Kab. Tapin",
+   "prov": "63"
+  },
+  {
+   "kode": "63.06",
+   "nama": "Kabupaten Hulu Sungai Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Hulu Sungai Selatan",
+   "tampil": "Kab. Hulu Sungai Selatan",
+   "prov": "63"
+  },
+  {
+   "kode": "63.07",
+   "nama": "Kabupaten Hulu Sungai Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Hulu Sungai Tengah",
+   "tampil": "Kab. Hulu Sungai Tengah",
+   "prov": "63"
+  },
+  {
+   "kode": "63.08",
+   "nama": "Kabupaten Hulu Sungai Utara",
+   "jenis": "Kabupaten",
+   "inti": "Hulu Sungai Utara",
+   "tampil": "Kab. Hulu Sungai Utara",
+   "prov": "63"
+  },
+  {
+   "kode": "63.09",
+   "nama": "Kabupaten Tabalong",
+   "jenis": "Kabupaten",
+   "inti": "Tabalong",
+   "tampil": "Kab. Tabalong",
+   "prov": "63"
+  },
+  {
+   "kode": "63.10",
+   "nama": "Kabupaten Tanah Bumbu",
+   "jenis": "Kabupaten",
+   "inti": "Tanah Bumbu",
+   "tampil": "Kab. Tanah Bumbu",
+   "prov": "63"
+  },
+  {
+   "kode": "63.11",
+   "nama": "Kabupaten Balangan",
+   "jenis": "Kabupaten",
+   "inti": "Balangan",
+   "tampil": "Kab. Balangan",
+   "prov": "63"
+  },
+  {
+   "kode": "63.71",
+   "nama": "Kota Banjarmasin",
+   "jenis": "Kota",
+   "inti": "Banjarmasin",
+   "tampil": "Kota Banjarmasin",
+   "prov": "63"
+  },
+  {
+   "kode": "63.72",
+   "nama": "Kota Banjarbaru",
+   "jenis": "Kota",
+   "inti": "Banjarbaru",
+   "tampil": "Kota Banjarbaru",
+   "prov": "63"
+  },
+  {
+   "kode": "64.01",
+   "nama": "Kabupaten Paser",
+   "jenis": "Kabupaten",
+   "inti": "Paser",
+   "tampil": "Kab. Paser",
+   "prov": "64"
+  },
+  {
+   "kode": "64.02",
+   "nama": "Kabupaten Kutai Kartanegara",
+   "jenis": "Kabupaten",
+   "inti": "Kutai Kartanegara",
+   "tampil": "Kab. Kutai Kartanegara",
+   "prov": "64"
+  },
+  {
+   "kode": "64.03",
+   "nama": "Kabupaten Berau",
+   "jenis": "Kabupaten",
+   "inti": "Berau",
+   "tampil": "Kab. Berau",
+   "prov": "64"
+  },
+  {
+   "kode": "64.07",
+   "nama": "Kabupaten Kutai Barat",
+   "jenis": "Kabupaten",
+   "inti": "Kutai Barat",
+   "tampil": "Kab. Kutai Barat",
+   "prov": "64"
+  },
+  {
+   "kode": "64.08",
+   "nama": "Kabupaten Kutai Timur",
+   "jenis": "Kabupaten",
+   "inti": "Kutai Timur",
+   "tampil": "Kab. Kutai Timur",
+   "prov": "64"
+  },
+  {
+   "kode": "64.09",
+   "nama": "Kabupaten Penajam Paser Utara",
+   "jenis": "Kabupaten",
+   "inti": "Penajam Paser Utara",
+   "tampil": "Kab. Penajam Paser Utara",
+   "prov": "64"
+  },
+  {
+   "kode": "64.11",
+   "nama": "Kabupaten Mahakam Ulu",
+   "jenis": "Kabupaten",
+   "inti": "Mahakam Ulu",
+   "tampil": "Kab. Mahakam Ulu",
+   "prov": "64"
+  },
+  {
+   "kode": "64.71",
+   "nama": "Kota Balikpapan",
+   "jenis": "Kota",
+   "inti": "Balikpapan",
+   "tampil": "Kota Balikpapan",
+   "prov": "64"
+  },
+  {
+   "kode": "64.72",
+   "nama": "Kota Samarinda",
+   "jenis": "Kota",
+   "inti": "Samarinda",
+   "tampil": "Kota Samarinda",
+   "prov": "64"
+  },
+  {
+   "kode": "64.74",
+   "nama": "Kota Bontang",
+   "jenis": "Kota",
+   "inti": "Bontang",
+   "tampil": "Kota Bontang",
+   "prov": "64"
+  },
+  {
+   "kode": "65.01",
+   "nama": "Kabupaten Bulungan",
+   "jenis": "Kabupaten",
+   "inti": "Bulungan",
+   "tampil": "Kab. Bulungan",
+   "prov": "65"
+  },
+  {
+   "kode": "65.02",
+   "nama": "Kabupaten Malinau",
+   "jenis": "Kabupaten",
+   "inti": "Malinau",
+   "tampil": "Kab. Malinau",
+   "prov": "65"
+  },
+  {
+   "kode": "65.03",
+   "nama": "Kabupaten Nunukan",
+   "jenis": "Kabupaten",
+   "inti": "Nunukan",
+   "tampil": "Kab. Nunukan",
+   "prov": "65"
+  },
+  {
+   "kode": "65.04",
+   "nama": "Kabupaten Tana Tidung",
+   "jenis": "Kabupaten",
+   "inti": "Tana Tidung",
+   "tampil": "Kab. Tana Tidung",
+   "prov": "65"
+  },
+  {
+   "kode": "65.71",
+   "nama": "Kota Tarakan",
+   "jenis": "Kota",
+   "inti": "Tarakan",
+   "tampil": "Kota Tarakan",
+   "prov": "65"
+  },
+  {
+   "kode": "71.01",
+   "nama": "Kabupaten Bolaang Mongondow",
+   "jenis": "Kabupaten",
+   "inti": "Bolaang Mongondow",
+   "tampil": "Kab. Bolaang Mongondow",
+   "prov": "71"
+  },
+  {
+   "kode": "71.02",
+   "nama": "Kabupaten Minahasa",
+   "jenis": "Kabupaten",
+   "inti": "Minahasa",
+   "tampil": "Kab. Minahasa",
+   "prov": "71"
+  },
+  {
+   "kode": "71.03",
+   "nama": "Kabupaten Kepulauan Sangihe",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Sangihe",
+   "tampil": "Kab. Kepulauan Sangihe",
+   "prov": "71"
+  },
+  {
+   "kode": "71.04",
+   "nama": "Kabupaten Kepulauan Talaud",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Talaud",
+   "tampil": "Kab. Kepulauan Talaud",
+   "prov": "71"
+  },
+  {
+   "kode": "71.05",
+   "nama": "Kabupaten Minahasa Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Minahasa Selatan",
+   "tampil": "Kab. Minahasa Selatan",
+   "prov": "71"
+  },
+  {
+   "kode": "71.06",
+   "nama": "Kabupaten Minahasa Utara",
+   "jenis": "Kabupaten",
+   "inti": "Minahasa Utara",
+   "tampil": "Kab. Minahasa Utara",
+   "prov": "71"
+  },
+  {
+   "kode": "71.07",
+   "nama": "Kabupaten Minahasa Tenggara",
+   "jenis": "Kabupaten",
+   "inti": "Minahasa Tenggara",
+   "tampil": "Kab. Minahasa Tenggara",
+   "prov": "71"
+  },
+  {
+   "kode": "71.08",
+   "nama": "Kabupaten Bolaang Mongondow Utara",
+   "jenis": "Kabupaten",
+   "inti": "Bolaang Mongondow Utara",
+   "tampil": "Kab. Bolaang Mongondow Utara",
+   "prov": "71"
+  },
+  {
+   "kode": "71.09",
+   "nama": "Kabupaten Kep. Siau Tagulandang Biaro",
+   "jenis": "Kabupaten",
+   "inti": "Kep. Siau Tagulandang Biaro",
+   "tampil": "Kab. Kep. Siau Tagulandang Biaro",
+   "prov": "71"
+  },
+  {
+   "kode": "71.10",
+   "nama": "Kabupaten Bolaang Mongondow Timur",
+   "jenis": "Kabupaten",
+   "inti": "Bolaang Mongondow Timur",
+   "tampil": "Kab. Bolaang Mongondow Timur",
+   "prov": "71"
+  },
+  {
+   "kode": "71.11",
+   "nama": "Kabupaten Bolaang Mongondow Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Bolaang Mongondow Selatan",
+   "tampil": "Kab. Bolaang Mongondow Selatan",
+   "prov": "71"
+  },
+  {
+   "kode": "71.71",
+   "nama": "Kota Manado",
+   "jenis": "Kota",
+   "inti": "Manado",
+   "tampil": "Kota Manado",
+   "prov": "71"
+  },
+  {
+   "kode": "71.72",
+   "nama": "Kota Bitung",
+   "jenis": "Kota",
+   "inti": "Bitung",
+   "tampil": "Kota Bitung",
+   "prov": "71"
+  },
+  {
+   "kode": "71.73",
+   "nama": "Kota Tomohon",
+   "jenis": "Kota",
+   "inti": "Tomohon",
+   "tampil": "Kota Tomohon",
+   "prov": "71"
+  },
+  {
+   "kode": "71.74",
+   "nama": "Kota Kotamobagu",
+   "jenis": "Kota",
+   "inti": "Kotamobagu",
+   "tampil": "Kota Kotamobagu",
+   "prov": "71"
+  },
+  {
+   "kode": "72.01",
+   "nama": "Kabupaten Banggai",
+   "jenis": "Kabupaten",
+   "inti": "Banggai",
+   "tampil": "Kab. Banggai",
+   "prov": "72"
+  },
+  {
+   "kode": "72.02",
+   "nama": "Kabupaten Poso",
+   "jenis": "Kabupaten",
+   "inti": "Poso",
+   "tampil": "Kab. Poso",
+   "prov": "72"
+  },
+  {
+   "kode": "72.03",
+   "nama": "Kabupaten Donggala",
+   "jenis": "Kabupaten",
+   "inti": "Donggala",
+   "tampil": "Kab. Donggala",
+   "prov": "72"
+  },
+  {
+   "kode": "72.04",
+   "nama": "Kabupaten Toli-Toli",
+   "jenis": "Kabupaten",
+   "inti": "Toli-Toli",
+   "tampil": "Kab. Toli-Toli",
+   "prov": "72"
+  },
+  {
+   "kode": "72.05",
+   "nama": "Kabupaten Buol",
+   "jenis": "Kabupaten",
+   "inti": "Buol",
+   "tampil": "Kab. Buol",
+   "prov": "72"
+  },
+  {
+   "kode": "72.06",
+   "nama": "Kabupaten Morowali",
+   "jenis": "Kabupaten",
+   "inti": "Morowali",
+   "tampil": "Kab. Morowali",
+   "prov": "72"
+  },
+  {
+   "kode": "72.07",
+   "nama": "Kabupaten Banggai Kepulauan",
+   "jenis": "Kabupaten",
+   "inti": "Banggai Kepulauan",
+   "tampil": "Kab. Banggai Kepulauan",
+   "prov": "72"
+  },
+  {
+   "kode": "72.08",
+   "nama": "Kabupaten Parigi Moutong",
+   "jenis": "Kabupaten",
+   "inti": "Parigi Moutong",
+   "tampil": "Kab. Parigi Moutong",
+   "prov": "72"
+  },
+  {
+   "kode": "72.09",
+   "nama": "Kabupaten Tojo Una Una",
+   "jenis": "Kabupaten",
+   "inti": "Tojo Una Una",
+   "tampil": "Kab. Tojo Una Una",
+   "prov": "72"
+  },
+  {
+   "kode": "72.10",
+   "nama": "Kabupaten Sigi",
+   "jenis": "Kabupaten",
+   "inti": "Sigi",
+   "tampil": "Kab. Sigi",
+   "prov": "72"
+  },
+  {
+   "kode": "72.11",
+   "nama": "Kabupaten Banggai Laut",
+   "jenis": "Kabupaten",
+   "inti": "Banggai Laut",
+   "tampil": "Kab. Banggai Laut",
+   "prov": "72"
+  },
+  {
+   "kode": "72.12",
+   "nama": "Kabupaten Morowali Utara",
+   "jenis": "Kabupaten",
+   "inti": "Morowali Utara",
+   "tampil": "Kab. Morowali Utara",
+   "prov": "72"
+  },
+  {
+   "kode": "72.71",
+   "nama": "Kota Palu",
+   "jenis": "Kota",
+   "inti": "Palu",
+   "tampil": "Kota Palu",
+   "prov": "72"
+  },
+  {
+   "kode": "73.01",
+   "nama": "Kabupaten Kepulauan Selayar",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Selayar",
+   "tampil": "Kab. Kepulauan Selayar",
+   "prov": "73"
+  },
+  {
+   "kode": "73.02",
+   "nama": "Kabupaten Bulukumba",
+   "jenis": "Kabupaten",
+   "inti": "Bulukumba",
+   "tampil": "Kab. Bulukumba",
+   "prov": "73"
+  },
+  {
+   "kode": "73.03",
+   "nama": "Kabupaten Bantaeng",
+   "jenis": "Kabupaten",
+   "inti": "Bantaeng",
+   "tampil": "Kab. Bantaeng",
+   "prov": "73"
+  },
+  {
+   "kode": "73.04",
+   "nama": "Kabupaten Jeneponto",
+   "jenis": "Kabupaten",
+   "inti": "Jeneponto",
+   "tampil": "Kab. Jeneponto",
+   "prov": "73"
+  },
+  {
+   "kode": "73.05",
+   "nama": "Kabupaten Takalar",
+   "jenis": "Kabupaten",
+   "inti": "Takalar",
+   "tampil": "Kab. Takalar",
+   "prov": "73"
+  },
+  {
+   "kode": "73.06",
+   "nama": "Kabupaten Gowa",
+   "jenis": "Kabupaten",
+   "inti": "Gowa",
+   "tampil": "Kab. Gowa",
+   "prov": "73"
+  },
+  {
+   "kode": "73.07",
+   "nama": "Kabupaten Sinjai",
+   "jenis": "Kabupaten",
+   "inti": "Sinjai",
+   "tampil": "Kab. Sinjai",
+   "prov": "73"
+  },
+  {
+   "kode": "73.08",
+   "nama": "Kabupaten Bone",
+   "jenis": "Kabupaten",
+   "inti": "Bone",
+   "tampil": "Kab. Bone",
+   "prov": "73"
+  },
+  {
+   "kode": "73.09",
+   "nama": "Kabupaten Maros",
+   "jenis": "Kabupaten",
+   "inti": "Maros",
+   "tampil": "Kab. Maros",
+   "prov": "73"
+  },
+  {
+   "kode": "73.10",
+   "nama": "Kabupaten Pangkajene dan Kepulauan",
+   "jenis": "Kabupaten",
+   "inti": "Pangkajene dan Kepulauan",
+   "tampil": "Kab. Pangkajene dan Kepulauan",
+   "prov": "73"
+  },
+  {
+   "kode": "73.11",
+   "nama": "Kabupaten Barru",
+   "jenis": "Kabupaten",
+   "inti": "Barru",
+   "tampil": "Kab. Barru",
+   "prov": "73"
+  },
+  {
+   "kode": "73.12",
+   "nama": "Kabupaten Soppeng",
+   "jenis": "Kabupaten",
+   "inti": "Soppeng",
+   "tampil": "Kab. Soppeng",
+   "prov": "73"
+  },
+  {
+   "kode": "73.13",
+   "nama": "Kabupaten Wajo",
+   "jenis": "Kabupaten",
+   "inti": "Wajo",
+   "tampil": "Kab. Wajo",
+   "prov": "73"
+  },
+  {
+   "kode": "73.14",
+   "nama": "Kabupaten Sidenreng Rappang",
+   "jenis": "Kabupaten",
+   "inti": "Sidenreng Rappang",
+   "tampil": "Kab. Sidenreng Rappang",
+   "prov": "73"
+  },
+  {
+   "kode": "73.15",
+   "nama": "Kabupaten Pinrang",
+   "jenis": "Kabupaten",
+   "inti": "Pinrang",
+   "tampil": "Kab. Pinrang",
+   "prov": "73"
+  },
+  {
+   "kode": "73.16",
+   "nama": "Kabupaten Enrekang",
+   "jenis": "Kabupaten",
+   "inti": "Enrekang",
+   "tampil": "Kab. Enrekang",
+   "prov": "73"
+  },
+  {
+   "kode": "73.17",
+   "nama": "Kabupaten Luwu",
+   "jenis": "Kabupaten",
+   "inti": "Luwu",
+   "tampil": "Kab. Luwu",
+   "prov": "73"
+  },
+  {
+   "kode": "73.18",
+   "nama": "Kabupaten Tana Toraja",
+   "jenis": "Kabupaten",
+   "inti": "Tana Toraja",
+   "tampil": "Kab. Tana Toraja",
+   "prov": "73"
+  },
+  {
+   "kode": "73.22",
+   "nama": "Kabupaten Luwu Utara",
+   "jenis": "Kabupaten",
+   "inti": "Luwu Utara",
+   "tampil": "Kab. Luwu Utara",
+   "prov": "73"
+  },
+  {
+   "kode": "73.24",
+   "nama": "Kabupaten Luwu Timur",
+   "jenis": "Kabupaten",
+   "inti": "Luwu Timur",
+   "tampil": "Kab. Luwu Timur",
+   "prov": "73"
+  },
+  {
+   "kode": "73.26",
+   "nama": "Kabupaten Toraja Utara",
+   "jenis": "Kabupaten",
+   "inti": "Toraja Utara",
+   "tampil": "Kab. Toraja Utara",
+   "prov": "73"
+  },
+  {
+   "kode": "73.71",
+   "nama": "Kota Makassar",
+   "jenis": "Kota",
+   "inti": "Makassar",
+   "tampil": "Kota Makassar",
+   "prov": "73"
+  },
+  {
+   "kode": "73.72",
+   "nama": "Kota Parepare",
+   "jenis": "Kota",
+   "inti": "Parepare",
+   "tampil": "Kota Parepare",
+   "prov": "73"
+  },
+  {
+   "kode": "73.73",
+   "nama": "Kota Palopo",
+   "jenis": "Kota",
+   "inti": "Palopo",
+   "tampil": "Kota Palopo",
+   "prov": "73"
+  },
+  {
+   "kode": "74.01",
+   "nama": "Kabupaten Kolaka",
+   "jenis": "Kabupaten",
+   "inti": "Kolaka",
+   "tampil": "Kab. Kolaka",
+   "prov": "74"
+  },
+  {
+   "kode": "74.02",
+   "nama": "Kabupaten Konawe",
+   "jenis": "Kabupaten",
+   "inti": "Konawe",
+   "tampil": "Kab. Konawe",
+   "prov": "74"
+  },
+  {
+   "kode": "74.03",
+   "nama": "Kabupaten Muna",
+   "jenis": "Kabupaten",
+   "inti": "Muna",
+   "tampil": "Kab. Muna",
+   "prov": "74"
+  },
+  {
+   "kode": "74.04",
+   "nama": "Kabupaten Buton",
+   "jenis": "Kabupaten",
+   "inti": "Buton",
+   "tampil": "Kab. Buton",
+   "prov": "74"
+  },
+  {
+   "kode": "74.05",
+   "nama": "Kabupaten Konawe Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Konawe Selatan",
+   "tampil": "Kab. Konawe Selatan",
+   "prov": "74"
+  },
+  {
+   "kode": "74.06",
+   "nama": "Kabupaten Bombana",
+   "jenis": "Kabupaten",
+   "inti": "Bombana",
+   "tampil": "Kab. Bombana",
+   "prov": "74"
+  },
+  {
+   "kode": "74.07",
+   "nama": "Kabupaten Wakatobi",
+   "jenis": "Kabupaten",
+   "inti": "Wakatobi",
+   "tampil": "Kab. Wakatobi",
+   "prov": "74"
+  },
+  {
+   "kode": "74.08",
+   "nama": "Kabupaten Kolaka Utara",
+   "jenis": "Kabupaten",
+   "inti": "Kolaka Utara",
+   "tampil": "Kab. Kolaka Utara",
+   "prov": "74"
+  },
+  {
+   "kode": "74.09",
+   "nama": "Kabupaten Konawe Utara",
+   "jenis": "Kabupaten",
+   "inti": "Konawe Utara",
+   "tampil": "Kab. Konawe Utara",
+   "prov": "74"
+  },
+  {
+   "kode": "74.10",
+   "nama": "Kabupaten Buton Utara",
+   "jenis": "Kabupaten",
+   "inti": "Buton Utara",
+   "tampil": "Kab. Buton Utara",
+   "prov": "74"
+  },
+  {
+   "kode": "74.11",
+   "nama": "Kabupaten Kolaka Timur",
+   "jenis": "Kabupaten",
+   "inti": "Kolaka Timur",
+   "tampil": "Kab. Kolaka Timur",
+   "prov": "74"
+  },
+  {
+   "kode": "74.12",
+   "nama": "Kabupaten Konawe Kepulauan",
+   "jenis": "Kabupaten",
+   "inti": "Konawe Kepulauan",
+   "tampil": "Kab. Konawe Kepulauan",
+   "prov": "74"
+  },
+  {
+   "kode": "74.13",
+   "nama": "Kabupaten Muna Barat",
+   "jenis": "Kabupaten",
+   "inti": "Muna Barat",
+   "tampil": "Kab. Muna Barat",
+   "prov": "74"
+  },
+  {
+   "kode": "74.14",
+   "nama": "Kabupaten Buton Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Buton Tengah",
+   "tampil": "Kab. Buton Tengah",
+   "prov": "74"
+  },
+  {
+   "kode": "74.15",
+   "nama": "Kabupaten Buton Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Buton Selatan",
+   "tampil": "Kab. Buton Selatan",
+   "prov": "74"
+  },
+  {
+   "kode": "74.71",
+   "nama": "Kota Kendari",
+   "jenis": "Kota",
+   "inti": "Kendari",
+   "tampil": "Kota Kendari",
+   "prov": "74"
+  },
+  {
+   "kode": "74.72",
+   "nama": "Kota Bau Bau",
+   "jenis": "Kota",
+   "inti": "Bau Bau",
+   "tampil": "Kota Bau Bau",
+   "prov": "74"
+  },
+  {
+   "kode": "75.01",
+   "nama": "Kabupaten Gorontalo",
+   "jenis": "Kabupaten",
+   "inti": "Gorontalo",
+   "tampil": "Kab. Gorontalo",
+   "prov": "75"
+  },
+  {
+   "kode": "75.02",
+   "nama": "Kabupaten Boalemo",
+   "jenis": "Kabupaten",
+   "inti": "Boalemo",
+   "tampil": "Kab. Boalemo",
+   "prov": "75"
+  },
+  {
+   "kode": "75.03",
+   "nama": "Kabupaten Bone Bolango",
+   "jenis": "Kabupaten",
+   "inti": "Bone Bolango",
+   "tampil": "Kab. Bone Bolango",
+   "prov": "75"
+  },
+  {
+   "kode": "75.04",
+   "nama": "Kabupaten Pohuwato",
+   "jenis": "Kabupaten",
+   "inti": "Pohuwato",
+   "tampil": "Kab. Pohuwato",
+   "prov": "75"
+  },
+  {
+   "kode": "75.05",
+   "nama": "Kabupaten Gorontalo Utara",
+   "jenis": "Kabupaten",
+   "inti": "Gorontalo Utara",
+   "tampil": "Kab. Gorontalo Utara",
+   "prov": "75"
+  },
+  {
+   "kode": "75.71",
+   "nama": "Kota Gorontalo",
+   "jenis": "Kota",
+   "inti": "Gorontalo",
+   "tampil": "Kota Gorontalo",
+   "prov": "75"
+  },
+  {
+   "kode": "76.01",
+   "nama": "Kabupaten Pasangkayu",
+   "jenis": "Kabupaten",
+   "inti": "Pasangkayu",
+   "tampil": "Kab. Pasangkayu",
+   "prov": "76"
+  },
+  {
+   "kode": "76.02",
+   "nama": "Kabupaten Mamuju",
+   "jenis": "Kabupaten",
+   "inti": "Mamuju",
+   "tampil": "Kab. Mamuju",
+   "prov": "76"
+  },
+  {
+   "kode": "76.03",
+   "nama": "Kabupaten Mamasa",
+   "jenis": "Kabupaten",
+   "inti": "Mamasa",
+   "tampil": "Kab. Mamasa",
+   "prov": "76"
+  },
+  {
+   "kode": "76.04",
+   "nama": "Kabupaten Polewali Mandar",
+   "jenis": "Kabupaten",
+   "inti": "Polewali Mandar",
+   "tampil": "Kab. Polewali Mandar",
+   "prov": "76"
+  },
+  {
+   "kode": "76.05",
+   "nama": "Kabupaten Majene",
+   "jenis": "Kabupaten",
+   "inti": "Majene",
+   "tampil": "Kab. Majene",
+   "prov": "76"
+  },
+  {
+   "kode": "76.06",
+   "nama": "Kabupaten Mamuju Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Mamuju Tengah",
+   "tampil": "Kab. Mamuju Tengah",
+   "prov": "76"
+  },
+  {
+   "kode": "81.01",
+   "nama": "Kabupaten Maluku Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Maluku Tengah",
+   "tampil": "Kab. Maluku Tengah",
+   "prov": "81"
+  },
+  {
+   "kode": "81.02",
+   "nama": "Kabupaten Maluku Tenggara",
+   "jenis": "Kabupaten",
+   "inti": "Maluku Tenggara",
+   "tampil": "Kab. Maluku Tenggara",
+   "prov": "81"
+  },
+  {
+   "kode": "81.03",
+   "nama": "Kabupaten Kepulauan Tanimbar",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Tanimbar",
+   "tampil": "Kab. Kepulauan Tanimbar",
+   "prov": "81"
+  },
+  {
+   "kode": "81.04",
+   "nama": "Kabupaten Buru",
+   "jenis": "Kabupaten",
+   "inti": "Buru",
+   "tampil": "Kab. Buru",
+   "prov": "81"
+  },
+  {
+   "kode": "81.05",
+   "nama": "Kabupaten Seram Bagian Timur",
+   "jenis": "Kabupaten",
+   "inti": "Seram Bagian Timur",
+   "tampil": "Kab. Seram Bagian Timur",
+   "prov": "81"
+  },
+  {
+   "kode": "81.06",
+   "nama": "Kabupaten Seram Bagian Barat",
+   "jenis": "Kabupaten",
+   "inti": "Seram Bagian Barat",
+   "tampil": "Kab. Seram Bagian Barat",
+   "prov": "81"
+  },
+  {
+   "kode": "81.07",
+   "nama": "Kabupaten Kepulauan Aru",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Aru",
+   "tampil": "Kab. Kepulauan Aru",
+   "prov": "81"
+  },
+  {
+   "kode": "81.08",
+   "nama": "Kabupaten Maluku Barat Daya",
+   "jenis": "Kabupaten",
+   "inti": "Maluku Barat Daya",
+   "tampil": "Kab. Maluku Barat Daya",
+   "prov": "81"
+  },
+  {
+   "kode": "81.09",
+   "nama": "Kabupaten Buru Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Buru Selatan",
+   "tampil": "Kab. Buru Selatan",
+   "prov": "81"
+  },
+  {
+   "kode": "81.71",
+   "nama": "Kota Ambon",
+   "jenis": "Kota",
+   "inti": "Ambon",
+   "tampil": "Kota Ambon",
+   "prov": "81"
+  },
+  {
+   "kode": "81.72",
+   "nama": "Kota Tual",
+   "jenis": "Kota",
+   "inti": "Tual",
+   "tampil": "Kota Tual",
+   "prov": "81"
+  },
+  {
+   "kode": "82.01",
+   "nama": "Kabupaten Halmahera Barat",
+   "jenis": "Kabupaten",
+   "inti": "Halmahera Barat",
+   "tampil": "Kab. Halmahera Barat",
+   "prov": "82"
+  },
+  {
+   "kode": "82.02",
+   "nama": "Kabupaten Halmahera Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Halmahera Tengah",
+   "tampil": "Kab. Halmahera Tengah",
+   "prov": "82"
+  },
+  {
+   "kode": "82.03",
+   "nama": "Kabupaten Halmahera Utara",
+   "jenis": "Kabupaten",
+   "inti": "Halmahera Utara",
+   "tampil": "Kab. Halmahera Utara",
+   "prov": "82"
+  },
+  {
+   "kode": "82.04",
+   "nama": "Kabupaten Halmahera Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Halmahera Selatan",
+   "tampil": "Kab. Halmahera Selatan",
+   "prov": "82"
+  },
+  {
+   "kode": "82.05",
+   "nama": "Kabupaten Kepulauan Sula",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Sula",
+   "tampil": "Kab. Kepulauan Sula",
+   "prov": "82"
+  },
+  {
+   "kode": "82.06",
+   "nama": "Kabupaten Halmahera Timur",
+   "jenis": "Kabupaten",
+   "inti": "Halmahera Timur",
+   "tampil": "Kab. Halmahera Timur",
+   "prov": "82"
+  },
+  {
+   "kode": "82.07",
+   "nama": "Kabupaten Pulau Morotai",
+   "jenis": "Kabupaten",
+   "inti": "Pulau Morotai",
+   "tampil": "Kab. Pulau Morotai",
+   "prov": "82"
+  },
+  {
+   "kode": "82.08",
+   "nama": "Kabupaten Pulau Taliabu",
+   "jenis": "Kabupaten",
+   "inti": "Pulau Taliabu",
+   "tampil": "Kab. Pulau Taliabu",
+   "prov": "82"
+  },
+  {
+   "kode": "82.71",
+   "nama": "Kota Ternate",
+   "jenis": "Kota",
+   "inti": "Ternate",
+   "tampil": "Kota Ternate",
+   "prov": "82"
+  },
+  {
+   "kode": "82.72",
+   "nama": "Kota Tidore Kepulauan",
+   "jenis": "Kota",
+   "inti": "Tidore Kepulauan",
+   "tampil": "Kota Tidore Kepulauan",
+   "prov": "82"
+  },
+  {
+   "kode": "91.03",
+   "nama": "Kabupaten Jayapura",
+   "jenis": "Kabupaten",
+   "inti": "Jayapura",
+   "tampil": "Kab. Jayapura",
+   "prov": "91"
+  },
+  {
+   "kode": "91.05",
+   "nama": "Kabupaten Kepulauan Yapen",
+   "jenis": "Kabupaten",
+   "inti": "Kepulauan Yapen",
+   "tampil": "Kab. Kepulauan Yapen",
+   "prov": "91"
+  },
+  {
+   "kode": "91.06",
+   "nama": "Kabupaten Biak Numfor",
+   "jenis": "Kabupaten",
+   "inti": "Biak Numfor",
+   "tampil": "Kab. Biak Numfor",
+   "prov": "91"
+  },
+  {
+   "kode": "91.10",
+   "nama": "Kabupaten Sarmi",
+   "jenis": "Kabupaten",
+   "inti": "Sarmi",
+   "tampil": "Kab. Sarmi",
+   "prov": "91"
+  },
+  {
+   "kode": "91.11",
+   "nama": "Kabupaten Keerom",
+   "jenis": "Kabupaten",
+   "inti": "Keerom",
+   "tampil": "Kab. Keerom",
+   "prov": "91"
+  },
+  {
+   "kode": "91.15",
+   "nama": "Kabupaten Waropen",
+   "jenis": "Kabupaten",
+   "inti": "Waropen",
+   "tampil": "Kab. Waropen",
+   "prov": "91"
+  },
+  {
+   "kode": "91.19",
+   "nama": "Kabupaten Supiori",
+   "jenis": "Kabupaten",
+   "inti": "Supiori",
+   "tampil": "Kab. Supiori",
+   "prov": "91"
+  },
+  {
+   "kode": "91.20",
+   "nama": "Kabupaten Mamberamo Raya",
+   "jenis": "Kabupaten",
+   "inti": "Mamberamo Raya",
+   "tampil": "Kab. Mamberamo Raya",
+   "prov": "91"
+  },
+  {
+   "kode": "91.71",
+   "nama": "Kota Jayapura",
+   "jenis": "Kota",
+   "inti": "Jayapura",
+   "tampil": "Kota Jayapura",
+   "prov": "91"
+  },
+  {
+   "kode": "92.02",
+   "nama": "Kabupaten Manokwari",
+   "jenis": "Kabupaten",
+   "inti": "Manokwari",
+   "tampil": "Kab. Manokwari",
+   "prov": "92"
+  },
+  {
+   "kode": "92.03",
+   "nama": "Kabupaten Fak Fak",
+   "jenis": "Kabupaten",
+   "inti": "Fak Fak",
+   "tampil": "Kab. Fak Fak",
+   "prov": "92"
+  },
+  {
+   "kode": "92.06",
+   "nama": "Kabupaten Teluk Bintuni",
+   "jenis": "Kabupaten",
+   "inti": "Teluk Bintuni",
+   "tampil": "Kab. Teluk Bintuni",
+   "prov": "92"
+  },
+  {
+   "kode": "92.07",
+   "nama": "Kabupaten Teluk Wondama",
+   "jenis": "Kabupaten",
+   "inti": "Teluk Wondama",
+   "tampil": "Kab. Teluk Wondama",
+   "prov": "92"
+  },
+  {
+   "kode": "92.08",
+   "nama": "Kabupaten Kaimana",
+   "jenis": "Kabupaten",
+   "inti": "Kaimana",
+   "tampil": "Kab. Kaimana",
+   "prov": "92"
+  },
+  {
+   "kode": "92.11",
+   "nama": "Kabupaten Manokwari Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Manokwari Selatan",
+   "tampil": "Kab. Manokwari Selatan",
+   "prov": "92"
+  },
+  {
+   "kode": "92.12",
+   "nama": "Kabupaten Pegunungan Arfak",
+   "jenis": "Kabupaten",
+   "inti": "Pegunungan Arfak",
+   "tampil": "Kab. Pegunungan Arfak",
+   "prov": "92"
+  },
+  {
+   "kode": "93.01",
+   "nama": "Kabupaten Merauke",
+   "jenis": "Kabupaten",
+   "inti": "Merauke",
+   "tampil": "Kab. Merauke",
+   "prov": "93"
+  },
+  {
+   "kode": "93.02",
+   "nama": "Kabupaten Boven Digoel",
+   "jenis": "Kabupaten",
+   "inti": "Boven Digoel",
+   "tampil": "Kab. Boven Digoel",
+   "prov": "93"
+  },
+  {
+   "kode": "93.03",
+   "nama": "Kabupaten Mappi",
+   "jenis": "Kabupaten",
+   "inti": "Mappi",
+   "tampil": "Kab. Mappi",
+   "prov": "93"
+  },
+  {
+   "kode": "93.04",
+   "nama": "Kabupaten Asmat",
+   "jenis": "Kabupaten",
+   "inti": "Asmat",
+   "tampil": "Kab. Asmat",
+   "prov": "93"
+  },
+  {
+   "kode": "94.01",
+   "nama": "Kabupaten Nabire",
+   "jenis": "Kabupaten",
+   "inti": "Nabire",
+   "tampil": "Kab. Nabire",
+   "prov": "94"
+  },
+  {
+   "kode": "94.02",
+   "nama": "Kabupaten Puncak Jaya",
+   "jenis": "Kabupaten",
+   "inti": "Puncak Jaya",
+   "tampil": "Kab. Puncak Jaya",
+   "prov": "94"
+  },
+  {
+   "kode": "94.03",
+   "nama": "Kabupaten Paniai",
+   "jenis": "Kabupaten",
+   "inti": "Paniai",
+   "tampil": "Kab. Paniai",
+   "prov": "94"
+  },
+  {
+   "kode": "94.04",
+   "nama": "Kabupaten Mimika",
+   "jenis": "Kabupaten",
+   "inti": "Mimika",
+   "tampil": "Kab. Mimika",
+   "prov": "94"
+  },
+  {
+   "kode": "94.05",
+   "nama": "Kabupaten Puncak",
+   "jenis": "Kabupaten",
+   "inti": "Puncak",
+   "tampil": "Kab. Puncak",
+   "prov": "94"
+  },
+  {
+   "kode": "94.06",
+   "nama": "Kabupaten Dogiyai",
+   "jenis": "Kabupaten",
+   "inti": "Dogiyai",
+   "tampil": "Kab. Dogiyai",
+   "prov": "94"
+  },
+  {
+   "kode": "94.07",
+   "nama": "Kabupaten Intan Jaya",
+   "jenis": "Kabupaten",
+   "inti": "Intan Jaya",
+   "tampil": "Kab. Intan Jaya",
+   "prov": "94"
+  },
+  {
+   "kode": "94.08",
+   "nama": "Kabupaten Deiyai",
+   "jenis": "Kabupaten",
+   "inti": "Deiyai",
+   "tampil": "Kab. Deiyai",
+   "prov": "94"
+  },
+  {
+   "kode": "95.01",
+   "nama": "Kabupaten Jayawijaya",
+   "jenis": "Kabupaten",
+   "inti": "Jayawijaya",
+   "tampil": "Kab. Jayawijaya",
+   "prov": "95"
+  },
+  {
+   "kode": "95.02",
+   "nama": "Kabupaten Pegunungan Bintang",
+   "jenis": "Kabupaten",
+   "inti": "Pegunungan Bintang",
+   "tampil": "Kab. Pegunungan Bintang",
+   "prov": "95"
+  },
+  {
+   "kode": "95.03",
+   "nama": "Kabupaten Yahukimo",
+   "jenis": "Kabupaten",
+   "inti": "Yahukimo",
+   "tampil": "Kab. Yahukimo",
+   "prov": "95"
+  },
+  {
+   "kode": "95.04",
+   "nama": "Kabupaten Tolikara",
+   "jenis": "Kabupaten",
+   "inti": "Tolikara",
+   "tampil": "Kab. Tolikara",
+   "prov": "95"
+  },
+  {
+   "kode": "95.05",
+   "nama": "Kabupaten Mamberamo Tengah",
+   "jenis": "Kabupaten",
+   "inti": "Mamberamo Tengah",
+   "tampil": "Kab. Mamberamo Tengah",
+   "prov": "95"
+  },
+  {
+   "kode": "95.06",
+   "nama": "Kabupaten Yalimo",
+   "jenis": "Kabupaten",
+   "inti": "Yalimo",
+   "tampil": "Kab. Yalimo",
+   "prov": "95"
+  },
+  {
+   "kode": "95.07",
+   "nama": "Kabupaten Lanny Jaya",
+   "jenis": "Kabupaten",
+   "inti": "Lanny Jaya",
+   "tampil": "Kab. Lanny Jaya",
+   "prov": "95"
+  },
+  {
+   "kode": "95.08",
+   "nama": "Kabupaten Nduga",
+   "jenis": "Kabupaten",
+   "inti": "Nduga",
+   "tampil": "Kab. Nduga",
+   "prov": "95"
+  },
+  {
+   "kode": "96.01",
+   "nama": "Kabupaten Sorong",
+   "jenis": "Kabupaten",
+   "inti": "Sorong",
+   "tampil": "Kab. Sorong",
+   "prov": "96"
+  },
+  {
+   "kode": "96.02",
+   "nama": "Kabupaten Sorong Selatan",
+   "jenis": "Kabupaten",
+   "inti": "Sorong Selatan",
+   "tampil": "Kab. Sorong Selatan",
+   "prov": "96"
+  },
+  {
+   "kode": "96.03",
+   "nama": "Kabupaten Raja Ampat",
+   "jenis": "Kabupaten",
+   "inti": "Raja Ampat",
+   "tampil": "Kab. Raja Ampat",
+   "prov": "96"
+  },
+  {
+   "kode": "96.04",
+   "nama": "Kabupaten Tambrauw",
+   "jenis": "Kabupaten",
+   "inti": "Tambrauw",
+   "tampil": "Kab. Tambrauw",
+   "prov": "96"
+  },
+  {
+   "kode": "96.05",
+   "nama": "Kabupaten Maybrat",
+   "jenis": "Kabupaten",
+   "inti": "Maybrat",
+   "tampil": "Kab. Maybrat",
+   "prov": "96"
+  },
+  {
+   "kode": "96.71",
+   "nama": "Kota Sorong",
+   "jenis": "Kota",
+   "inti": "Sorong",
+   "tampil": "Kota Sorong",
+   "prov": "96"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+"""Download the SSCASN formasi list, validate it, and store it as data/raw/latest.json.gz.
+
+One GET to the public endpoint returns every formasi for every track. The site itself
+loads the same URL in the browser and caches it for 15 minutes, so a run every few hours
+is far below normal traffic.
+
+Exit codes: 0 = saved (or unchanged), 1 = download failed, 2 = validation failed.
+The previous latest.json.gz is never overwritten by data that fails validation.
+
+Usage:
+    python -I pipeline/fetch.py            # download + validate + save
+    python -I pipeline/fetch.py --file X   # validate + save a local JSON file instead
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import sys
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+URL = "https://api-rekrutmen.bkn.go.id/portal/api/spf"
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+LATEST = RAW / "latest.json.gz"
+STATE = RAW / "latest.meta.json"
+ARCHIVE = RAW / "arsip"
+WIB = timezone(timedelta(hours=7))
+USER_AGENT = "cari-formasi-pipeline/0.1 (pembaruan data terjadwal; situs tidak resmi)"
+REQUIRED = ["id", "nama_event", "jenis_pengadaan", "instansi", "nama_jabatan", "jenis_formasi", "lokasi_formasi", "jumlah"]
+MAX_DROP = 0.20  # refuse data whose row count falls by more than 20% at once
+
+
+class ValidationError(Exception):
+    pass
+
+
+def download(retries: int = 3, timeout: int = 90) -> bytes:
+    last = None
+    for attempt in range(1, retries + 1):
+        try:
+            req = urllib.request.Request(URL, headers={"User-Agent": USER_AGENT, "Accept": "application/json", "Accept-Encoding": "gzip"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                body = r.read()
+                if r.headers.get("Content-Encoding") == "gzip":
+                    body = gzip.decompress(body)
+                if r.status != 200:
+                    raise RuntimeError(f"HTTP {r.status}")
+                return body
+        except Exception as e:  # network errors, timeouts, HTTP errors
+            last = e
+            print(f"percobaan {attempt}/{retries} gagal: {e}", file=sys.stderr)
+            time.sleep(5 * attempt)
+    raise RuntimeError(f"unduh gagal setelah {retries} percobaan: {last}")
+
+
+def validate(payload: dict, previous_rows: int | None) -> list[dict]:
+    if not isinstance(payload, dict) or payload.get("error") is not False or not isinstance(payload.get("data"), list):
+        raise ValidationError(f"bentuk respons tidak dikenal: status={payload.get('status') if isinstance(payload, dict) else '?'} message={payload.get('message') if isinstance(payload, dict) else '?'}")
+    rows = payload["data"]
+    if len(rows) < 100:
+        raise ValidationError(f"jumlah baris terlalu sedikit: {len(rows)}")
+    missing = [f for f in REQUIRED if any(f not in r for r in rows[:500])]
+    if missing:
+        raise ValidationError(f"field wajib hilang: {missing}")
+    bad = [r.get("id") for r in rows if not isinstance(r.get("jumlah"), int) or r["jumlah"] < 0]
+    if bad:
+        raise ValidationError(f"{len(bad)} baris punya jumlah tidak valid, mis. {bad[:3]}")
+    if len({r["id"] for r in rows}) != len(rows):
+        raise ValidationError("ada id formasi ganda")
+    if previous_rows and len(rows) < previous_rows * (1 - MAX_DROP):
+        raise ValidationError(f"jumlah baris turun drastis: {previous_rows} -> {len(rows)} (batas {int(MAX_DROP * 100)}%)")
+    return rows
+
+
+def save(body: bytes, rows: list[dict]) -> bool:
+    """Write latest + an archive copy when content changed. Returns True if data changed."""
+    RAW.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(body).hexdigest()
+    prev = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    now = datetime.now(WIB)
+    state = {
+        "diambil": now.isoformat(timespec="seconds"),
+        "sha256": digest,
+        "baris": len(rows),
+        "kebutuhan": sum(r["jumlah"] for r in rows),
+        "berubah_terakhir": prev.get("berubah_terakhir"),
+        "sumber": URL,
+    }
+    changed = prev.get("sha256") != digest
+    if changed:
+        LATEST.write_bytes(gzip.compress(body, compresslevel=9))
+        ARCHIVE.mkdir(parents=True, exist_ok=True)
+        (ARCHIVE / f"spf-{now:%Y%m%d-%H%M}.json.gz").write_bytes(LATEST.read_bytes())
+        state["berubah_terakhir"] = state["diambil"]
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    return changed
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--file", help="pakai file JSON lokal, bukan mengunduh")
+    args = ap.parse_args()
+    try:
+        body = Path(args.file).read_bytes() if args.file else download()
+    except Exception as e:
+        print(f"GAGAL UNDUH: {e}", file=sys.stderr)
+        return 1
+    prev_rows = json.loads(STATE.read_text(encoding="utf-8")).get("baris") if STATE.exists() else None
+    try:
+        rows = validate(json.loads(body), prev_rows)
+    except (ValidationError, json.JSONDecodeError) as e:
+        print(f"GAGAL VALIDASI (data lama tetap dipakai): {e}", file=sys.stderr)
+        return 2
+    changed = save(body, rows)
+    print(f"ok: {len(rows)} formasi, {sum(r['jumlah'] for r in rows)} kebutuhan, {'data berubah' if changed else 'tidak ada perubahan'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

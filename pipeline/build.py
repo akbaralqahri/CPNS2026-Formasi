@@ -1,0 +1,218 @@
+"""Turn data/raw/latest.json.gz into the compact files the website reads, plus a build report.
+
+Outputs:
+    public/data/formasi.json   all formasi, compact (lookup tables + one array per row)
+    public/data/meta.json      update time, totals, location coverage
+    data/laporan/laporan-build.md   what still needs manual mapping
+
+Usage:
+    python -I pipeline/build.py                # build from data/raw/latest.json.gz
+    python -I pipeline/build.py --preview      # also refresh preview/data.json
+    python -I pipeline/build.py --raw FILE     # build from another raw file (.json or .json.gz)
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import re
+import shutil
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from jurusan import Mapel, jenjang_of, nice_jabatan, split_pendidikan  # noqa: E402
+from lokasi import LEVELS, Locator  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw" / "latest.json.gz"
+STATE = ROOT / "data" / "raw" / "latest.meta.json"
+OUT = ROOT / "public" / "data"
+REPORT = ROOT / "data" / "laporan" / "laporan-build.md"
+PREVIEW = ROOT / "preview" / "data.json"
+KAMUS = Path(__file__).resolve().parent / "kamus"
+WIB = timezone(timedelta(hours=7))
+COLS = ["event", "peng", "inst", "jab", "jf", "lok", "jumlah", "gmin", "gmax", "umin", "umax", "pset", "job", "str", "dis",
+        "req", "grp", "lvl", "prov", "kab", "label", "id"]
+
+
+class Table:
+    """Value -> index lookup table (keeps first-seen order)."""
+    def __init__(self):
+        self.idx, self.items = {}, []
+
+    def __call__(self, v):
+        if v is None:
+            return -1
+        if v not in self.idx:
+            self.idx[v] = len(self.items)
+            self.items.append(v)
+        return self.idx[v]
+
+
+def load_raw(path: Path) -> list[dict]:
+    data = path.read_bytes()
+    if path.suffix == ".gz":
+        data = gzip.decompress(data)
+    return json.loads(data)["data"]
+
+
+def build(rows: list[dict]) -> tuple[dict, dict, str]:
+    loc = Locator()
+    mapel = Mapel()
+    instansi_kamus = {k: v for k, v in json.loads((KAMUS / "instansi.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+    prov_codes = sorted(loc.prov)
+    prov_idx = {c: i for i, c in enumerate(prov_codes)}
+
+    T = {k: Table() for k in ["events", "peng", "inst", "jab", "jf", "lok", "labels", "pnames", "jobs", "reqs", "grps", "kabs"]}
+    psets, pset_idx = [], {}
+    rsets, rset_idx = [], {}
+    out_rows = []
+    jab_mapel = {}
+    stats = {"level": Counter(), "level_kb": Counter(), "sumber": Counter(), "unmapped": Counter(), "pppk_unresolved": Counter(),
+             "inst_level": defaultdict(Counter), "events": Counter(), "events_kb": Counter()}
+
+    for x in rows:
+        names = tuple(sorted({T["pnames"](n) for n in split_pendidikan(x.get("nama_pendidikan"))}))
+        if names not in pset_idx:
+            pset_idx[names] = len(psets)
+            psets.append(list(names))
+        req = tuple((T["reqs"](re.sub(r"<[^>]+>", "", p.get("nama") or "").strip()), 1 if p.get("mandatory") else 0) for p in (x.get("persyaratan") or []))
+        if req not in rset_idx:
+            rset_idx[req] = len(rsets)
+            rsets.append([list(r) for r in req])
+
+        L = loc.locate(x["lokasi_formasi"], x["jenis_pengadaan"])
+        kab_i = T["kabs"](loc.kab[L.kab]["tampil"]) if L.kab else -1
+        jab_name = nice_jabatan(x["nama_jabatan"])
+        jab_i = T["jab"](jab_name)
+        if x["jenis_pengadaan"] == "PPPK Guru" and jab_i not in jab_mapel:
+            m = mapel.of(x["nama_jabatan"])
+            if m:
+                jab_mapel[jab_i] = {"mapel": m[0], "kata_kunci": m[1]}
+
+        out_rows.append([
+            T["events"](x["nama_event"]), T["peng"](x["jenis_pengadaan"]), T["inst"](x["instansi"]), jab_i,
+            T["jf"](x["jenis_formasi"]), T["lok"](x["lokasi_formasi"]), x["jumlah"],
+            x.get("penghasilan_min") or 0, x.get("penghasilan_max") or 0, x.get("usia_min"), x.get("usia_max"),
+            pset_idx[names], T["jobs"](x.get("jobdesc")), 1 if str(x.get("is_butuh_str")) == "1" else 0,
+            1 if str(x.get("is_disabilitas")) == "1" else 0, rset_idx[req], T["grps"](x.get("group_pendidikan")),
+            LEVELS.index(L.level), [prov_idx[p] for p in L.prov], kab_i, T["labels"](L.label), x["id"],
+        ])
+        kb = x["jumlah"]
+        stats["level"][L.level] += 1
+        stats["level_kb"][L.level] += kb
+        stats["sumber"][L.sumber] += 1
+        stats["inst_level"][x["instansi"]][L.level] += kb
+        stats["events"][x["nama_event"]] += 1
+        stats["events_kb"][x["nama_event"]] += kb
+        if L.level == "belum_dipetakan":
+            stats["unmapped"][(x["instansi"], L.label)] += kb
+        if x["jenis_pengadaan"] != "CPNS" and L.level not in ("kabkota", "provinsi", "belum_ditentukan"):
+            stats["pppk_unresolved"][x["lokasi_formasi"]] += 1
+
+    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    updated = state.get("diambil") or datetime.now(WIB).isoformat(timespec="seconds")
+    total_kb = sum(r[6] for r in out_rows)
+    jenjang = Counter(j for n in T["pnames"].items if (j := jenjang_of(n)))
+
+    formasi = {
+        "versi": 1,
+        "updated": updated,
+        "cols": COLS,
+        "levels": LEVELS,
+        "events": T["events"].items, "peng": T["peng"].items, "inst": T["inst"].items, "jab": T["jab"].items,
+        "jf": T["jf"].items, "lok": T["lok"].items, "labels": T["labels"].items, "pnames": T["pnames"].items,
+        "psets": psets, "jobs": T["jobs"].items, "reqs": T["reqs"].items, "rsets": rsets, "grps": T["grps"].items,
+        "kabs": T["kabs"].items,
+        "provs": [loc.prov[c] for c in prov_codes], "prov_kode": prov_codes,
+        "instansi_info": {n: instansi_kamus.get(n, {}) for n in T["inst"].items},
+        "mapel": {str(k): v for k, v in sorted(jab_mapel.items())},
+        "rows": out_rows,
+    }
+    meta = {
+        "updated": updated,
+        "berubah_terakhir": state.get("berubah_terakhir"),
+        "sumber": state.get("sumber", "https://api-rekrutmen.bkn.go.id/portal/api/spf"),
+        "formasi": len(out_rows),
+        "kebutuhan": total_kb,
+        "jalur": {e: {"formasi": stats["events"][e], "kebutuhan": stats["events_kb"][e]} for e in T["events"].items},
+        "instansi": len(T["inst"].items),
+        "nama_pendidikan": len(T["pnames"].items),
+        "lokasi_level_kebutuhan": {lv: stats["level_kb"][lv] for lv in LEVELS},
+        "jenjang_pendidikan": dict(jenjang.most_common()),
+    }
+    report = render_report(meta, stats, instansi_kamus, T["inst"].items, total_kb)
+    return formasi, meta, report
+
+
+def num(v: int) -> str:
+    """Indonesian thousands separator: 95543 -> '95.543'."""
+    return f"{v:,}".replace(",", ".")
+
+
+def render_report(meta, stats, instansi_kamus, inst_names, total_kb) -> str:
+    pct = lambda v: f"{v / total_kb * 100:.1f}%" if total_kb else "-"
+    lines = [
+        "# Laporan build data formasi",
+        "",
+        f"- Data diambil: {meta['updated']}",
+        f"- Data terakhir berubah: {meta['berubah_terakhir'] or '-'}",
+        f"- Total: **{num(meta['formasi'])} formasi**, **{num(meta['kebutuhan'])} kebutuhan**, {meta['instansi']} instansi, {num(meta['nama_pendidikan'])} nama pendidikan",
+        "",
+        "## Per jalur",
+        "",
+        "| Jalur | Formasi | Kebutuhan |",
+        "|---|---:|---:|",
+    ]
+    for e, v in meta["jalur"].items():
+        lines.append(f"| {e} | {v['formasi']:,} | {v['kebutuhan']:,} |".replace(",", "."))
+    lines += ["", "## Cakupan lokasi (berdasarkan kebutuhan)", "", "| Tingkat lokasi | Baris | Kebutuhan | Porsi |", "|---|---:|---:|---:|"]
+    for lv in LEVELS:
+        lines.append(f"| {lv} | {stats['level'][lv]:,} | {stats['level_kb'][lv]:,} | {pct(stats['level_kb'][lv])} |".replace(",", "."))
+    lines += ["", "## Per instansi", "", "| Instansi | " + " | ".join(LEVELS) + " |", "|---|" + "---:|" * len(LEVELS)]
+    for inst, c in sorted(stats["inst_level"].items(), key=lambda kv: -sum(kv[1].values())):
+        lines.append(f"| {inst} | " + " | ".join(f"{c[lv]:,}".replace(",", ".") for lv in LEVELS) + " |")
+
+    lines += ["", "## Perlu dicek manual", ""]
+    new_inst = [n for n in inst_names if n not in instansi_kamus]
+    lines.append(f"### Instansi baru tanpa singkatan/logo ({len(new_inst)})")
+    lines += [f"- {n}" for n in new_inst] or ["- (tidak ada)"]
+    lines += ["", f"### Lokasi PPPK yang tidak terbaca ({len(stats['pppk_unresolved'])})"]
+    lines += [f"- {k} ({v} baris)" for k, v in stats["pppk_unresolved"].most_common()] or ["- (tidak ada)"]
+    lines += ["", f"### Unit kerja belum dipetakan ({len(stats['unmapped'])} unit, {pct(stats['level_kb']['belum_dipetakan'])} kebutuhan)",
+              "", "Tambahkan ke `pipeline/kamus/aturan_lokasi.json` bagian `unit` bila lokasinya sudah dipastikan.", "",
+              "| Kebutuhan | Instansi | Unit |", "|---:|---|---|"]
+    lines += [f"| {v} | {i} | {u} |" for (i, u), v in stats["unmapped"].most_common()] or ["| - | - | - |"]
+    lines += ["", "## Aturan lokasi yang dipakai", "", "| Aturan | Baris |", "|---|---:|"]
+    lines += [f"| {k} | {v:,} |".replace(",", ".") for k, v in stats["sumber"].most_common()]
+    return "\n".join(lines) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--raw", type=Path, default=RAW)
+    ap.add_argument("--preview", action="store_true", help="salin juga ke preview/data.json")
+    args = ap.parse_args()
+    if not args.raw.exists():
+        print(f"file mentah tidak ada: {args.raw}. Jalankan pipeline/fetch.py dulu.", file=sys.stderr)
+        return 1
+    formasi, meta, report = build(load_raw(args.raw))
+    OUT.mkdir(parents=True, exist_ok=True)
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    (OUT / "formasi.json").write_text(json.dumps(formasi, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    REPORT.write_text(report, encoding="utf-8")
+    if args.preview:
+        shutil.copyfile(OUT / "formasi.json", PREVIEW)
+    lv = meta["lokasi_level_kebutuhan"]
+    known = sum(lv[k] for k in ("kabkota", "provinsi", "wilayah", "pusat"))
+    print(f"ok: {meta['formasi']} formasi, {meta['kebutuhan']} kebutuhan; lokasi diketahui {known / meta['kebutuhan']:.1%}, "
+          f"belum dipetakan {lv['belum_dipetakan'] / meta['kebutuhan']:.1%}; laporan: {REPORT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

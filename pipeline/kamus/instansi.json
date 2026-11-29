@@ -1,0 +1,16 @@
+{
+  "_catatan": "Nama pendek dan file logo per instansi (logo diambil dari aset publik SSCASN, disimpan di preview/logo/). Instansi baru yang belum ada di sini akan muncul di laporan build.",
+  "Badan Gizi Nasional": {"singkat": "BGN", "logo": "bgn"},
+  "Badan Pemeriksa Keuangan": {"singkat": "BPK", "logo": "bpk"},
+  "Badan Pengawasan Keuangan dan Pembangunan": {"singkat": "BPKP", "logo": "bpkp"},
+  "Badan Siber dan Sandi Negara": {"singkat": "BSSN", "logo": "bssn"},
+  "Kejaksaan Republik Indonesia": {"singkat": "Kejaksaan", "logo": "kejaksaan"},
+  "Kementerian Hak Asasi Manusia": {"singkat": "Kemen HAM", "logo": "kemenham"},
+  "Kementerian Hukum": {"singkat": "Kemenkum", "logo": "kemenkum"},
+  "Kementerian Kehutanan": {"singkat": "Kemenhut", "logo": "kemenhut"},
+  "Kementerian Kelautan dan Perikanan": {"singkat": "KKP", "logo": "kkp"},
+  "Kementerian Koperasi": {"singkat": "Kemenkop", "logo": "kemenkop"},
+  "Kementerian Sosial": {"singkat": "Kemensos", "logo": "kemensos"},
+  "Kepolisian Negara": {"singkat": "Polri", "logo": "polri"},
+  "Mahkamah Agung RI": {"singkat": "Mahkamah Agung", "logo": "ma"}
+}

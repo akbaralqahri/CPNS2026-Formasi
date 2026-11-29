@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# Arsip snapshot data mentah: hanya disimpan lokal (latest.json.gz tetap di-commit)
+data/raw/arsip/
+
+# Screenshot hasil review desain (bisa dibuat ulang lewat preview/_dev/shots.html)
+preview/screenshots/
+
+# PDF pengumuman instansi: dokumen resmi berukuran besar, simpan di luar repo
+/*.pdf

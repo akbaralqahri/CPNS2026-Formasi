@@ -1,0 +1,15 @@
+{
+  "_catatan": "Kelompok nama prodi yang sering dianggap setara. Dipakai HANYA sebagai saran 'Mungkin juga cocok' di pencarian, tidak otomatis ikut di hasil. Kelinieran ijazah tetap ditentukan instansi (PRD §8.1).",
+  "kelompok": [
+    ["HUKUM", "ILMU HUKUM"],
+    ["ADMINISTRASI PUBLIK", "ADMINISTRASI NEGARA", "ILMU ADMINISTRASI NEGARA", "ILMU ADMINISTRASI PUBLIK"],
+    ["EKONOMI", "ILMU EKONOMI", "EKONOMI PEMBANGUNAN"],
+    ["TEKNIK INFORMATIKA", "INFORMATIKA", "ILMU KOMPUTER"],
+    ["SISTEM INFORMASI", "TEKNOLOGI INFORMASI"],
+    ["KESEHATAN MASYARAKAT", "ILMU KESEHATAN MASYARAKAT"],
+    ["KEHUTANAN", "ILMU KEHUTANAN", "MANAJEMEN HUTAN"],
+    ["GIZI", "ILMU GIZI", "GIZI DAN DIETETIKA"],
+    ["ILMU KOMUNIKASI", "KOMUNIKASI"],
+    ["PSIKOLOGI", "ILMU PSIKOLOGI"]
+  ]
+}

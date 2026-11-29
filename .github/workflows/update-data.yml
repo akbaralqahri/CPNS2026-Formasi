@@ -1,0 +1,48 @@
+name: Perbarui data formasi
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # setiap 6 jam (UTC); menit 17 supaya tidak bertepatan dengan pergantian jam
+  workflow_dispatch: {}      # bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tes pipeline
+        run: python -I -m unittest discover -s pipeline/tests
+
+      - name: Ambil data SSCASN
+        run: python -I pipeline/fetch.py
+
+      - name: Olah data
+        run: python -I pipeline/build.py --preview
+
+      - name: Ringkasan laporan
+        run: cat data/laporan/laporan-build.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Simpan perubahan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data data/raw/latest.json.gz data/raw/latest.meta.json data/laporan preview/data.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan data."
+            exit 0
+          fi
+          git commit -m "data: perbarui formasi SSCASN $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
