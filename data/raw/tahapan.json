@@ -2474,6 +2474,255 @@
 "jenis_pengadaan_id": 2,
 "jenis_pengadaan_nama": "CPNS",
 "jenis_event_nama": "Nasional",
+"rekrutmen_id": "2ebb3c1c-e7db-11f1-961f-005056b4b9fa",
+"rekrutmen_instansi_id": "A5EB03E23BF4F6A0E040640A040252AD",
+"rekrutmen_instansi_nama": "Kementerian Luar Negeri",
+"rekrutmen_tahapan": [
+{
+"id": "ea7868a2-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 1,
+"tanggal_mulai": "2026-11-26 00:01:00",
+"tanggal_akhir": "2026-11-29 23:59:00",
+"tanggal_final": "2026-11-28 22:30:32"
+},
+{
+"id": "ea786748-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Lowongan",
+"link": "",
+"urutan": 2,
+"tanggal_mulai": "2026-11-25 23:59:00",
+"tanggal_akhir": "2026-12-09 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78685c-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pendaftaran",
+"link": "",
+"urutan": 3,
+"tanggal_mulai": "2026-11-27 23:59:00",
+"tanggal_akhir": "2026-12-21 23:59:00",
+"tanggal_final": "2026-11-29 13:08:11"
+},
+{
+"id": "ea786536-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 4,
+"tanggal_mulai": "2026-11-27 00:01:00",
+"tanggal_akhir": "2027-01-04 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786888-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Hasil Seleksi Administrasi",
+"link": "",
+"urutan": 5,
+"tanggal_mulai": "2027-01-05 00:01:00",
+"tanggal_akhir": "2027-01-08 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786845-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Masa Sanggah Administrasi",
+"link": "",
+"urutan": 6,
+"tanggal_mulai": "2027-01-09 00:01:00",
+"tanggal_akhir": "2027-01-11 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78654d-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 7,
+"tanggal_mulai": "2027-01-09 00:01:00",
+"tanggal_akhir": "2027-01-13 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786727-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Pasca Sanggah Administrasi",
+"link": "",
+"urutan": 8,
+"tanggal_mulai": "2027-01-14 00:01:00",
+"tanggal_akhir": "2027-01-16 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786710-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 9,
+"tanggal_mulai": "2027-01-23 00:01:00",
+"tanggal_akhir": "2027-01-26 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7867e8-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Jadwal SKD/Selkom",
+"link": "",
+"urutan": 10,
+"tanggal_mulai": "2027-01-27 00:01:00",
+"tanggal_akhir": "2027-02-01 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786786-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pelaksanaan SKD/Selkom",
+"link": "",
+"urutan": 11,
+"tanggal_mulai": "2027-02-02 00:01:00",
+"tanggal_akhir": "2027-02-21 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7866ec-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 12,
+"tanggal_mulai": "2027-02-17 00:01:00",
+"tanggal_akhir": "2027-02-28 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786511-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Hasil SKD/Selkom",
+"link": "",
+"urutan": 13,
+"tanggal_mulai": "2027-03-01 00:01:00",
+"tanggal_akhir": "2027-03-07 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7868be-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": null,
+"urutan": 14,
+"tanggal_mulai": "2027-03-18 00:01:00",
+"tanggal_akhir": "2027-03-20 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7865e8-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 15,
+"tanggal_mulai": "2027-03-21 00:01:00",
+"tanggal_akhir": "2027-03-23 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786815-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Jadwal SKB/SKT/SKTT",
+"link": "",
+"urutan": 16,
+"tanggal_mulai": "2027-03-24 00:01:00",
+"tanggal_akhir": "2027-03-29 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786592-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pelaksanaan SKB CAT/SKT CAT/SKTT CAT Metode CAT",
+"link": "",
+"urutan": 17,
+"tanggal_mulai": "2027-03-30 00:01:00",
+"tanggal_akhir": "2027-04-06 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78656e-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pelaksanaan SKB Tambahan/SKT non CAT/SKTT non CAT",
+"link": "",
+"urutan": 18,
+"tanggal_mulai": "2027-04-03 00:01:00",
+"tanggal_akhir": "2027-04-12 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7865fe-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 19,
+"tanggal_mulai": "2027-04-13 00:01:00",
+"tanggal_akhir": "2027-04-17 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7867d2-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Pra Sanggah Hasil Integrasi Akhir",
+"link": "",
+"urutan": 20,
+"tanggal_mulai": "2027-04-15 00:01:00",
+"tanggal_akhir": "2027-04-20 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7865b2-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Masa Sanggah Hasil Integrasi Akhir",
+"link": "",
+"urutan": 21,
+"tanggal_mulai": "2027-04-21 00:01:00",
+"tanggal_akhir": "2027-04-23 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7867a6-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 22,
+"tanggal_mulai": "2027-04-21 00:01:00",
+"tanggal_akhir": "2027-04-24 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78682f-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Pasca Sanggah Hasil  Integrasi Akhir",
+"link": "",
+"urutan": 24,
+"tanggal_mulai": "2027-04-29 00:01:00",
+"tanggal_akhir": "2027-05-02 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78676e-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 24,
+"tanggal_mulai": "2027-04-25 00:01:00",
+"tanggal_akhir": "2027-04-28 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7866d3-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengisian DRH",
+"link": "",
+"urutan": 25,
+"tanggal_mulai": "2027-05-03 00:01:00",
+"tanggal_akhir": "2027-05-17 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7865d1-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 26,
+"tanggal_mulai": "2027-05-08 00:01:00",
+"tanggal_akhir": "2027-05-22 23:59:00",
+"tanggal_final": null
+}
+]
+},
+{
+"event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+"event_nama": "Seleksi CASN Nasional 2026",
+"event_tahun": "2026",
+"event_keterangan": "",
+"jenis_event_id": 1,
+"jenis_pengadaan_id": 2,
+"jenis_pengadaan_nama": "CPNS",
+"jenis_event_nama": "Nasional",
 "rekrutmen_id": "2ebb3c23-e7db-11f1-961f-005056b4b9fa",
 "rekrutmen_instansi_id": "ac09ab43818c408a9a9d0ebd89e52afa",
 "rekrutmen_instansi_nama": "Kementerian Hukum",
@@ -2705,6 +2954,504 @@
 },
 {
 "id": "ea786a25-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 26,
+"tanggal_mulai": "2027-05-08 00:01:00",
+"tanggal_akhir": "2027-05-22 23:59:00",
+"tanggal_final": null
+}
+]
+},
+{
+"event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+"event_nama": "Seleksi CASN Nasional 2026",
+"event_tahun": "2026",
+"event_keterangan": "",
+"jenis_event_id": 1,
+"jenis_pengadaan_id": 2,
+"jenis_pengadaan_nama": "CPNS",
+"jenis_event_nama": "Nasional",
+"rekrutmen_id": "2ebb3c40-e7db-11f1-961f-005056b4b9fa",
+"rekrutmen_instansi_id": "A5EB03E23BF7F6A0E040640A040252AD",
+"rekrutmen_instansi_nama": "Kementerian Keuangan",
+"rekrutmen_tahapan": [
+{
+"id": "ea7871c4-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "https://drive.google.com/file/d/1pqq78ZZaKxGykY60JTEuNGXG6ciCBImn/view?usp=sharing",
+"urutan": 1,
+"tanggal_mulai": "2026-11-26 00:01:00",
+"tanggal_akhir": "2026-11-29 23:59:00",
+"tanggal_final": "2026-11-29 20:47:37"
+},
+{
+"id": "ea786fe5-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Lowongan",
+"link": "",
+"urutan": 2,
+"tanggal_mulai": "2026-11-25 23:59:00",
+"tanggal_akhir": "2026-12-09 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787161-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pendaftaran",
+"link": "https://drive.google.com/file/d/1pqq78ZZaKxGykY60JTEuNGXG6ciCBImn/view?usp=sharing",
+"urutan": 3,
+"tanggal_mulai": "2026-11-27 23:59:00",
+"tanggal_akhir": "2026-12-21 23:59:00",
+"tanggal_final": "2026-11-30 06:59:13"
+},
+{
+"id": "ea786d97-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 4,
+"tanggal_mulai": "2026-11-27 00:01:00",
+"tanggal_akhir": "2027-01-04 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7871a1-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Hasil Seleksi Administrasi",
+"link": "",
+"urutan": 5,
+"tanggal_mulai": "2027-01-05 00:01:00",
+"tanggal_akhir": "2027-01-08 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787145-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Masa Sanggah Administrasi",
+"link": "",
+"urutan": 6,
+"tanggal_mulai": "2027-01-09 00:01:00",
+"tanggal_akhir": "2027-01-11 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786db3-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 7,
+"tanggal_mulai": "2027-01-09 00:01:00",
+"tanggal_akhir": "2027-01-13 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786fb7-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Pasca Sanggah Administrasi",
+"link": "",
+"urutan": 8,
+"tanggal_mulai": "2027-01-14 00:01:00",
+"tanggal_akhir": "2027-01-16 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786f9a-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 9,
+"tanggal_mulai": "2027-01-23 00:01:00",
+"tanggal_akhir": "2027-01-26 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7870c9-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Jadwal SKD/Selkom",
+"link": "",
+"urutan": 10,
+"tanggal_mulai": "2027-01-27 00:01:00",
+"tanggal_akhir": "2027-02-01 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787034-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pelaksanaan SKD/Selkom",
+"link": "",
+"urutan": 11,
+"tanggal_mulai": "2027-02-02 00:01:00",
+"tanggal_akhir": "2027-02-21 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786f39-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 12,
+"tanggal_mulai": "2027-02-17 00:01:00",
+"tanggal_akhir": "2027-02-28 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786d62-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Hasil SKD/Selkom",
+"link": "",
+"urutan": 13,
+"tanggal_mulai": "2027-03-01 00:01:00",
+"tanggal_akhir": "2027-03-07 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7871e5-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": null,
+"urutan": 14,
+"tanggal_mulai": "2027-03-18 00:01:00",
+"tanggal_akhir": "2027-03-20 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786ecd-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 15,
+"tanggal_mulai": "2027-03-21 00:01:00",
+"tanggal_akhir": "2027-03-23 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78710a-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Jadwal SKB/SKT/SKTT",
+"link": "",
+"urutan": 16,
+"tanggal_mulai": "2027-03-24 00:01:00",
+"tanggal_akhir": "2027-03-29 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786e13-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pelaksanaan SKB CAT/SKT CAT/SKTT CAT Metode CAT",
+"link": "",
+"urutan": 17,
+"tanggal_mulai": "2027-03-30 00:01:00",
+"tanggal_akhir": "2027-04-06 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786de2-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pelaksanaan SKB Tambahan/SKT non CAT/SKTT non CAT",
+"link": "",
+"urutan": 18,
+"tanggal_mulai": "2027-04-03 00:01:00",
+"tanggal_akhir": "2027-04-12 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786eec-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 19,
+"tanggal_mulai": "2027-04-13 00:01:00",
+"tanggal_akhir": "2027-04-17 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7870a9-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Pra Sanggah Hasil Integrasi Akhir",
+"link": "",
+"urutan": 20,
+"tanggal_mulai": "2027-04-15 00:01:00",
+"tanggal_akhir": "2027-04-20 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786e41-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Masa Sanggah Hasil Integrasi Akhir",
+"link": "",
+"urutan": 21,
+"tanggal_mulai": "2027-04-21 00:01:00",
+"tanggal_akhir": "2027-04-23 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787069-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 22,
+"tanggal_mulai": "2027-04-21 00:01:00",
+"tanggal_akhir": "2027-04-24 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787127-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Pasca Sanggah Hasil  Integrasi Akhir",
+"link": "",
+"urutan": 24,
+"tanggal_mulai": "2027-04-29 00:01:00",
+"tanggal_akhir": "2027-05-02 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787014-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 24,
+"tanggal_mulai": "2027-04-25 00:01:00",
+"tanggal_akhir": "2027-04-28 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786f1b-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengisian DRH",
+"link": "",
+"urutan": 25,
+"tanggal_mulai": "2027-05-03 00:01:00",
+"tanggal_akhir": "2027-05-17 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea786e74-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 26,
+"tanggal_mulai": "2027-05-08 00:01:00",
+"tanggal_akhir": "2027-05-22 23:59:00",
+"tanggal_final": null
+}
+]
+},
+{
+"event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+"event_nama": "Seleksi CASN Nasional 2026",
+"event_tahun": "2026",
+"event_keterangan": "",
+"jenis_event_id": 1,
+"jenis_pengadaan_id": 2,
+"jenis_pengadaan_nama": "CPNS",
+"jenis_event_nama": "Nasional",
+"rekrutmen_id": "2ebb3c43-e7db-11f1-961f-005056b4b9fa",
+"rekrutmen_instansi_id": "A5EB03E23BF8F6A0E040640A040252AD",
+"rekrutmen_instansi_nama": "Kementerian Pertanian",
+"rekrutmen_tahapan": [
+{
+"id": "ea7875a5-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "https://casn.pertanian.go.id/2026/pengumuman/pengumuman-seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-pertanian-republik-indonesia-tahun-anggaran-2026",
+"urutan": 1,
+"tanggal_mulai": "2026-11-26 00:01:00",
+"tanggal_akhir": "2026-11-29 23:59:00",
+"tanggal_final": "2026-11-30 05:17:48"
+},
+{
+"id": "ea7873e9-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Lowongan",
+"link": "",
+"urutan": 2,
+"tanggal_mulai": "2026-11-25 23:59:00",
+"tanggal_akhir": "2026-12-09 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78755d-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pendaftaran",
+"link": "https://casn.pertanian.go.id/2026/pengumuman/pengumuman-seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-pertanian-republik-indonesia-tahun-anggaran-2026",
+"urutan": 3,
+"tanggal_mulai": "2026-11-27 23:59:00",
+"tanggal_akhir": "2026-12-21 23:59:00",
+"tanggal_final": "2026-11-30 07:48:28"
+},
+{
+"id": "ea787266-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 4,
+"tanggal_mulai": "2026-11-27 00:01:00",
+"tanggal_akhir": "2027-01-04 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78758a-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Hasil Seleksi Administrasi",
+"link": "",
+"urutan": 5,
+"tanggal_mulai": "2027-01-05 00:01:00",
+"tanggal_akhir": "2027-01-08 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787547-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Masa Sanggah Administrasi",
+"link": "",
+"urutan": 6,
+"tanggal_mulai": "2027-01-09 00:01:00",
+"tanggal_akhir": "2027-01-11 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787284-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 7,
+"tanggal_mulai": "2027-01-09 00:01:00",
+"tanggal_akhir": "2027-01-13 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7873c9-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Pasca Sanggah Administrasi",
+"link": "",
+"urutan": 8,
+"tanggal_mulai": "2027-01-14 00:01:00",
+"tanggal_akhir": "2027-01-16 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7873b3-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 9,
+"tanggal_mulai": "2027-01-23 00:01:00",
+"tanggal_akhir": "2027-01-26 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7874e8-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Jadwal SKD/Selkom",
+"link": "",
+"urutan": 10,
+"tanggal_mulai": "2027-01-27 00:01:00",
+"tanggal_akhir": "2027-02-01 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787422-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pelaksanaan SKD/Selkom",
+"link": "",
+"urutan": 11,
+"tanggal_mulai": "2027-02-02 00:01:00",
+"tanggal_akhir": "2027-02-21 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787392-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 12,
+"tanggal_mulai": "2027-02-17 00:01:00",
+"tanggal_akhir": "2027-02-28 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787238-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Hasil SKD/Selkom",
+"link": "",
+"urutan": 13,
+"tanggal_mulai": "2027-03-01 00:01:00",
+"tanggal_akhir": "2027-03-07 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7875be-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": null,
+"urutan": 14,
+"tanggal_mulai": "2027-03-18 00:01:00",
+"tanggal_akhir": "2027-03-20 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787344-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 15,
+"tanggal_mulai": "2027-03-21 00:01:00",
+"tanggal_akhir": "2027-03-23 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787517-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Jadwal SKB/SKT/SKTT",
+"link": "",
+"urutan": 16,
+"tanggal_mulai": "2027-03-24 00:01:00",
+"tanggal_akhir": "2027-03-29 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7872e3-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pelaksanaan SKB CAT/SKT CAT/SKTT CAT Metode CAT",
+"link": "",
+"urutan": 17,
+"tanggal_mulai": "2027-03-30 00:01:00",
+"tanggal_akhir": "2027-04-06 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7872b2-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pelaksanaan SKB Tambahan/SKT non CAT/SKTT non CAT",
+"link": "",
+"urutan": 18,
+"tanggal_mulai": "2027-04-03 00:01:00",
+"tanggal_akhir": "2027-04-12 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78735b-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 19,
+"tanggal_mulai": "2027-04-13 00:01:00",
+"tanggal_akhir": "2027-04-17 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea7874cd-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Pra Sanggah Hasil Integrasi Akhir",
+"link": "",
+"urutan": 20,
+"tanggal_mulai": "2027-04-15 00:01:00",
+"tanggal_akhir": "2027-04-20 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787309-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Masa Sanggah Hasil Integrasi Akhir",
+"link": "",
+"urutan": 21,
+"tanggal_mulai": "2027-04-21 00:01:00",
+"tanggal_akhir": "2027-04-23 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea787442-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 22,
+"tanggal_mulai": "2027-04-21 00:01:00",
+"tanggal_akhir": "2027-04-24 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78752e-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengumuman Pasca Sanggah Hasil  Integrasi Akhir",
+"link": "",
+"urutan": 24,
+"tanggal_mulai": "2027-04-29 00:01:00",
+"tanggal_akhir": "2027-05-02 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78740c-e8be-11f1-bd99-005056b4a4bf",
+"nama": null,
+"link": "",
+"urutan": 24,
+"tanggal_mulai": "2027-04-25 00:01:00",
+"tanggal_akhir": "2027-04-28 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78737d-e8be-11f1-bd99-005056b4a4bf",
+"nama": "Pengisian DRH",
+"link": "",
+"urutan": 25,
+"tanggal_mulai": "2027-05-03 00:01:00",
+"tanggal_akhir": "2027-05-17 23:59:00",
+"tanggal_final": null
+},
+{
+"id": "ea78732e-e8be-11f1-bd99-005056b4a4bf",
 "nama": null,
 "link": "",
 "urutan": 26,
