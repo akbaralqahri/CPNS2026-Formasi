@@ -36,8 +36,9 @@ REPORT = ROOT / "data" / "laporan" / "laporan-build.md"
 PREVIEW = ROOT / "preview" / "data.json"
 KAMUS = Path(__file__).resolve().parent / "kamus"
 WIB = timezone(timedelta(hours=7))
+JENIS_JABATAN = {"JF": "fungsional", "JP": "pelaksana"}
 COLS = ["event", "peng", "inst", "jab", "jf", "lok", "jumlah", "gmin", "gmax", "umin", "umax", "pset", "job", "str", "dis",
-        "req", "grp", "lvl", "prov", "kab", "label", "id", "rek"]
+        "req", "grp", "lvl", "prov", "kab", "label", "id", "rek", "jenis_jabatan"]
 
 
 class Table:
@@ -68,7 +69,7 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
     prov_codes = sorted(loc.prov)
     prov_idx = {c: i for i, c in enumerate(prov_codes)}
 
-    T = {k: Table() for k in ["events", "peng", "inst", "jab", "jf", "lok", "labels", "pnames", "jobs", "reqs", "grps", "kabs"]}
+    T = {k: Table() for k in ["events", "peng", "inst", "jab", "jf", "lok", "labels", "pnames", "jobs", "reqs", "grps", "kabs", "jenis_jabatan"]}
     jadwal = {}
     if TAHAPAN.exists():
         for e in json.loads(TAHAPAN.read_text(encoding="utf-8")):
@@ -108,6 +109,8 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
         kab_i = T["kabs"](loc.kab[L.kab]["tampil"]) if L.kab else -1
         jab_name = nice_jabatan(x["nama_jabatan"])
         jab_i = T["jab"](jab_name)
+        prefix = re.match(r"([A-Z]{2})[0-9]", str(x.get("jabatan_kode") or "").strip().upper())
+        jenis_jabatan = JENIS_JABATAN.get(prefix[1]) if prefix else None
         if x["jenis_pengadaan"] == "PPPK Guru" and jab_i not in jab_mapel:
             m = mapel.of(x["nama_jabatan"])
             if m:
@@ -120,7 +123,7 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
             pset_idx[names], T["jobs"](x.get("jobdesc")), 1 if str(x.get("is_butuh_str")) == "1" else 0,
             1 if str(x.get("is_disabilitas")) == "1" else 0, rset_idx[req], T["grps"](x.get("group_pendidikan")),
             LEVELS.index(L.level), [prov_idx[p] for p in L.prov], kab_i, T["labels"](L.label), x["id"],
-            rek_index(x.get("rekrutmen_id")),
+            rek_index(x.get("rekrutmen_id")), T["jenis_jabatan"](jenis_jabatan),
         ])
         kb = x["jumlah"]
         stats["level"][L.level] += 1
@@ -154,6 +157,7 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
         "instansi_info": {n: instansi_kamus.get(n, {}) for n in T["inst"].items},
         "mapel": {str(k): v for k, v in sorted(jab_mapel.items())},
         "rekrutmen": rekrutmen,
+        "jenis_jabatan": T["jenis_jabatan"].items,
         "rows": out_rows,
     }
     daftar = defaultdict(list)

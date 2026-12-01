@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from build import build  # noqa: E402
 from fetch import ValidationError, validate  # noqa: E402
 from jadwal import parse_rekrutmen  # noqa: E402
 from jurusan import Mapel, jenjang_of, nice_jabatan, split_pendidikan  # noqa: E402
@@ -102,6 +103,17 @@ class TestJurusan(unittest.TestCase):
         self.assertEqual(m.of("Guru Ahli Pertama - GURU MATEMATIKA"), ("MATEMATIKA", ["MATEMATIKA"]))
         self.assertIn("PGSD", m.of("Guru Ahli Pertama - GURU KELAS-SD")[1])
         self.assertIsNone(m.of("PENELAAH TEKNIS KEBIJAKAN"))
+
+
+class TestBuild(unittest.TestCase):
+    def test_jenis_jabatan_uses_sscasn_code(self):
+        row = {"nama_event": "E", "jenis_pengadaan": "CPNS", "instansi": "I", "nama_jabatan": "J",
+               "jenis_formasi": "UMUM", "lokasi_formasi": "L", "jumlah": 1}
+        codes = [{"jabatan_kode": " jf0000418-138 "}, {"jabatan_kode": "JP4291044"}, {"jabatan_kode": "JPT123"}, {}]
+        data, _, _ = build([{**row, "id": str(i), **fields} for i, fields in enumerate(codes)])
+        col = data["cols"].index("jenis_jabatan")
+        jenis = [data["jenis_jabatan"][r[col]] if r[col] >= 0 else None for r in data["rows"]]
+        self.assertEqual(jenis, ["fungsional", "pelaksana", None, None])
 
 
 class TestJadwal(unittest.TestCase):
