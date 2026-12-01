@@ -19,7 +19,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .doc { max-width: 760px; padding-block: 32px 56px; }
@@ -57,7 +57,7 @@
     <li>Data diambil dari daftar formasi publik SSCASN secara otomatis setiap 6 jam. Waktu pembaruan terakhir tampil di bagian atas halaman pencarian.</li>
     <li>Data hanya disimpan jika lolos pemeriksaan otomatis, misalnya tidak ada formasi ganda dan jumlah formasi tidak turun drastis. Jika pemeriksaan gagal, situs tetap memakai data terakhir yang benar.</li>
     <li>Status pendaftaran, linimasa seleksi, dan tautan pengumuman tiap instansi diambil dari jadwal resmi di SSCASN. Formasi yang pendaftarannya sudah ditutup disembunyikan secara bawaan, tetapi bisa ditampilkan lewat filter.</li>
-    <li>Data jumlah pelamar tidak tersedia di sumber, jadi situs ini tidak menghitung rasio keketatan.</li>
+    <li>Jumlah pelamar per instansi diambil dari rilis resmi BKN dan diperbarui manual setiap ada rilis baru. Angka "pelamar per kebutuhan" dihitung per instansi, bukan per formasi, karena BKN tidak merilis jumlah pelamar per formasi. Angkanya terus naik sampai pendaftaran ditutup.</li>
   </ul>
 
   <h2>Cara pencocokan jurusan</h2>
@@ -85,7 +85,7 @@
   <p>Saat kamu menyaring provinsi, hasil dibagi menjadi "Pasti di provinsi ini" dan "Mungkin ditempatkan di provinsi ini", supaya formasi tingkat wilayah tidak hilang dan tidak juga terkesan pasti dekat rumah.</p>
 
   <h2>Privasi</h2>
-  <p>Situs ini tidak memakai akun dan tidak mengirim data pencarianmu ke mana pun. Formasi yang kamu simpan, formasi yang dipilih untuk dibandingkan, dan pilihan mode terang/gelap hanya tersimpan di browser perangkatmu sendiri.</p>
+  <p>Situs ini tidak memakai akun dan tidak mengirim data pencarianmu ke mana pun. Profil pencarianmu (jurusan, jenjang, usia, dan lokasi yang diinginkan), formasi yang kamu simpan, formasi yang dipilih untuk dibandingkan, dan pilihan mode terang/gelap hanya tersimpan di browser perangkatmu sendiri.</p>
 
   <h2>Kontak dan laporan data yang salah</h2>
   <p>Ada pertanyaan, masukan, atau menemukan data yang salah? Hubungi pembuatnya lewat Instagram <a href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener">@ali.akbaralqahri</a>, atau laporkan lewat <a href="https://github.com/akbaralqahri/CPNS2026-Formasi/issues/new" target="_blank" rel="noopener">GitHub Issues</a>. Sertakan nama jabatan, instansi, dan apa yang salah.</p>

@@ -27,7 +27,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/app.js" defer></script>
 </head>
@@ -46,6 +46,8 @@
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
   <symbol id="i-cmp" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
   <symbol id="i-auto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
 </svg>
 
@@ -62,14 +64,13 @@
     </div>
   </div>
 </header>
-<div class="notice"><div class="wrap"><b>Situs tidak resmi.</b> Data diambil otomatis dari SSCASN setiap 6 jam. Pastikan syarat lengkap di pengumuman resmi instansi sebelum mendaftar. <a href="tentang.html">Cara kerja situs ini</a></div></div>
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow" id="heroData">8.060 formasi · 95.543 kebutuhan · 3 jalur seleksi</div>
+    <div class="eyebrow" id="heroData">Memuat data formasi…</div>
     <p class="deadline" id="deadline" hidden></p>
     <h1>Jurusanmu bisa daftar ke <span class="hl">formasi mana saja?</span></h1>
-    <p class="lede">Ketik program studi sesuai ijazah. Formasi dari CASN Nasional, Sekolah Rakyat, dan Guru Agama Sekolah Rakyat langsung tersaring, lengkap dengan lokasi, gaji, dan syarat dokumennya.</p>
+    <p class="lede">Ketik jurusan di ijazahmu, formasi yang cocok langsung tampil.</p>
     <div class="qrow">
       <div class="qbox">
         <label class="flabel" for="q">Jurusan / program studi</label>
@@ -98,13 +99,7 @@
         <input class="ctl" id="usia" type="number" min="15" max="60" inputmode="numeric" placeholder="mis. 25">
       </div>
     </div>
-    <div class="tries">Coba:
-      <button type="button" data-try="HUKUM">Hukum</button>
-      <button type="button" data-try="TEKNIK INFORMATIKA">Teknik Informatika</button>
-      <button type="button" data-try="KEHUTANAN">Kehutanan</button>
-      <button type="button" data-try="KESEHATAN MASYARAKAT">Kesehatan Masyarakat</button>
-      <button type="button" data-try="MATEMATIKA">Matematika</button>
-    </div>
+    <div class="profbar" id="profbar"></div>
   </div>
 </section>
 
@@ -122,7 +117,7 @@
     <div class="panel">
       <div class="ph"><h2 id="barsTitle">Kebutuhan per instansi</h2>
         <div class="miniseg" id="barsMode" role="group" aria-label="Kelompokkan ringkasan">
-          <button type="button" data-ov="inst" aria-pressed="true">Instansi</button><button type="button" data-ov="prov" aria-pressed="false">Provinsi</button><button type="button" data-ov="ev" aria-pressed="false">Jalur</button>
+          <button type="button" data-ov="inst" aria-pressed="true">Instansi</button><button type="button" data-ov="prov" aria-pressed="false">Provinsi</button><button type="button" data-ov="ev" aria-pressed="false">Jalur</button><button type="button" data-ov="saing" aria-pressed="false">Persaingan</button>
         </div>
       </div>
       <p class="barshint" id="barsHint">Klik batang untuk menyaring.</p>
@@ -204,6 +199,45 @@
       <button type="button" class="cta" id="wOk">Saya mengerti, lanjutkan</button>
     </div>
   </div>
+</dialog>
+<dialog id="profil" class="welcome profil" aria-labelledby="pTitle">
+  <form class="wbox" id="pForm" method="dialog">
+    <div class="wh">
+      <span class="mark"><svg class="i"><use href="#i-user"/></svg></span>
+      <div>
+        <p class="weyebrow">Profil pencarian</p>
+        <h2 id="pTitle">Formasi seperti apa yang kamu cari?</h2>
+      </div>
+    </div>
+    <p class="wlead">Jawabanmu jadi filter bawaan setiap kali membuka situs ini, dan tetap bisa diubah kapan saja. Semuanya hanya tersimpan di perangkatmu.</p>
+    <div class="pf">
+      <label class="flabel" for="pq">Jurusan di ijazahmu</label>
+      <div class="qinput pinput" id="pinput">
+        <svg class="i"><use href="#i-search"/></svg>
+        <span id="pchips" style="display:contents"></span>
+        <input id="pq" type="text" autocomplete="off" placeholder="Ketik jurusan, mis. Akuntansi" role="combobox" aria-expanded="false" aria-controls="psug" aria-autocomplete="list">
+      </div>
+      <ul class="suggest" id="psug" role="listbox" hidden></ul>
+    </div>
+    <div class="pf">
+      <span class="flabel" id="pjLabel">Jenjang pendidikan</span>
+      <div class="pseg" id="pjenjang" role="group" aria-labelledby="pjLabel"></div>
+    </div>
+    <div class="prow2">
+      <div class="pf">
+        <label class="flabel" for="pusia">Usia kamu</label>
+        <input class="ctl" id="pusia" type="number" min="15" max="60" inputmode="numeric" placeholder="mis. 25">
+      </div>
+      <div class="pf">
+        <label class="flabel" for="pprov">Ingin ditempatkan di</label>
+        <select class="ctl" id="pprov"><option value="">Di mana saja</option></select>
+      </div>
+    </div>
+    <div class="wf pfoot">
+      <button type="button" class="reset" id="pSkip">Lewati</button>
+      <button type="submit" class="cta" id="pOk">Tampilkan formasi untukku</button>
+    </div>
+  </form>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>

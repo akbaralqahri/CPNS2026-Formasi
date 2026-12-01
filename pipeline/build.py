@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jurusan import Mapel, jenjang_of, load_sinonim, nice_jabatan, split_pendidikan  # noqa: E402
 from jadwal import parse_rekrutmen  # noqa: E402
 from lokasi import LEVELS, Locator  # noqa: E402
+import pelamar as pelamar_mod  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "latest.json.gz"
@@ -160,6 +161,18 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
         "jenis_jabatan": T["jenis_jabatan"].items,
         "rows": out_rows,
     }
+    # applicants per instansi (BKN releases): latest release in full, older ones only as totals for a trend
+    rilis = pelamar_mod.load()
+    inst_idx = {n: i for i, n in enumerate(T["inst"].items)}
+    stats["pelamar_tak_dikenal"] = [n for n in (rilis[0]["instansi"] if rilis else {}) if n not in inst_idx]
+    if rilis:
+        r0 = rilis[0]
+        formasi["pelamar"] = {
+            "per": r0["per"], "seleksi": r0.get("seleksi"), "sumber": r0.get("sumber"),
+            "total": [r0.get("total_pelamar"), r0.get("total_submit")],
+            "inst": {str(inst_idx[n]): v for n, v in r0["instansi"].items() if n in inst_idx},
+            "riwayat": [{"per": r["per"], "total": [r.get("total_pelamar"), r.get("total_submit")]} for r in reversed(rilis)],
+        }
     daftar = defaultdict(list)
     for r in rekrutmen:
         daftar[r["event"]].append(r)
@@ -174,6 +187,7 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
         "nama_pendidikan": len(T["pnames"].items),
         "lokasi_level_kebutuhan": {lv: stats["level_kb"][lv] for lv in LEVELS},
         "jenjang_pendidikan": dict(jenjang.most_common()),
+        "pelamar": {"per": rilis[0]["per"], "total": rilis[0].get("total_pelamar"), "submit": rilis[0].get("total_submit")} if rilis else None,
         "pendaftaran": {e: {"mulai": min((r["daftar_mulai"] for r in rs if r["daftar_mulai"]), default=None),
                             "akhir": max((r["daftar_akhir"] for r in rs if r["daftar_akhir"]), default=None)}
                         for e, rs in daftar.items()},
@@ -195,6 +209,7 @@ def render_report(meta, stats, instansi_kamus, inst_names, total_kb, rekrutmen) 
         f"- Data diambil: {meta['updated']}",
         f"- Data terakhir berubah: {meta['berubah_terakhir'] or '-'}",
         f"- Total: **{num(meta['formasi'])} formasi**, **{num(meta['kebutuhan'])} kebutuhan**, {meta['instansi']} instansi, {num(meta['nama_pendidikan'])} nama pendidikan",
+        f"- Pelamar (rilis BKN): {num(meta['pelamar']['total'])} pelamar, {num(meta['pelamar']['submit'])} submit, per {meta['pelamar']['per']}" if meta.get("pelamar") else "- Pelamar: belum ada data",
         "",
         "## Per jalur",
         "",
@@ -220,6 +235,8 @@ def render_report(meta, stats, instansi_kamus, inst_names, total_kb, rekrutmen) 
     new_inst = [n for n in inst_names if n not in instansi_kamus]
     lines.append(f"### Instansi baru tanpa singkatan/logo ({len(new_inst)})")
     lines += [f"- {n}" for n in new_inst] or ["- (tidak ada)"]
+    lines += ["", f"### Nama instansi di data pelamar yang tidak ada di SSCASN ({len(stats.get('pelamar_tak_dikenal', []))})"]
+    lines += [f"- {n}" for n in stats.get("pelamar_tak_dikenal", [])] or ["- (tidak ada)"]
     lines += ["", f"### Lokasi PPPK yang tidak terbaca ({len(stats['pppk_unresolved'])})"]
     lines += [f"- {k} ({v} baris)" for k, v in stats["pppk_unresolved"].most_common()] or ["- (tidak ada)"]
     lines += ["", f"### Unit kerja belum dipetakan ({len(stats['unmapped'])} unit, {pct(stats['level_kb']['belum_dipetakan'])} kebutuhan)",

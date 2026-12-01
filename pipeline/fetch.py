@@ -1,8 +1,10 @@
 """Download the SSCASN formasi list, validate it, and store it as data/raw/latest.json.gz.
 
-One GET to the public endpoint returns every formasi for every track. The site itself
-loads the same URL in the browser and caches it for 15 minutes, so a run every few hours
-is far below normal traffic.
+Since 1 Dec 2026 SSCASN splits the list per track: GET /portal/api/event lists the tracks,
+then GET /portal/api/spf/{event_id} returns the formasi of one track. The rows of all tracks
+are merged into one payload so the rest of the pipeline is unchanged. The site itself loads
+the same URLs in the browser and caches them for 15 minutes, so a run every few hours is far
+below normal traffic.
 
 Exit codes: 0 = saved (or unchanged), 1 = download failed, 2 = validation failed.
 The previous latest.json.gz is never overwritten by data that fails validation.
@@ -23,8 +25,10 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-URL = "https://api-rekrutmen.bkn.go.id/portal/api/spf"
-TAHAPAN_URL = "https://api-rekrutmen.bkn.go.id/portal/api/tahapan"  # jadwal + tautan pengumuman per instansi
+API = "https://api-rekrutmen.bkn.go.id/portal/api"
+EVENT_URL = f"{API}/event"  # daftar jalur seleksi (event_id + nama_event)
+URL = f"{API}/spf"  # + "/{event_id}"
+TAHAPAN_URL = f"{API}/tahapan"  # jadwal + tautan pengumuman per instansi
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 LATEST = RAW / "latest.json.gz"
@@ -58,6 +62,25 @@ def download(url: str = URL, retries: int = 3, timeout: int = 90) -> bytes:
             print(f"percobaan {attempt}/{retries} gagal: {e}", file=sys.stderr)
             time.sleep(5 * attempt)
     raise RuntimeError(f"unduh gagal setelah {retries} percobaan: {last}")
+
+
+def download_all() -> bytes:
+    """Every track's formasi merged into one {"error": false, "data": [...]} payload."""
+    ev = json.loads(download(EVENT_URL, retries=3, timeout=60))
+    events = ev.get("data") if isinstance(ev, dict) and ev.get("error") is False else None
+    if not isinstance(events, list) or not events or any(not e.get("event_id") for e in events):
+        raise RuntimeError(f"daftar jalur tidak dikenal: {str(ev)[:200]}")
+    rows = []
+    for e in sorted(events, key=lambda e: e.get("nama_event") or ""):
+        part = json.loads(download(f"{URL}/{e['event_id']}", timeout=240))
+        if not isinstance(part, dict) or part.get("error") is not False or not isinstance(part.get("data"), list):
+            raise RuntimeError(f"formasi {e.get('nama_event')} tidak dikenal: {str(part)[:200]}")
+        for r in part["data"]:
+            r.setdefault("nama_event", e.get("nama_event"))
+            r.setdefault("event_id", e["event_id"])
+        rows += part["data"]
+        print(f"  {e.get('nama_event')}: {len(part['data'])} formasi")
+    return json.dumps({"status": 200, "error": False, "message": "success", "data": rows}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
 def validate(payload: dict, previous_rows: int | None) -> list[dict]:
@@ -107,7 +130,7 @@ def save(body: bytes, rows: list[dict]) -> bool:
         "baris": len(rows),
         "kebutuhan": sum(r["jumlah"] for r in rows),
         "berubah_terakhir": prev.get("berubah_terakhir"),
-        "sumber": URL,
+        "sumber": f"{EVENT_URL} + {URL}/{{event_id}}",
     }
     changed = prev.get("sha256") != digest
     if changed:
@@ -126,7 +149,7 @@ def main() -> int:
     if not args.file:
         print(fetch_tahapan())  # independent of the formasi download below
     try:
-        body = Path(args.file).read_bytes() if args.file else download()
+        body = Path(args.file).read_bytes() if args.file else download_all()
     except Exception as e:
         print(f"GAGAL UNDUH: {e}", file=sys.stderr)
         return 1

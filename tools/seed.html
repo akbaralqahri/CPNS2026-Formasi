@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Seed localStorage (dev only)</title>
+<script>
+/* Dev helper for screenshots: /tools/seed.html?set={"cf-profil":"..."}&next=/public/index.html?intro=0
+   Writes the given localStorage keys for this origin, then opens `next`. Not deployed (only public/ is). */
+const q = new URLSearchParams(location.search);
+try { Object.entries(JSON.parse(q.get("set") || "{}")).forEach(([k, v]) => localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v))); } catch (e) { document.write(e); }
+location.replace(q.get("next") || "/public/index.html");
+</script>

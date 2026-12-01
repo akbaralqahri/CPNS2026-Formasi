@@ -9,6 +9,7 @@ from fetch import ValidationError, validate  # noqa: E402
 from jadwal import parse_rekrutmen  # noqa: E402
 from jurusan import Mapel, jenjang_of, nice_jabatan, split_pendidikan  # noqa: E402
 from lokasi import Locator  # noqa: E402
+import pelamar  # noqa: E402
 
 LOC = Locator()
 
@@ -81,6 +82,30 @@ class TestLokasi(unittest.TestCase):
         self.assertEqual(where(polbangtan)[:2], ("wilayah", ["DI Yogyakarta", "Jawa Tengah"]))
         bogor = "Kementerian Pertanian | BADAN PERAKITAN DAN MODERNISASI PERTANIAN | PUSAT PERAKITAN DAN MODERNISASI PERTANIAN HORTIKULTURA"
         self.assertEqual(where(bogor)[:2], ("provinsi", ["Jawa Barat"]))
+
+    def test_kemenkes_puskesmas_and_hospitals(self):
+        pkm = "Kementerian Kesehatan | Direktorat Jenderal Kesehatan Primer dan Komunitas | Sekretariat Direktorat Jenderal Kesehatan Primer dan Komunitas | "
+        self.assertEqual(where(pkm + "PUSKESMAS OKA KAB. FLORES TIMUR"), ("kabkota", ["Nusa Tenggara Timur"], "Kab. Flores Timur"))
+        self.assertEqual(where(pkm + "PUSKESMAS SENTANI KOTA KAB. JAYAPURA")[2], "Kab. Jayapura")  # the last KAB/KOTA wins
+        self.assertEqual(where(pkm + "PUSKESMAS SIWALANKERTO KOTA SURABAYA")[2], "Kota Surabaya")
+        rs = "Kementerian Kesehatan | Direktorat Jenderal Kesehatan Lanjutan | "
+        # the regional hospital's own name decides, not the coordinating RSUP's city
+        self.assertEqual(where(rs + "Rumah Sakit Umum Pusat Dr. Mohammad Hoesin Palembang | RS UMUM DAERAH TULANG BAWANG BARAT")[1], ["Lampung"])
+        self.assertEqual(where(rs + "Rumah Sakit Umum Pusat Persahabatan Jakarta | RS UMUM DAERAH KABUPATEN MELAWI")[2], "Kab. Melawi")
+        # a one-word kab name inside a longer name is doubtful when the RSUP sits elsewhere
+        self.assertEqual(where(rs + "Rumah Sakit Umum Pusat H. Adam Malik Medan | RS UMUM PANCUR BATU")[:2], ("wilayah", ["Jawa Timur", "Sumatera Utara"]))
+        self.assertEqual(where(rs + "Rumah Sakit Umum Pusat Dr. Sardjito Yogyakarta | RS UMUM DAERAH NYI AGENG SERANG")[0], "wilayah")
+
+    def test_nationwide_units_of_new_instansi(self):
+        self.assertEqual(where("UPT Imigrasi dan Pemasyarakatan 1")[0], "belum_ditentukan")
+        self.assertEqual(where("Kantor Wilayah Imigrasi dan Pemasyarakatan 3")[0], "belum_ditentukan")
+        self.assertEqual(where("Sekolah Nasional Terintegrasi Regional II")[0], "belum_ditentukan")
+        self.assertEqual(where("BADAN INTELIJEN NEGARA | BADAN INTELIJEN NEGARA DI DAERAH | BAGIAN OPERASIONAL")[0], "belum_ditentukan")
+        self.assertEqual(where("BPS Pusat")[0], "pusat")
+
+    def test_islamic_universities_by_city(self):
+        self.assertEqual(where("Kementerian Agama | UIN Walisongo Semarang | Fakultas Kedokteran")[:2], ("provinsi", ["Jawa Tengah"]))
+        self.assertEqual(where("Kementerian Agama | UIN Abdul Muthalib Sangadji Ambon | Fakultas Syariah")[1], ["Maluku"])
 
 
 class TestJurusan(unittest.TestCase):
@@ -164,6 +189,19 @@ class TestValidasi(unittest.TestCase):
         del rows[0]["lokasi_formasi"]
         with self.assertRaises(ValidationError):
             validate({"error": False, "data": rows}, None)
+
+class TestPelamar(unittest.TestCase):
+    def test_real_file_adds_up(self):
+        rilis = pelamar.load()
+        self.assertTrue(rilis)
+        self.assertEqual(sum(v[0] for v in rilis[0]["instansi"].values()), rilis[0]["total_pelamar"])
+
+    def test_typo_in_a_count_is_caught(self):
+        r = {"per": "x", "total_pelamar": 10, "total_submit": 3, "instansi": {"A": [6, 2], "B": [5, 1]}}
+        with self.assertRaises(pelamar.PelamarError):
+            pelamar.check(r)
+        with self.assertRaises(pelamar.PelamarError):
+            pelamar.check({"per": "x", "instansi": {"A": [1, 2]}})  # more submits than applicants
 
 
 if __name__ == "__main__":

@@ -1,15 +1,16 @@
 # Laporan build data formasi
 
-- Data diambil: 2026-11-30T15:16:05+07:00
-- Data terakhir berubah: 2026-11-30T15:16:05+07:00
-- Total: **9.255 formasi**, **100.107 kebutuhan**, 16 instansi, 1.729 nama pendidikan
+- Data diambil: 2026-12-01T16:59:24+07:00
+- Data terakhir berubah: 2026-12-01T16:59:24+07:00
+- Total: **23.441 formasi**, **141.009 kebutuhan**, 23 instansi, 3.097 nama pendidikan
+- Pelamar (rilis BKN): 297.061 pelamar, 65.389 submit, per 2026-12-01T09:49:00+07:00
 
 ## Per jalur
 
 | Jalur | Formasi | Kebutuhan |
 |---|---:|---:|
 | Seleksi CASN Guru Agama Sekolah Rakyat 2026 | 258 | 331 |
-| Seleksi CASN Nasional 2026 | 7.243 | 91.596 |
+| Seleksi CASN Nasional 2026 | 21.429 | 132.498 |
 | Seleksi CASN Sekolah Rakyat 2026 | 1.754 | 8.180 |
 
 ## Jadwal pendaftaran per instansi
@@ -18,17 +19,24 @@
 |---|---|---|---|
 | Seleksi CASN Guru Agama Sekolah Rakyat 2026 | Kementerian Sosial | 2026-10-09 s.d. 2026-10-15 | https://bit.ly/3TJNXvM |
 | Seleksi CASN Nasional 2026 | Badan Gizi Nasional | 2026-11-27 s.d. 2026-12-21 | https://www.bgn.go.id/news/pengumuman/pengumuman-seleksi-cpns-badan-gizi-nasional-tahun-anggaran-2026 |
+| Seleksi CASN Nasional 2026 | Badan Intelijen Negara | 2026-11-27 s.d. 2026-12-21 | https://www.bin.go.id/ |
 | Seleksi CASN Nasional 2026 | Badan Pemeriksa Keuangan | 2026-11-27 s.d. 2026-12-21 | https://rekrutmen-asn.bpk.go.id/ |
 | Seleksi CASN Nasional 2026 | Badan Pengawasan Keuangan dan Pembangunan | 2026-11-27 s.d. 2026-12-21 | https://rekrutmen.bpkp.go.id |
+| Seleksi CASN Nasional 2026 | Badan Pusat Statistik | 2026-11-27 s.d. 2026-12-21 | https://casn.bps.go.id/ |
 | Seleksi CASN Nasional 2026 | Badan Siber dan Sandi Negara | 2026-11-27 s.d. 2026-12-21 | https://www.bssn.go.id/cpns-bssn-2026/ |
 | Seleksi CASN Nasional 2026 | Kejaksaan Republik Indonesia | 2026-11-27 s.d. 2026-12-21 | https://rekrutmen.kejaksaan.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Agama | 2026-11-27 s.d. 2026-12-21 | https://kemenag.go.id/informasi/pengumuman-pengadaan-calon-pegawai-negeri-sipil-kementerian-agama-republik-indonesia-tahun-anggaran-2026 |
 | Seleksi CASN Nasional 2026 | Kementerian Hak Asasi Manusia | 2026-11-27 s.d. 2026-12-21 | https://s.kemenham.go.id/seleksi-cpns-2026 |
 | Seleksi CASN Nasional 2026 | Kementerian Hukum | 2026-11-27 s.d. 2026-12-21 | https://casn.kemenkum.go.id/download/1 |
+| Seleksi CASN Nasional 2026 | Kementerian Imigrasi dan Pemasyarakatan | 2026-11-27 s.d. 2026-12-21 | - |
 | Seleksi CASN Nasional 2026 | Kementerian Kehutanan | 2026-11-27 s.d. 2026-12-21 | - |
 | Seleksi CASN Nasional 2026 | Kementerian Kelautan dan Perikanan | 2026-11-27 s.d. 2026-12-21 | https://sdmao.kkp.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional | 2026-11-27 s.d. 2026-12-21 | https://drive.google.com/drive/folders/1h8uxuCdjRXsDqtqodFoHwDGUXQcRk3ui |
+| Seleksi CASN Nasional 2026 | Kementerian Kesehatan | 2026-11-27 s.d. 2026-12-21 | https://casn.kemkes.go.id |
 | Seleksi CASN Nasional 2026 | Kementerian Keuangan | 2026-11-27 s.d. 2026-12-21 | https://drive.google.com/file/d/1pqq78ZZaKxGykY60JTEuNGXG6ciCBImn/view?usp=sharing |
 | Seleksi CASN Nasional 2026 | Kementerian Koperasi | 2026-11-27 s.d. 2026-12-21 | https://kop.go.id/pengumuman-cpns2026 |
-| Seleksi CASN Nasional 2026 | Kementerian Luar Negeri | 2026-11-27 s.d. 2026-12-21 | - |
+| Seleksi CASN Nasional 2026 | Kementerian Luar Negeri | 2026-11-27 s.d. 2026-12-21 | https://e-casn.kemlu.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Pendidikan Dasar dan Menengah | 2026-11-27 s.d. 2026-12-21 | https://casn.kemendikdasmen.go.id/ |
 | Seleksi CASN Nasional 2026 | Kementerian Pertanian | 2026-11-27 s.d. 2026-12-21 | https://casn.pertanian.go.id/2026/pengumuman/pengumuman-seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-pertanian-republik-indonesia-tahun-anggaran-2026 |
 | Seleksi CASN Nasional 2026 | Kepolisian Negara | 2026-11-27 s.d. 2026-12-21 | https://drive.google.com/drive/folders/1yAzAmppXB4_e5RJSfW8aWE8ih-iSUCFO?usp=sharing |
 | Seleksi CASN Nasional 2026 | Mahkamah Agung RI | 2026-11-27 s.d. 2026-12-21 | https://www.mahkamahagung.go.id/media/15383 |
@@ -39,20 +47,25 @@
 
 | Tingkat lokasi | Baris | Kebutuhan | Porsi |
 |---|---:|---:|---:|
-| kabkota | 2.461 | 4.620 | 4.6% |
-| provinsi | 4.090 | 25.775 | 25.7% |
-| wilayah | 767 | 48.072 | 48.0% |
-| pusat | 1.512 | 8.622 | 8.6% |
-| belum_ditentukan | 123 | 11.825 | 11.8% |
-| belum_dipetakan | 302 | 1.193 | 1.2% |
+| kabkota | 10.842 | 15.034 | 10.7% |
+| provinsi | 8.823 | 42.863 | 30.4% |
+| wilayah | 811 | 48.123 | 34.1% |
+| pusat | 2.150 | 9.793 | 6.9% |
+| belum_ditentukan | 419 | 23.852 | 16.9% |
+| belum_dipetakan | 396 | 1.344 | 1.0% |
 
 ## Per instansi
 
 | Instansi | kabkota | provinsi | wilayah | pusat | belum_ditentukan | belum_dipetakan |
 |---|---:|---:|---:|---:|---:|---:|
 | Kementerian Kehutanan | 0 | 20.904 | 47.100 | 841 | 0 | 1.155 |
+| Kementerian Kesehatan | 9.768 | 2.744 | 51 | 42 | 0 | 7 |
+| Kementerian Imigrasi dan Pemasyarakatan | 0 | 0 | 0 | 91 | 10.538 | 0 |
 | Kementerian Sosial | 3.305 | 79 | 0 | 0 | 5.127 | 0 |
+| Badan Pusat Statistik | 0 | 7.205 | 0 | 80 | 0 | 0 |
+| Kementerian Agama | 552 | 5.132 | 0 | 127 | 0 | 29 |
 | Mahkamah Agung RI | 0 | 0 | 0 | 0 | 4.430 | 0 |
+| Kementerian Pendidikan Dasar dan Menengah | 94 | 970 | 0 | 568 | 1.458 | 97 |
 | Kementerian Pertanian | 345 | 1.330 | 32 | 627 | 0 | 30 |
 | Kementerian Kelautan dan Perikanan | 0 | 1.012 | 0 | 1.112 | 0 | 8 |
 | Badan Pengawasan Keuangan dan Pembangunan | 0 | 0 | 0 | 2.007 | 0 | 0 |
@@ -60,10 +73,12 @@
 | Kejaksaan Republik Indonesia | 0 | 1.660 | 0 | 0 | 0 | 0 |
 | Badan Gizi Nasional | 969 | 190 | 0 | 459 | 0 | 0 |
 | Kementerian Hukum | 0 | 0 | 0 | 653 | 644 | 0 |
+| Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional | 0 | 1.036 | 0 | 12 | 0 | 1 |
 | Kementerian Hak Asasi Manusia | 0 | 0 | 0 | 1.000 | 0 | 0 |
 | Kementerian Koperasi | 0 | 0 | 0 | 986 | 0 | 0 |
 | Badan Pemeriksa Keuangan | 0 | 1 | 940 | 11 | 0 | 0 |
 | Kepolisian Negara | 1 | 599 | 0 | 150 | 0 | 0 |
+| Badan Intelijen Negara | 0 | 1 | 0 | 251 | 31 | 17 |
 | Kementerian Luar Negeri | 0 | 0 | 0 | 285 | 0 | 0 |
 | Badan Siber dan Sandi Negara | 0 | 0 | 0 | 200 | 0 | 0 |
 
@@ -72,10 +87,13 @@
 ### Instansi baru tanpa singkatan/logo (0)
 - (tidak ada)
 
+### Nama instansi di data pelamar yang tidak ada di SSCASN (0)
+- (tidak ada)
+
 ### Lokasi PPPK yang tidak terbaca (0)
 - (tidak ada)
 
-### Unit kerja belum dipetakan (53 unit, 1.2% kebutuhan)
+### Unit kerja belum dipetakan (66 unit, 1.0% kebutuhan)
 
 Tambahkan ke `pipeline/kamus/aturan_lokasi.json` bagian `unit` bila lokasinya sudah dipastikan.
 
@@ -88,6 +106,9 @@ Tambahkan ke `pipeline/kamus/aturan_lokasi.json` bagian `unit` bila lokasinya su
 | 116 | Kementerian Kehutanan | Balai Penyuluhan dan Pengembangan Sumber Daya Manusia Wilayah VII |
 | 114 | Kementerian Kehutanan | Balai Penyuluhan dan Pengembangan Sumber Daya Manusia Wilayah VI |
 | 109 | Kementerian Kehutanan | Balai Penyuluhan dan Pengembangan Sumber Daya Manusia Wilayah III |
+| 28 | Kementerian Pendidikan Dasar dan Menengah | Balai Pengelolaan Pengujian Pendidikan |
+| 25 | Kementerian Pendidikan Dasar dan Menengah | Balai Besar Pengembangan Penjaminan Mutu Pendidikan Vokasi Bisnis dan Pariwisata |
+| 17 | Badan Intelijen Negara | Sekolah Tinggi Intelijen Negara |
 | 17 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah X |
 | 16 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah Xiv |
 | 15 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah V |
@@ -99,14 +120,21 @@ Tambahkan ke `pipeline/kamus/aturan_lokasi.json` bagian `unit` bila lokasinya su
 | 13 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah Xxi |
 | 13 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah V |
 | 13 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah XII |
+| 13 | Kementerian Pendidikan Dasar dan Menengah | Balai Besar Pengembangan Penjaminan Mutu Pendidikan Vokasi Bidang Seni dan Buday |
 | 13 | Kementerian Pertanian | Balai Perakitan dan Pengujian Ruminansia Kecil |
 | 12 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah Xiii |
 | 12 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah Xviii |
 | 12 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah IV |
+| 12 | Kementerian Pendidikan Dasar dan Menengah | Balai Besar Pengembangan Penjaminan Mutu Pendidikan Vokasi Bidang Mesin dan Tekn |
 | 11 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah X |
 | 11 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah Xvii |
+| 10 | Kementerian Agama | Universitas Islam Internasional Indonesia |
+| 10 | Kementerian Agama | Program Studi Pendidikan Guru Sekolah Dasar Fakultas Dharma Acarya |
+| 10 | Kementerian Pendidikan Dasar dan Menengah | Direktorat Kepala Sekolah, Pengawas Sekolah, dan Tenaga Kependidikan |
+| 9 | Kementerian Agama | IAKN Palangka Raya |
 | 9 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah IX |
 | 9 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah Xiii |
+| 9 | Kementerian Pendidikan Dasar dan Menengah | Balai Besar Pengembangan Penjaminan Mutu Pendidikan Vokasi Bidang Otomotif dan E |
 | 8 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah Xvii |
 | 8 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah I |
 | 8 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah IV |
@@ -119,6 +147,7 @@ Tambahkan ke `pipeline/kamus/aturan_lokasi.json` bagian `unit` bila lokasinya su
 | 7 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah Xix |
 | 6 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah VII |
 | 6 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah XI |
+| 6 | Kementerian Kesehatan | Rumah Sakit Umum Pusat Ibu Kota Nusantara |
 | 5 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah Xvi |
 | 5 | Kementerian Kehutanan | Balai Pengelolaan Hutan Lestari Wilayah II |
 | 5 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah Xv |
@@ -134,19 +163,24 @@ Tambahkan ke `pipeline/kamus/aturan_lokasi.json` bagian `unit` bila lokasinya su
 | 2 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah IX |
 | 2 | Kementerian Pertanian | Balai Perakitan dan Pengujian Unggas dan Aneka Ternak |
 | 1 | Kementerian Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah I |
+| 1 | Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional | Upt. Balai Diklat Kependudukan, dan Kb Ambarawa |
+| 1 | Kementerian Kesehatan | Rumah Sakit Umum Pusat Ratatotok Buyat |
 
 ## Aturan lokasi yang dipakai
 
 | Aturan | Baris |
 |---|---:|
-| kamus-unit | 2.212 |
+| kabkota-eksplisit | 7.948 |
+| nama-provinsi | 3.709 |
+| nama-kabkota | 3.362 |
+| kamus-unit | 2.639 |
+| pusat | 2.106 |
 | pppk-kabkota | 1.971 |
-| nama-provinsi | 1.842 |
-| pusat | 1.510 |
-| nama-kabkota | 647 |
+| belum | 419 |
+| unit-tak-dikenal | 396 |
 | kppg-ii | 320 |
 | wilayah | 306 |
-| unit-tak-dikenal | 302 |
-| belum | 123 |
+| rsud | 199 |
+| rsud-ragu | 44 |
 | pppk-provinsi | 21 |
 | polres | 1 |

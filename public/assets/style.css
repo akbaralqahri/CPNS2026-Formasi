@@ -101,6 +101,15 @@ header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px
 .suggest li .c { color: var(--muted); font-size: 12px; white-space: nowrap; font-family: var(--font-mono); }
 .suggest li.all { color: var(--accent); font-weight: 600; }
 .suggest .sep { height: 1px; background: var(--line); margin: 4px 6px; padding: 0; }
+.profbar { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+.profbar:empty { display: none; }
+@media (max-width: 760px) { .profbar > span:not(.pv) { display: none; } }
+.profbar .pv { display: inline-flex; align-items: center; gap: 6px; }
+.profbar .pv svg { color: var(--accent); }
+.profbar b { font-weight: 700; color: var(--ink); }
+.profbar .pbtn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.profbar .pbtn:hover { border-color: var(--accent); color: var(--accent); }
+.profbar .linkbtn { font-size: 13px; }
 .tries { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
 .tries button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 11px; cursor: pointer; font-size: 13px; }
 .tries button:hover { border-color: var(--accent); color: var(--accent); }
@@ -268,8 +277,8 @@ dialog .detail { border-radius: 18px 18px 0 0; max-height: 92vh; padding-bottom:
 
 /* ---------- portfolio "space" themes (Sunset Signal, Royal Nebula, Aurora Gold, Ocean Circuit) ---------- */
 :root[data-style="space"] {
-  --font-ui: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "Fira Code", ui-monospace, Consolas, monospace;
+  --font-ui: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif; /* one family; numbers use tabular figures */
   --star-dot: rgba(80, 45, 20, 0.16);
   --glow-a: 18%;
   --glow-b: 10%;
@@ -292,6 +301,7 @@ dialog .detail { border-radius: 18px 18px 0 0; max-height: 92vh; padding-bottom:
   background-size: 640px 640px;
   background-attachment: fixed;
 }
+:root[data-style="space"] body { font-variant-numeric: tabular-nums; }
 :root[data-style="space"] header.top { background: color-mix(in srgb, var(--bg) 86%, transparent); }
 :root[data-style="space"] .hero {
   background:
@@ -301,8 +311,8 @@ dialog .detail { border-radius: 18px 18px 0 0; max-height: 92vh; padding-bottom:
 }
 :root[data-style="space"] .hero h1 { text-transform: uppercase; letter-spacing: -0.01em; font-size: clamp(26px, 3.8vw, 40px); }
 :root[data-style="space"] .hero h1 .hl { background: linear-gradient(96deg, var(--accent) 5%, var(--accent-2) 58%, var(--accent-3) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--accent); }
-:root[data-style="space"] .eyebrow { letter-spacing: 0.14em; text-transform: uppercase; font-size: 11.5px; }
-:root[data-style="space"] .flabel, :root[data-style="space"] .ph h2, :root[data-style="space"] .sec h3, :root[data-style="space"] .kv dt { font-family: var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+:root[data-style="space"] .eyebrow { letter-spacing: 0.1em; text-transform: uppercase; font-size: 12px; font-weight: 700; }
+:root[data-style="space"] .flabel, :root[data-style="space"] .ph h2, :root[data-style="space"] .sec h3, :root[data-style="space"] .kv dt { font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
 :root[data-style="space"] .ph h2 { font-size: 12px; color: var(--accent); }
 :root[data-style="space"] .tries button { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 :root[data-style="space"] .tries button:nth-of-type(3n+2) { border-color: color-mix(in srgb, var(--accent-2) 60%, transparent); }
@@ -320,7 +330,7 @@ dialog .detail { border-radius: 18px 18px 0 0; max-height: 92vh; padding-bottom:
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; background: var(--surface); }
 footer .wrap { padding-block: 20px 32px; display: flex; flex-direction: column; gap: 4px; }
 /* ---------- M2: registration status, schedule, share, compare ---------- */
-.deadline { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: flex-start; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--good-soft); color: var(--ink); font-size: 14px; max-width: 760px; }
+.deadline { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0 0 14px; padding: 6px 12px; border-radius: 14px; background: var(--good-soft); color: var(--ink); font-size: 13.5px; width: fit-content; max-width: 100%; }
 .deadline svg { color: var(--good); margin-top: 2px; }
 .deadline .urgent { color: var(--rose); font-weight: 700; }
 .deadline small { flex-basis: 100%; color: var(--muted); font-size: 12.5px; padding-left: 24px; }
@@ -424,5 +434,30 @@ dialog.welcome::backdrop { background: rgba(10, 5, 4, 0.62); -webkit-backdrop-fi
 .flinks a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .flinks a:hover { text-decoration: underline; }
 .notice a { color: inherit; font-weight: 700; }
+/* ---------- search profile (first visit, then "Ubah profil") ---------- */
+dialog.profil { width: min(600px, calc(100vw - 32px)); }
+.profil .wbox { gap: 16px; }
+.pf { position: relative; min-width: 0; }
+.pinput { min-height: 48px; box-shadow: none; }
+.pinput input { font-size: 15px; }
+.profil .suggest { max-height: 240px; }
+.pseg { display: flex; flex-wrap: wrap; gap: 6px; }
+.pseg button { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 6px 13px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+.pseg button:hover { border-color: var(--accent); }
+.pseg button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.prow2 { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; }
+.prow2 .ctl { height: 46px; box-shadow: none; }
+@media (max-width: 420px) { .prow2 { grid-template-columns: 1fr; } }
+.pfoot { gap: 10px; align-items: center; justify-content: space-between; }
+.pfoot .reset { border: 0; background: none; color: var(--muted); font-weight: 600; cursor: pointer; padding: 10px 6px; }
+.pfoot .reset:hover { color: var(--ink); }
+.pfoot .cta { width: auto; flex: 1 1 auto; border: 0; cursor: pointer; }
+@media (min-width: 560px) { .pfoot .cta { flex: 0 0 auto; } }
+/* ---------- competition (BKN applicant counts per instansi) ---------- */
+.saing { display: grid; gap: 6px; }
+.saing .big { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.saing .big small { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.saing .meta { font-size: 12.5px; color: var(--muted); }
+.barsnote { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 .suggest li.grp { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; padding: 8px 10px 4px; cursor: default; border-top: 1px solid var(--line); margin-top: 4px; border-radius: 0; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

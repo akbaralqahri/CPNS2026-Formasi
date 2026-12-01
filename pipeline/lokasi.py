@@ -41,10 +41,11 @@ def _key(name: str) -> str:
 
 
 def _title(s: str) -> str:
-    keep = {"KPPG", "KSDA", "BKSDA", "PSDKP", "UPT", "BPKH", "BPHL", "BPDAS", "KPH", "RI", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"}
+    keep = {"KPPG", "KSDA", "BKSDA", "PSDKP", "UPT", "BPKH", "BPHL", "BPDAS", "KPH", "RI", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII",
+            "UIN", "IAIN", "STAIN", "UHN", "IAKN", "STAHN", "STAKN", "STABN", "RS", "RSUD", "RSUP", "BIN", "BPS", "SMK"}
     out = []
     for w in s.split():
-        out.append(w if w.upper() in keep else (w.lower() if w.lower() in {"dan", "di"} and out else w.capitalize()))
+        out.append(w.upper() if w.upper() in keep else (w.lower() if w.lower() in {"dan", "di"} and out else w.capitalize()))
     return " ".join(out)
 
 
@@ -116,6 +117,14 @@ class Locator:
         m = self.prov_re.search(text.upper())
         return self.prov_alias[m.group(1)] if m else None
 
+    def hub_prov(self, text: str) -> str | None:
+        p = self.find_prov(text)
+        if p:
+            return p
+        m = self.kab_re.search(text.upper())
+        provs = {self.kab[c]["prov"] for c in self.kab_inti[m.group(1)]} if m else set()
+        return provs.pop() if len(provs) == 1 else None
+
     # ---------- main ----------
     def locate(self, lokasi: str, jenis_pengadaan: str) -> Lokasi:
         raw = re.sub(r"\s+", " ", (lokasi or "").strip())
@@ -168,6 +177,36 @@ class Locator:
             code = self.kab_by_name(m.group(1), prefer="Kota" if "POLRESTA" in u else None)
             if code:
                 return Lokasi("kabkota", [self.kab[code]["prov"]], code, self.kab_label(code), "polres")
+
+        # 5b) the last segment ends with an explicit "KAB. X" / "KOTA X" (Kemenkes puskesmas: "PUSKESMAS OKA KAB. FLORES TIMUR").
+        #     Tried from the right, so "PUSKESMAS SENTANI KOTA KAB. JAYAPURA" resolves to Kab. Jayapura.
+        last = re.sub(r"\s+", " ", segs[-1].upper()) if len(segs) > 1 else ""
+        for t in reversed(list(re.finditer(r"(?:^|(?<=[\s.]))(KABUPATEN|KAB\.|KAB(?=\s)|KOTA(?=\s))", last))):
+            code = self.kab_by_name(f"{'KOTA' if t.group(1) == 'KOTA' else 'KABUPATEN'} {last[t.end():].strip(' .')}")
+            if code:
+                unit = _title(last[: t.start()].strip(" .,-"))[:60]
+                return Lokasi("kabkota", [self.kab[code]["prov"]], code, f"{unit} ({self.kab_label(code)})" if unit else self.kab_label(code), "kabkota-eksplisit")
+        # 5c) a regional hospital under a national referral hospital: "... | RSUP X | RS UMUM DAERAH TULANG BAWANG BARAT".
+        #     The coordinating RSUP can sit in another province, so the hospital's own name decides.
+        m = re.match(r"(?:RS UMUM DAERAH|RUMAH SAKIT UMUM DAERAH|RSUD|RS UMUM|RS DAERAH)\s+(.+)$", last)
+        if m and len(segs) >= 3:
+            name = re.sub(r"^(KABUPATEN|KAB\.?|KOTA)\s*", "", m.group(1)).strip()
+            code = self.kab_by_name(name)
+            hit = None if code else self.kab_re.search(name)
+            codes = [code] if code else (self.kab_inti[hit.group(1)] if hit else [])
+            provs = {self.kab[c]["prov"] for c in codes}
+            hub = self.hub_prov(" | ".join(segs[1:-1]))
+            label = _title(segs[-1])[:60]
+            if hit and len(hit.group(1).split()) == 1 and len(provs) == 1 and hub and hub not in provs:
+                # a one-word kab name inside a longer name ("RSUD NYI AGENG SERANG" is in Kulon Progo, "RS UMUM PANCUR BATU"
+                # in Deli Serdang): not trusted when the coordinating hospital is in another province, so list both
+                p = provs.pop()
+                return Lokasi("wilayah", [p, hub], None, f"{label} ({self.prov[p]} atau {self.prov[hub]})", "rsud-ragu")
+            if len(codes) == 1:
+                return Lokasi("kabkota", [self.kab[codes[0]]["prov"]], codes[0], f"{label} ({self.kab_label(codes[0])})", "rsud")
+            if len(provs) == 1:
+                p = provs.pop()
+                return Lokasi("provinsi", [p], None, f"{label} ({self.prov[p]})", "rsud")
 
         # 6) a province named anywhere after the instansi segment
         tail = " | ".join(segs[1:]) if len(segs) > 1 else raw

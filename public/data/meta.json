@@ -1,44 +1,50 @@
 {
- "updated": "2026-11-30T15:16:05+07:00",
- "berubah_terakhir": "2026-11-30T15:16:05+07:00",
- "sumber": "https://api-rekrutmen.bkn.go.id/portal/api/spf",
- "formasi": 9255,
- "kebutuhan": 100107,
+ "updated": "2026-12-01T16:59:24+07:00",
+ "berubah_terakhir": "2026-12-01T16:59:24+07:00",
+ "sumber": "https://api-rekrutmen.bkn.go.id/portal/api/event + https://api-rekrutmen.bkn.go.id/portal/api/spf/{event_id}",
+ "formasi": 23441,
+ "kebutuhan": 141009,
  "jalur": {
   "Seleksi CASN Guru Agama Sekolah Rakyat 2026": {
    "formasi": 258,
    "kebutuhan": 331
   },
   "Seleksi CASN Nasional 2026": {
-   "formasi": 7243,
-   "kebutuhan": 91596
+   "formasi": 21429,
+   "kebutuhan": 132498
   },
   "Seleksi CASN Sekolah Rakyat 2026": {
    "formasi": 1754,
    "kebutuhan": 8180
   }
  },
- "instansi": 16,
- "nama_pendidikan": 1729,
+ "instansi": 23,
+ "nama_pendidikan": 3097,
  "lokasi_level_kebutuhan": {
-  "kabkota": 4620,
-  "provinsi": 25775,
-  "wilayah": 48072,
-  "pusat": 8622,
-  "belum_ditentukan": 11825,
-  "belum_dipetakan": 1193
+  "kabkota": 15034,
+  "provinsi": 42863,
+  "wilayah": 48123,
+  "pusat": 9793,
+  "belum_ditentukan": 23852,
+  "belum_dipetakan": 1344
  },
  "jenjang_pendidikan": {
-  "S-1": 739,
-  "D-IV": 367,
-  "D-III": 363,
-  "S-2": 174,
-  "SMK": 31,
-  "PROFESI": 18,
-  "S-3": 13,
+  "S-1": 1033,
+  "S-2": 689,
+  "D-III": 516,
+  "D-IV": 487,
+  "S-3": 162,
+  "SPESIALIS": 48,
+  "SMK": 39,
+  "SUBSPESIALIS": 32,
+  "PROFESI": 31,
   "SLTA": 4,
-  "SMA": 2,
-  "D-I": 1
+  "SMA": 2
+ },
+ "pelamar": {
+  "per": "2026-12-01T09:49:00+07:00",
+  "total": 297061,
+  "submit": 65389
  },
  "pendaftaran": {
   "Seleksi CASN Guru Agama Sekolah Rakyat 2026": {

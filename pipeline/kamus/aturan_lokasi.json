@@ -27,9 +27,13 @@
     {"pola": "^DIREKTORAT JENDERAL PAJAK \\(DJP\\)$", "label": "Kantor pajak di seluruh Indonesia, penempatan ditentukan instansi"},
     {"pola": "^DIREKTORAT JENDERAL KEKAYAAN NEGARA \\(DJKN\\)$", "label": "Kantor DJKN di seluruh Indonesia, penempatan ditentukan instansi"},
     {"pola": "^DIREKTORAT JENDERAL PERBENDAHARAAN \\(DJPB\\)$", "label": "Kantor perbendaharaan di seluruh Indonesia, penempatan ditentukan instansi"},
-    {"pola": "^BADAN PENDIDIKAN DAN PELATIHAN KEUANGAN \\(BPPK\\)$", "label": "BPPK pusat dan balai diklat daerah, penempatan ditentukan instansi"}
+    {"pola": "^BADAN PENDIDIKAN DAN PELATIHAN KEUANGAN \\(BPPK\\)$", "label": "BPPK pusat dan balai diklat daerah, penempatan ditentukan instansi"},
+    {"pola": "^UPT IMIGRASI DAN PEMASYARAKATAN \\d+$", "label": "Lapas, rutan, atau kantor imigrasi se-Indonesia, penempatan ditentukan instansi"},
+    {"pola": "^KANTOR WILAYAH IMIGRASI DAN PEMASYARAKATAN \\d+$", "label": "Kantor wilayah Kemenimipas, penempatan ditentukan instansi"},
+    {"pola": "^SEKOLAH NASIONAL TERINTEGRASI REGIONAL ([IVX]+)$", "label": "Sekolah Nasional Terintegrasi Regional {1}, penempatan ditentukan instansi"},
+    {"pola": "BADAN INTELIJEN NEGARA DI DAERAH", "label": "BIN daerah, penempatan ditentukan instansi"}
   ],
-  "unit_daerah_kata": ["KPPG", "BALAI", "TAMAN NASIONAL", "POLRES", "POLRESTA", "POLDA", "KPH", "PELABUHAN", "SEKOLAH", "SMK", "RUMAH SAKIT", "LOKA", "STASIUN", "PERWAKILAN", "POS ", "UPT", "KESATUAN PENGELOLAAN HUTAN", "PANGKALAN", "SATKER", "KANWIL", "KEJAKSAAN TINGGI", "KEJAKSAAN NEGERI", "PENGADILAN"],
+  "unit_daerah_kata": ["KPPG", "BALAI", "TAMAN NASIONAL", "POLRES", "POLRESTA", "POLDA", "KPH", "PELABUHAN", "SEKOLAH", "SMK", "RUMAH SAKIT", "LOKA", "STASIUN", "PERWAKILAN", "POS ", "UPT", "KESATUAN PENGELOLAAN HUTAN", "PANGKALAN", "SATKER", "KANWIL", "KEJAKSAAN TINGGI", "KEJAKSAAN NEGERI", "PENGADILAN", "UIN", "IAIN", "UHN", "IAKN", "STAIN", "STAHN", "STAKN", "STABN", "UNIVERSITAS", "INSTITUT", "POLTEKKES"],
   "unit": [
     {"pola": "TAMAN NASIONAL TELUK CENDRAWASIH", "level": "wilayah", "prov": ["92", "94"]},
     {"pola": "TAMAN NASIONAL BUKIT BARISAN SELATAN", "level": "wilayah", "prov": ["18", "17"]},
@@ -200,6 +204,20 @@
     {"pola": "POLITEKNIK PEMBANGUNAN PERTANIAN BOGOR", "level": "provinsi", "prov": ["32"], "label": "Polbangtan Bogor (Bogor, Jawa Barat)"},
     {"pola": "POLITEKNIK PEMBANGUNAN PERTANIAN MALANG", "level": "provinsi", "prov": ["35"], "label": "Polbangtan Malang (Malang, Jawa Timur)"},
     {"pola": "POLITEKNIK PEMBANGUNAN PERTANIAN MEDAN", "level": "provinsi", "prov": ["12"], "label": "Polbangtan Medan (Medan, Sumatera Utara)"},
-    {"pola": "POLITEKNIK PEMBANGUNAN PERTANIAN YOGYAKARTA - MAGELANG", "level": "wilayah", "prov": ["34", "33"], "label": "Polbangtan Yogyakarta-Magelang (DIY dan Jawa Tengah)"}
+    {"pola": "POLITEKNIK PEMBANGUNAN PERTANIAN YOGYAKARTA - MAGELANG", "level": "wilayah", "prov": ["34", "33"], "label": "Polbangtan Yogyakarta-Magelang (DIY dan Jawa Tengah)"},
+    {"pola": "RUMAH SAKIT JIWA DR. RADJIMAN WEDIODININGRAT LAWANG", "level": "provinsi", "prov": ["35"], "label": "RS jaringan RSJ Lawang (Jawa Timur)"},
+    {"pola": "UIN PALANGKA RAYA", "level": "kabkota", "kab_nama": "Kota Palangka Raya", "label": "UIN Palangka Raya (Kota Palangkaraya, Kalimantan Tengah)"},
+    {"pola": "UIN MADURA", "level": "kabkota", "kab_nama": "Kabupaten Pamekasan", "label": "UIN Madura (Kab. Pamekasan, Jawa Timur)"},
+    {"pola": "SAIFUDDIN ZUHRI PURWOKERTO", "level": "kabkota", "kab_nama": "Kabupaten Banyumas", "label": "UIN Saifuddin Zuhri Purwokerto (Kab. Banyumas, Jawa Tengah)"},
+    {"pola": "IAIN TAKENGON", "level": "kabkota", "kab_nama": "Kabupaten Aceh Tengah", "label": "IAIN Takengon (Kab. Aceh Tengah, Aceh)"},
+    {"pola": "MAHMUD YUNUS BATUSANGKAR", "level": "kabkota", "kab_nama": "Kabupaten Tanah Datar", "label": "UIN Mahmud Yunus Batusangkar (Kab. Tanah Datar, Sumatera Barat)"},
+    {"pola": "IAKN TARUTUNG", "level": "kabkota", "kab_nama": "Kabupaten Tapanuli Utara", "label": "IAKN Tarutung (Kab. Tapanuli Utara, Sumatera Utara)"},
+    {"pola": "IAKN TORAJA", "level": "kabkota", "kab_nama": "Kabupaten Tana Toraja", "label": "IAKN Toraja (Kab. Tana Toraja, Sulawesi Selatan)"},
+    {"pola": "TEUNGKU DIRUNDENG MEULABOH", "level": "kabkota", "kab_nama": "Kabupaten Aceh Barat", "label": "STAIN Teungku Dirundeng Meulaboh (Kab. Aceh Barat, Aceh)"},
+    {"pola": "IAIN CURUP", "level": "kabkota", "kab_nama": "Kabupaten Rejang Lebong", "label": "IAIN Curup (Kab. Rejang Lebong, Bengkulu)"},
+    {"pola": "PENJAMINAN MUTU PENDIDIKAN VOKASI BIDANG BANGUNAN DAN LISTRIK", "level": "kabkota", "kab_nama": "Kota Medan", "label": "BBPPMPV Bangunan dan Listrik (Kota Medan, Sumatera Utara)"},
+    {"pola": "PENJAMINAN MUTU PENDIDIKAN VOKASI BIDANG PERTANIAN", "level": "kabkota", "kab_nama": "Kabupaten Cianjur", "label": "BBPPMPV Pertanian (Kab. Cianjur, Jawa Barat)"},
+    {"pola": "PENJAMINAN MUTU PENDIDIKAN VOKASI BIDANG KELAUTAN", "level": "kabkota", "kab_nama": "Kabupaten Gowa", "label": "BPPMPV Kelautan, Perikanan, dan TIK (Kab. Gowa, Sulawesi Selatan)"},
+    {"pola": "| DIREKTORAT SEKOLAH ", "level": "pusat", "prov": ["31"], "label": "Kantor pusat (umumnya Jakarta)"}
   ]
 }

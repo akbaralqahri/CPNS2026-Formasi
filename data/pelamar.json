@@ -1,0 +1,36 @@
+{
+ "_catatan": "Jumlah pelamar dan submit per instansi dari rilis resmi BKN (infografis di akun media sosial BKN). Pelamar = jumlah yang sudah memilih formasi; submit = jumlah yang sudah menyelesaikan pendaftaran. Setiap ada rilis baru, tambahkan satu entri di PALING ATAS daftar 'rilis' lalu jalankan pipeline/build.py. Nama instansi harus sama persis dengan nama di SSCASN; build akan memeriksa jumlah totalnya.",
+ "rilis": [
+  {
+   "per": "2026-12-01T09:49:00+07:00",
+   "seleksi": "Seleksi CASN Nasional 2026",
+   "sumber": "Infografis BKN \"Jumlah Pelamar dan Submit Per Instansi\", data hingga 1 Desember 2026 pukul 09.49 WIB",
+   "total_pelamar": 297061,
+   "total_submit": 65389,
+   "instansi": {
+    "Kementerian Kehutanan": [54657, 13281],
+    "Kementerian Hukum": [46526, 14292],
+    "Kementerian Hak Asasi Manusia": [32669, 9430],
+    "Badan Pemeriksa Keuangan": [21658, 4308],
+    "Kementerian Koperasi": [21476, 6152],
+    "Badan Pengawasan Keuangan dan Pembangunan": [20251, 5623],
+    "Mahkamah Agung RI": [19783, 914],
+    "Badan Siber dan Sandi Negara": [14923, 1686],
+    "Kementerian Imigrasi dan Pemasyarakatan": [11804, 1231],
+    "Badan Gizi Nasional": [10779, 1515],
+    "Kementerian Kelautan dan Perikanan": [9284, 2426],
+    "Kementerian Pertanian": [9045, 1704],
+    "Kepolisian Negara": [6027, 495],
+    "Badan Pusat Statistik": [4991, 695],
+    "Kementerian Keuangan": [4538, 944],
+    "Kementerian Kesehatan": [2295, 194],
+    "Kementerian Agama": [2101, 291],
+    "Kejaksaan Republik Indonesia": [1761, 61],
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": [1579, 139],
+    "Kementerian Pendidikan Dasar dan Menengah": [475, 4],
+    "Badan Intelijen Negara": [329, 4],
+    "Kementerian Luar Negeri": [110, 0]
+   }
+  }
+ ]
+}

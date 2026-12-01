@@ -48,10 +48,11 @@
   function closeWelcome() {
     save(WELCOME_KEY, "1");
     if (welcome.close) welcome.close(); else welcome.removeAttribute("open");
+    maybeAskProfil();
   }
   if (welcome) {
     $("#wOk").addEventListener("click", closeWelcome);
-    welcome.addEventListener("cancel", () => save(WELCOME_KEY, "1")); // Esc also counts as "read"
+    welcome.addEventListener("cancel", () => { save(WELCOME_KEY, "1"); setTimeout(maybeAskProfil, 0); }); // Esc also counts as "read"
     welcome.addEventListener("click", e => { if (e.target === welcome) closeWelcome(); });
     $("#openWelcome")?.addEventListener("click", openWelcome);
     if (load(WELCOME_KEY) !== "1" && qs.get("intro") !== "0") openWelcome();
@@ -140,7 +141,12 @@
     renderDeadline();
     const d = new Date(D.updated);
     $("#updated").textContent = "diperbarui " + d.toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }) + " WIB";
-    $("#heroData").textContent = `${fmt(R.length)} formasi · ${fmt(R.reduce((s, r) => s + r.jumlah, 0))} kebutuhan · ${D.events.length} jalur seleksi · ${D.inst.length} instansi`;
+    const P = D.pelamar;
+    $("#heroData").textContent = `${fmt(R.length)} formasi · ${fmt(R.reduce((s, r) => s + r.jumlah, 0))} kebutuhan` + (P && P.total[0] ? ` · ${fmt(P.total[0])} pelamar` : "");
+    // applicants per instansi (BKN release) against that instansi's total kebutuhan in the same seleksi
+    C.pelEv = P ? D.events.indexOf(P.seleksi) : -1;
+    C.instKb = new Array(D.inst.length).fill(0);
+    if (C.pelEv >= 0) R.forEach(r => { if (r.event === C.pelEv) C.instKb[r.inst] += r.jumlah; });
     const psetCount = new Array(D.psets.length).fill(0); R.forEach(r => psetCount[r.pset]++);
     C.pnameCount = new Array(D.pnames.length).fill(0); D.psets.forEach((ps, i) => ps.forEach(p => C.pnameCount[p] += psetCount[i]));
     C.pnameUpper = D.pnames.map(s => s.toUpperCase());
@@ -149,8 +155,14 @@
     $("#peng").insertAdjacentHTML("beforeend", D.peng.map((p, i) => `<option value="${i}">${esc(p)}</option>`).join(""));
     $("#jf").insertAdjacentHTML("beforeend", D.jf.map((p, i) => `<option value="${i}">${esc(p.charAt(0) + p.slice(1).toLowerCase())}</option>`).join(""));
     $("#jenisJabatan").disabled = !D.jenis_jabatan?.length;
-    readUrl();
-    bind(); syncControls(); renderChips(); render(); renderCmpBar();
+    const fromUrl = readUrl();
+    const prof = loadProfil();
+    if (!fromUrl && prof) applyProfil(prof);
+    C.fromUrl = fromUrl;
+    if (["inst", "prov", "ev", "saing"].includes(qs.get("ov"))) st.ov = qs.get("ov"); // review hook
+    bind(); bindProfil(); syncControls(); renderChips(); render(); renderCmpBar();
+    if (pendingProfil || (load(WELCOME_KEY) === "1" && !(welcome && welcome.open))) maybeAskProfil();
+    if (qs.get("profil") === "1") openProfil(); // review hook, like ?mode= and ?intro=0
     if (qs.get("open") && R.length) { const c = document.querySelector(".card"); if (c) openSheet(c.dataset.id); }
     if (qs.get("scroll")) document.querySelector(qs.get("scroll"))?.scrollIntoView();
   }
@@ -239,6 +251,7 @@
     const nAct = selects.filter(k => st[k] !== "").length + st.dis + !st.belum + st.tutup;
     $("#factive").textContent = nAct ? `${nAct} aktif` : "";
     writeUrl();
+    renderProfbar();
     const closedNote = C.hiddenClosed ? `<p class="footnote closednote">${fmt(C.hiddenClosed)} formasi lain yang cocok tidak ditampilkan karena pendaftarannya sudah ditutup. <button type="button" class="linkbtn" data-showclosed>Tampilkan juga</button></p>` : "";
 
     if (!flat.length) {
@@ -297,17 +310,27 @@
               attr: i => `data-prov="${i}" aria-pressed="${st.prov === String(i)}"`, name: i => `<span>${esc(D.provs[i])}</span>`, full: i => D.provs[i], other: "provinsi lain" },
       ev: { title: "Kebutuhan per jalur", hint: "Klik untuk membuka jalur seleksi itu.", rows: base, key: r => [r.event],
             attr: i => `data-ev="${i}" aria-pressed="${st.event === i}"`, name: i => `<span>${esc(EV_SHORT[D.events[i]] || D.events[i])}</span>`, full: i => D.events[i], other: "jalur lain" },
+      saing: { title: "Persaingan per instansi", hint: D.pelamar ? `Pelamar per kebutuhan di ${EV_SHORT[D.pelamar.seleksi] || D.pelamar.seleksi}, data BKN per ${dWhen(D.pelamar.per)}. Dihitung per instansi, bukan per formasi.` : "Data pelamar belum tersedia.",
+               attr: i => `data-inst="${i}" aria-pressed="${st.inst.has(i)}"`, name: i => `${logo(D.inst[i])}<span>${esc(short(D.inst[i]))}</span>`, full: i => D.inst[i], other: "instansi lain",
+               calc: () => { const seen = new Set(); inEv.forEach(r => seen.add(r.inst)); return [...seen].map(i => [i, ratio(i)]).filter(([, v]) => v !== null); },
+               fv: v => fmtRatio(v), tip: (i, v) => `${D.inst[i]}: ${fmt(pel(i)[0])} pelamar untuk ${fmt(C.instKb[i])} kebutuhan` },
     };
     const M = MODES_OV[st.ov];
     $("#barsTitle").textContent = M.title;
     $("#barsHint").textContent = M.hint;
     document.querySelectorAll("#barsMode [data-ov]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ov === st.ov)));
-    const all = {}; (st.event === -2 ? flat : M.rows).forEach(r => M.key(r).forEach(k => all[k] = (all[k] || 0) + r.jumlah));
-    const ent = Object.entries(all).map(([i, v]) => [+i, v]).sort((a, b) => b[1] - a[1]);
-    const top = ent.slice(0, 6), rest = ent.slice(6);
+    let ent;
+    if (M.calc) ent = M.calc().sort((a, b) => b[1] - a[1]);
+    else {
+      const all = {}; (st.event === -2 ? flat : M.rows).forEach(r => M.key(r).forEach(k => all[k] = (all[k] || 0) + r.jumlah));
+      ent = Object.entries(all).map(([i, v]) => [+i, v]).sort((a, b) => b[1] - a[1]);
+    }
+    const top = ent.slice(0, M.calc ? 8 : 6), rest = ent.slice(M.calc ? 8 : 6);
     const max = ent.length ? ent[0][1] : 1;
-    let h = top.map(([i, v]) => `<button type="button" class="bar" ${M.attr(i)} title="${esc(M.full(i))}: ${fmt(v)} kebutuhan"><span class="n">${M.name(i)}</span><span class="t"><i style="width:${Math.max(0.6, v / max * 100)}%"></i></span><span class="v">${fmt(v)}</span></button>`).join("");
-    if (rest.length) { const rv = rest.reduce((s, [, v]) => s + v, 0); h += `<div class="bar other" title="${rest.length} ${M.other}"><span class="n">${rest.length} ${M.other}</span><span class="t"><i style="width:${Math.max(0.6, rv / max * 100)}%"></i></span><span class="v">${fmt(rv)}</span></div>`; }
+    const fv = M.fv || fmt, tip = M.tip || ((i, v) => `${M.full(i)}: ${fmt(v)} kebutuhan`);
+    let h = top.map(([i, v]) => `<button type="button" class="bar" ${M.attr(i)} title="${esc(tip(i, v))}"><span class="n">${M.name(i)}</span><span class="t"><i style="width:${Math.max(0.6, v / max * 100)}%"></i></span><span class="v">${fv(v)}</span></button>`).join("");
+    if (rest.length && !M.calc) { const rv = rest.reduce((s, [, v]) => s + v, 0); h += `<div class="bar other" title="${rest.length} ${M.other}"><span class="n">${rest.length} ${M.other}</span><span class="t"><i style="width:${Math.min(100, Math.max(0.6, rv / max * 100))}%"></i></span><span class="v">${fmt(rv)}</span></div>`; }
+    if (rest.length && M.calc) h += `<p class="barsnote">${rest.length} ${M.other} dengan persaingan lebih rendah.</p>`;
     $("#bars").innerHTML = h || `<p class="footnote" style="margin:0">Belum ada data untuk ringkasan ini.</p>`;
   }
 
@@ -324,9 +347,9 @@
     const open = evs.filter(x => NOW <= x.b && (!x.a || NOW >= x.a));
     const closed = evs.filter(x => NOW > x.b);
     let html = "";
-    if (open.length) html += open.map(x => { const sisa = daysLeft(x.b); return `${ico("cal")}<span>Pendaftaran <b>${esc(EV_SHORT[x.e] || x.e)}</b> dibuka sampai <b>${dLong(x.b)}</b> · <span class="${sisa <= 7 ? "urgent" : ""}">${sisa <= 0 ? "hari terakhir" : sisa + " hari lagi"}</span></span>`; }).join("<br>");
+    if (open.length) html += open.map(x => { const sisa = daysLeft(x.b); return `${ico("cal")}<span><b>${esc(EV_SHORT[x.e] || x.e)}</b> ditutup ${dLong(x.b)} · <span class="${sisa <= 7 ? "urgent" : ""}">${sisa <= 0 ? "hari terakhir" : sisa + " hari lagi"}</span></span>`; }).join("<br>");
     else html += `${ico("cal")}<span>Saat ini tidak ada jalur yang sedang membuka pendaftaran.</span>`;
-    if (closed.length) html += `<small>Sudah ditutup: ${closed.map(x => `${esc(EV_SHORT[x.e] || x.e)} (${dShort(x.b)})`).join(", ")}. Formasinya disembunyikan secara bawaan.</small>`;
+    if (closed.length) el.title = `Sudah ditutup: ${closed.map(x => `${EV_SHORT[x.e] || x.e} (${dShort(x.b)})`).join(", ")}. Formasinya disembunyikan secara bawaan.`;
     el.innerHTML = html; el.hidden = false;
   }
 
@@ -336,7 +359,7 @@
   function readUrl() {
     const p = new URLSearchParams(location.search);
     const keys = ["jurusan", "jenjang", "usia", "jalur", "prov", "kab", "instansi", "pengadaan", "formasi", "jenis_jabatan", "disabilitas", "tanpalokasi", "tutup", "urut"];
-    if (!keys.some(k => p.has(k))) return;
+    if (!keys.some(k => p.has(k))) return false;
     st.example = false;
     st.chips = [];
     (p.get("jurusan") || "").split("|").map(s => s.trim()).filter(Boolean).forEach(s => {
@@ -358,6 +381,7 @@
     st.belum = p.get("tanpalokasi") !== "0";
     st.tutup = p.get("tutup") === "1";
     if (["gaji", "az"].includes(p.get("urut"))) st.sort = p.get("urut");
+    return true;
   }
   function buildQuery() {
     if (st.example && st.event === -1 && st.prov === "" && !st.inst.size && !st.jenjang && !st.usia && st.peng === "" && st.jf === "" && !st.jenisJabatan && !st.dis && st.belum && !st.tutup && st.sort === "kb") return "";
@@ -431,6 +455,7 @@
       ["Pengadaan", r => esc(D.peng[r.peng])],
       ["Lokasi", r => `<span class="lvl l${r.lvl}">${LVL[r.lvl]}</span> ${esc(locTxt(r))}`],
       ["Kebutuhan", r => `<b class="num">${fmt(r.jumlah)}</b>`],
+      ["Pelamar per kebutuhan (instansi)", r => r.event === C.pelEv && ratio(r.inst) !== null ? `<b>${fmtRatio(ratio(r.inst))}</b> <small>per ${dWhen(D.pelamar.per)}</small>` : "–"],
       ["Penghasilan / bulan", r => gajiTxt(r, true) || "Tidak dicantumkan"],
       ["Batas usia", r => `${r.umin}–${r.umax} tahun`],
       ["Jenjang", r => esc(r.grp >= 0 ? D.grps[r.grp].replace(/\s*\|\s*/g, " · ") : "Lihat pengumuman")],
@@ -447,6 +472,21 @@
     dlg.innerHTML = `<div class="detail cmpwrap"><div class="d-h cmp-h"><div><h2 id="cmpTitle">Bandingkan formasi</h2><p>${items.length} formasi berdampingan</p></div><span></span><div class="acts"><button type="button" class="x" data-close aria-label="Tutup">${ico("x")}</button></div></div>
       <div class="d-b"><div class="cmpscroll"><table class="cmptable"><thead><tr><th scope="col" class="corner"></th>${head}</tr></thead><tbody>${body}</tbody></table></div></div></div>`;
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+
+  // ---------- competition: BKN applicants per instansi / kebutuhan of that instansi ----------
+  const pel = i => (D.pelamar && D.pelamar.inst[String(i)]) || null;
+  const ratio = i => { const p = pel(i); return p && C.instKb[i] ? p[0] / C.instKb[i] : null; };
+  const fmtRatio = v => v === null ? "–" : (v < 10 ? v.toFixed(1).replace(".", ",") : fmt(Math.round(v)));
+  const dWhen = s => { const d = new Date(s); return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" }) + " " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).replace(":", ".") + " WIB"; };
+  function saingHTML(r) {
+    const p = pel(r.inst), v = ratio(r.inst);
+    if (!p || v === null || r.event !== C.pelEv) return "";
+    const s = short(r.instName);
+    return `<div class="sec"><h3>Persaingan di ${esc(s)}</h3><div class="saing">
+      <span class="big">${fmtRatio(v)} <small>pelamar per kebutuhan</small></span>
+      <span>${fmt(p[0])} pelamar untuk ${fmt(C.instKb[r.inst])} kebutuhan di seluruh formasi ${esc(s)}. ${fmt(p[1])} di antaranya sudah menyelesaikan pendaftaran.</span>
+      <span class="meta">Data BKN per ${dWhen(D.pelamar.per)}. Dihitung per instansi, bukan per formasi, dan terus bertambah sampai pendaftaran ditutup.</span></div></div>`;
   }
 
   function gajiTxt(r, long) {
@@ -503,6 +543,7 @@
           <div><dt>Jenis formasi</dt><dd>${esc(D.jf[r.jf].charAt(0) + D.jf[r.jf].slice(1).toLowerCase())}</dd></div>
           <div><dt>Jenjang</dt><dd>${esc(r.grp >= 0 ? D.grps[r.grp].replace(/\s*\|\s*/g, " · ") : "Lihat pengumuman")}</dd></div>
         </dl>
+        ${saingHTML(r)}
         <div class="sec"><h3>Lokasi penempatan</h3>
           <p class="locline"><span class="lvl l${r.lvl}">${LVL[r.lvl]}</span>${esc(locTxt(r))}</p>
           ${r.lvl === 2 ? `<p>Mencakup ${r.prov.map(p => esc(D.provs[p])).join(", ")}. Penempatan pastinya ditentukan instansi.</p>` : ""}
@@ -604,6 +645,133 @@
     if (st.event === -2) render();
   }
   const rerender = () => { st.shown = PAGE; render(); };
+
+  // ---------- search profile: first-visit questions that become the default filters ----------
+  const PROF_KEY = "cf-profil", PROF_SKIP = "cf-profil-lewati";
+  let pendingProfil = false, pdraft = null, psugg = [], phi = 0;
+  const profDlg = $("#profil");
+  function loadProfil() {
+    try { const p = JSON.parse(load(PROF_KEY) || "null"); return p && typeof p === "object" ? p : null; } catch (e) { return null; }
+  }
+  const chipToStr = c => c.type === "name" ? D.pnames[c.v] : "~" + c.v.toLowerCase();
+  function strToChip(s) {
+    if (s.startsWith("~")) return { type: "text", v: s.slice(1).toUpperCase() };
+    const i = C.pnameUpper.indexOf(s.toUpperCase());
+    return i >= 0 ? { type: "name", v: i } : { type: "text", v: s.toUpperCase() };
+  }
+  function applyProfil(p) {
+    st.chips = (p.jurusan || []).map(strToChip);
+    st.example = false;
+    st.jenjang = p.jenjang || "";
+    st.usia = p.usia >= 15 && p.usia <= 70 ? p.usia : null;
+    const pi = p.prov ? (D.prov_kode || []).indexOf(p.prov) : -1;
+    st.prov = pi >= 0 ? String(pi) : ""; st.kab = "";
+    st.inst.clear(); // a profile is a fresh starting point, not stacked on an earlier instansi pick
+    st.shown = PAGE; st.sel = null; if (st.event === -2) st.event = -1;
+  }
+  const curProfil = () => ({ jurusan: st.example ? [] : st.chips.map(chipToStr), jenjang: st.jenjang, usia: st.usia, prov: st.prov !== "" ? D.prov_kode[+st.prov] : "" });
+  const sameProfil = (a, b) => JSON.stringify([a.jurusan || [], a.jenjang || "", a.usia || null, a.prov || ""]) === JSON.stringify([b.jurusan || [], b.jenjang || "", b.usia || null, b.prov || ""]);
+  function profSummary(p) {
+    const parts = [];
+    if ((p.jurusan || []).length) parts.push(`<b>${esc(p.jurusan.map(s => s.startsWith("~") ? "“" + s.slice(1) + "”" : s).join(", "))}</b>`);
+    else parts.push("semua jurusan");
+    if (p.jenjang) { const o = [...$("#jenjang").options].find(x => x.value === p.jenjang); parts.push(esc(o ? o.text : p.jenjang)); }
+    if (p.usia) parts.push(`${p.usia} th`);
+    const pi = p.prov ? (D.prov_kode || []).indexOf(p.prov) : -1;
+    parts.push(pi >= 0 ? esc(D.provs[pi]) : "di mana saja");
+    return parts.join(" · ");
+  }
+  function renderProfbar() {
+    const el = $("#profbar"); if (!el || !D) return;
+    const p = loadProfil();
+    if (!p) { el.innerHTML = `<button type="button" class="pbtn" data-profil>${ico("user")}Atur profil pencarian</button><span>Hasil langsung disaring sesuai jurusan, usia, dan lokasimu.</span>`; return; }
+    const differs = !sameProfil(p, curProfil());
+    el.innerHTML = `<span class="pv">${ico("user")}<span>Profilmu: ${profSummary(p)}</span></span><button type="button" class="pbtn" data-profil>Ubah profil</button>`
+      + (differs ? `<button type="button" class="linkbtn" data-profil-apply>Kembali ke filter profil</button>` : "");
+  }
+  function maybeAskProfil() {
+    if (qs.get("intro") === "0" || loadProfil() || load(PROF_SKIP) === "1") return;
+    if (!D) { pendingProfil = true; return; }
+    if (C.fromUrl) return; // a shared link opens straight on its results
+    pendingProfil = false;
+    openProfil();
+  }
+  function openProfil() {
+    if (!profDlg || profDlg.open || !D) return;
+    const p = loadProfil() || curProfil();
+    pdraft = { jurusan: [...(p.jurusan || [])], jenjang: p.jenjang || "", usia: p.usia || null, prov: p.prov || "" };
+    $("#pusia").value = pdraft.usia || "";
+    $("#pprov").value = pdraft.prov;
+    $("#pq").value = "";
+    renderPDraft();
+    if (profDlg.showModal) profDlg.showModal(); else profDlg.setAttribute("open", "");
+    (mqWide.matches ? $("#pq") : $("#pOk")).focus();
+  }
+  function closeProfil() { if (profDlg.close) profDlg.close(); else profDlg.removeAttribute("open"); $("#psug").hidden = true; }
+  function renderPDraft() {
+    $("#pchips").innerHTML = pdraft.jurusan.map((s, i) => `<span class="chip">${s.startsWith("~") ? `“${esc(s.slice(1))}” <small>semua varian</small>` : esc(s)}<button type="button" aria-label="Hapus ${esc(s)}" data-prm="${i}">${ico("x")}</button></span>`).join("");
+    $("#pq").placeholder = pdraft.jurusan.length ? "Tambah jurusan lain…" : "Ketik jurusan, mis. Akuntansi";
+    const opts = [...$("#jenjang").options];
+    $("#pjenjang").innerHTML = opts.map(o => `<button type="button" data-pj="${esc(o.value)}" aria-pressed="${pdraft.jenjang === o.value}">${esc(o.value ? o.text : "Semua")}</button>`).join("");
+  }
+  function psuggest() {
+    const q = $("#pq").value.trim().toUpperCase(), ul = $("#psug");
+    if (q.length < 2) { ul.hidden = true; $("#pq").setAttribute("aria-expanded", "false"); return; }
+    const toks = q.split(/\s+/), hits = [];
+    C.pnameUpper.forEach((n, i) => { if (toks.every(t => n.includes(t))) hits.push(i); });
+    hits.sort((a, b) => C.pnameCount[b] - C.pnameCount[a]);
+    psugg = ["~" + q.toLowerCase()].concat(hits.slice(0, 7).map(i => D.pnames[i]));
+    phi = 0;
+    ul.innerHTML = psugg.map((s, k) => k === 0
+      ? `<li role="option" class="all on" data-pk="0"><span>Semua jurusan yang mengandung “${esc(q.toLowerCase())}”</span><span class="c">${hits.length} nama</span></li>`
+      : `<li role="option" data-pk="${k}"><span>${esc(s)}</span><span class="c">${fmt(C.pnameCount[hits[k - 1]])} formasi</span></li>`).join("");
+    ul.hidden = false; $("#pq").setAttribute("aria-expanded", "true");
+  }
+  function ppick(k) {
+    const s = psugg[k]; if (!s) return;
+    if (!pdraft.jurusan.includes(s)) pdraft.jurusan.push(s);
+    $("#pq").value = ""; $("#psug").hidden = true; $("#pq").setAttribute("aria-expanded", "false");
+    renderPDraft();
+  }
+  function bindProfil() {
+    if (!profDlg) return;
+    const pc = new Array(D.provs.length).fill(0); R.forEach(r => r.prov.forEach(p => pc[p]++));
+    $("#pprov").insertAdjacentHTML("beforeend", D.provs.map((p, i) => pc[i] ? `<option value="${esc(D.prov_kode[i])}">${esc(p)}</option>` : "").join(""));
+    const q = $("#pq");
+    q.addEventListener("input", psuggest);
+    q.addEventListener("keydown", e => {
+      const ul = $("#psug");
+      if (e.key === "ArrowDown" && !ul.hidden) { phi = Math.min(phi + 1, psugg.length - 1); e.preventDefault(); }
+      else if (e.key === "ArrowUp" && !ul.hidden) { phi = Math.max(phi - 1, 0); e.preventDefault(); }
+      else if (e.key === "Enter") { e.preventDefault(); if (!ul.hidden) ppick(phi); return; }
+      else if (e.key === "Escape" && !ul.hidden) { e.preventDefault(); e.stopPropagation(); ul.hidden = true; return; }
+      else if (e.key === "Backspace" && !q.value && pdraft.jurusan.length) { pdraft.jurusan.pop(); renderPDraft(); return; }
+      else return;
+      ul.querySelectorAll("li[data-pk]").forEach(li => li.classList.toggle("on", +li.dataset.pk === phi));
+    });
+    q.addEventListener("blur", () => setTimeout(() => { $("#psug").hidden = true; }, 120));
+    $("#psug").addEventListener("mousedown", e => { const li = e.target.closest("li[data-pk]"); if (li) { e.preventDefault(); ppick(+li.dataset.pk); q.focus(); } });
+    $("#pinput").addEventListener("click", e => { const b = e.target.closest("[data-prm]"); if (b) { pdraft.jurusan.splice(+b.dataset.prm, 1); renderPDraft(); } else q.focus(); });
+    $("#pjenjang").addEventListener("click", e => { const b = e.target.closest("[data-pj]"); if (b) { pdraft.jenjang = b.dataset.pj; renderPDraft(); } });
+    $("#pusia").addEventListener("input", e => { const v = parseInt(e.target.value, 10); pdraft.usia = v >= 15 && v <= 70 ? v : null; });
+    $("#pprov").addEventListener("change", e => { pdraft.prov = e.target.value; });
+    $("#pForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (q.value.trim().length >= 2) { psuggest(); ppick(0); } // typed but not picked: keep it as "semua varian"
+      save(PROF_KEY, JSON.stringify(pdraft));
+      applyProfil(pdraft); syncControls(); renderChips(); render();
+      closeProfil();
+      toast("Profil disimpan. Hasil disaring sesuai profilmu.");
+    });
+    const skip = () => { if (!loadProfil()) save(PROF_SKIP, "1"); };
+    $("#pSkip").addEventListener("click", () => { skip(); closeProfil(); });
+    profDlg.addEventListener("cancel", skip);
+    profDlg.addEventListener("click", e => { if (e.target === profDlg) { skip(); closeProfil(); } });
+    $("#profbar").addEventListener("click", e => {
+      if (e.target.closest("[data-profil]")) openProfil();
+      else if (e.target.closest("[data-profil-apply]")) { const p = loadProfil(); if (p) { applyProfil(p); syncControls(); renderChips(); render(); } }
+    });
+  }
 
   function bind() {
     const q = $("#q");

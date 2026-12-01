@@ -29,6 +29,16 @@ python -I pipeline/build.py --preview
 python -I -m unittest discover -s pipeline/tests -v
 ```
 
+`fetch.py` mengambil daftar jalur dari `api/event`, lalu formasi tiap jalur dari `api/spf/{event_id}`, dan menggabungkannya ke `data/raw/latest.json.gz` (format sama seperti sebelumnya).
+
+### Data pelamar (`data/pelamar.json`)
+
+Jumlah pelamar per instansi tidak tersedia lewat API, jadi diketik dari infografis resmi BKN. Setiap ada rilis baru:
+
+1. Salin entri teratas di `rilis`, taruh di paling atas, lalu ganti `per` (waktu data, WIB), `sumber`, `total_pelamar`, `total_submit`, dan angka `[pelamar, submit]` tiap instansi.
+2. Nama instansi harus sama persis dengan nama di SSCASN. Nama yang tidak dikenal muncul di laporan build.
+3. Jalankan `python -I pipeline/build.py`. Build gagal kalau jumlah per instansi tidak sama dengan totalnya, jadi salah ketik ketahuan.
+
 `fetch.py` juga mengambil jadwal seleksi dari `api/tahapan` ke `data/raw/tahapan.json`, terpisah dari data formasi. Kalau jadwal gagal diambil, file jadwal lama tetap dipakai. `build.py` menggabungkan jadwal ke tiap formasi lewat `rekrutmen_id` (status pendaftaran, linimasa, dan tautan pengumuman).
 
 `fetch.py` keluar dengan kode 1 jika unduhan formasi gagal dan kode 2 jika data gagal validasi. Dalam dua kasus itu data lama tidak ditimpa. Validasinya: respons `error: false`, field wajib ada, tidak ada id ganda, jumlah kebutuhan valid, dan jumlah baris tidak turun lebih dari 20% sekaligus.
