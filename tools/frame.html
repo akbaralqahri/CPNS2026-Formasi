@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Element frame (dev only)</title>
+<style>
+  html, body { margin: 0; background: #ff00ff; }
+  #clip { position: absolute; left: 0; top: 0; overflow: hidden; }
+  iframe { position: absolute; border: 0; }
+</style>
+<div id="clip"><iframe id="f"></iframe></div>
+<script>
+/* Dev helper for before/after screenshots. Loads ../public/<page>?<src> in an iframe of width `vw`,
+   then crops the view to one element (`sel`, optional `pad`) or a fixed box (`rect=x,y,w,h`).
+   Everything outside the crop stays magenta so a script can trim it. `set` = JSON of localStorage keys.
+   Not deployed (only public/ is). */
+const q = new URLSearchParams(location.search);
+try { Object.entries(JSON.parse(q.get("set") || "{}")).forEach(([k, v]) => localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v))); } catch (e) {}
+const vw = +(q.get("vw") || 1366), vh = +(q.get("vh") || 3200), pad = +(q.get("pad") || 0);
+const f = document.getElementById("f"), clip = document.getElementById("clip");
+f.width = vw; f.height = vh;
+f.src = "../public/" + (q.get("page") || "index.html") + "?" + (q.get("src") || "intro=0");
+f.addEventListener("load", () => {
+  const doc = f.contentDocument;
+  const t0 = Date.now();
+  (function wait() {
+    const ready = doc.querySelector(".card") || Date.now() - t0 > 6000;
+    if (!ready) return setTimeout(wait, 150);
+    setTimeout(() => {
+      if (q.get("click")) doc.querySelector(q.get("click"))?.click();
+      setTimeout(() => {
+        let x, y, w, h;
+        if (q.get("rect")) [x, y, w, h] = q.get("rect").split(",").map(Number);
+        else {
+          const r = doc.querySelector(q.get("sel") || "body").getBoundingClientRect();
+          x = r.left - pad; y = r.top - pad; w = r.width + 2 * pad; h = (q.get("maxh") ? Math.min(r.height, +q.get("maxh")) : r.height) + 2 * pad;
+        }
+        x = Math.max(0, x); y = Math.max(0, y);
+        clip.style.width = w + "px"; clip.style.height = h + "px";
+        f.style.left = -x + "px"; f.style.top = -y + "px";
+      }, 300);
+    }, 600);
+  })();
+});
+</script>

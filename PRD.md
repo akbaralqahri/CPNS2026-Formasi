@@ -199,6 +199,18 @@ Acuan visual ada di preview `preview/index.html`.
 - **Popup disclaimer** saat kunjungan pertama: situs tidak resmi, data otomatis dari SSCASN bisa terlambat atau keliru, gratis tanpa meminta data pribadi, dan kontak Instagram pembuat. Muncul sekali per browser (`localStorage` `cf-disclaimer-v1`). Bisa dibuka lagi dari tautan "Disclaimer" di footer. Kalau isi disclaimer berubah penting, naikkan versinya menjadi `v2` supaya muncul lagi untuk semua pengunjung.
 - **Profil pencarian** (1 Des 2026): setelah popup disclaimer, pengunjung baru ditanya jurusan, jenjang, usia, dan provinsi yang diinginkan. Jawabannya tersimpan di browser (`cf-profil`) dan menjadi filter bawaan setiap kali situs dibuka. Semua filter tetap bisa diubah, profil bisa diubah lewat tombol "Ubah profil", dan ada tautan "Kembali ke filter profil". Tautan pencarian yang dibagikan selalu menang atas profil. "Lewati" menyimpan `cf-profil-lewati` supaya popup tidak muncul lagi.
 - **Bagian awal dibuat ringkas** (1 Des 2026): strip disclaimer kuning dihapus (disclaimer tetap ada di popup, label header, dan footer), info pendaftaran jadi satu baris, deskripsi satu kalimat, dan tombol "Coba:" diganti tombol profil.
+- **Tata letak ringkas** (1 Des 2026, 11 usulan disetujui pemilik; tangkapan sebelum/sesudah di `preview/screenshots/`):
+  1. Kartu formasi ringkas: singkatan instansi sebaris dengan lokasi, label jalur/CPNS yang berulang dihapus, nama jurusan huruf normal, tombol Bandingkan/Simpan berupa ikon.
+  2. Di HP, kalimat pengantar dan label kolom disembunyikan dan grafik ringkasan dilipat (tombol "Lihat grafik").
+  3. Header satu baris; waktu pembaruan data pindah ke baris angka di atas judul. "Bukan situs resmi" tetap di popup awal dan footer.
+  4. Label persaingan berwarna di kartu: rendah di bawah 5, sedang 5–20, tinggi di atas 20 pelamar per kebutuhan (per instansi, data BKN).
+  5. Panel angka: formasi cocok, kebutuhan, instansi, dan rata-rata persaingan.
+  6. Detail formasi dengan tab Ringkasan, Jurusan, Dokumen, Jadwal.
+  7. Chip instansi satu baris yang bisa digeser; instansi tanpa hasil disembunyikan.
+  8. Tab jalur tanpa hasil disembunyikan.
+  9. Judul huruf normal (bukan kapital semua).
+  10. Latar polos tanpa titik bintang; panel dan kartu padat.
+  11. Kerangka kartu saat data dimuat, kartu muncul dengan transisi singkat saat filter berubah, dan semua animasi mati bila perangkat meminta gerakan dikurangi.
 - **Logo instansi** ditampilkan di chip filter, kartu formasi, panel detail, dan grafik. Logo diambil dari aset publik SSCASN dan disimpan sendiri. Logo BKN tidak dipakai.
 - **Tata letak:** di desktop, daftar formasi dengan panel detail di samping. Di HP, daftar formasi dengan detail sebagai lembar dari bawah dan filter yang bisa dilipat.
 - Tema dipasang sebelum halaman tampil, supaya tidak ada kedipan warna saat halaman dibuka.

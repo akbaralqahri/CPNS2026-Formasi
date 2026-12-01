@@ -55,8 +55,6 @@
   <div class="wrap">
     <div class="brand"><span class="mark"><svg class="i"><use href="#i-search"/></svg></span><b>Cari Formasi</b><span>CASN 2026</span></div>
     <div class="hmeta">
-      <span class="live">Data SSCASN · <span id="updated">memuat…</span></span>
-      <span class="pill">Bukan situs resmi BKN</span>
       <button type="button" class="savedbtn" id="savedTop"><svg class="i"><use href="#i-star"/></svg>Tersimpan <span class="num" id="savedN">0</span></button>
     </div>
     <div class="ctrls">
@@ -109,9 +107,7 @@
       <div class="fig"><b id="fFormasi">–</b><span>formasi cocok</span></div>
       <div class="fig"><b id="fKeb">–</b><span>total kebutuhan</span></div>
       <div class="fig"><b id="fInst">–</b><span>instansi</span></div>
-      <div class="fig sm"><b id="fGaji">–</b><span>gaji tertinggi / bulan</span></div>
-      <div class="fig sm"><b id="fPasti">–</b><span>kebutuhan dengan lokasi pasti</span></div>
-      <div class="fig sm"><b id="fKhusus">–</b><span>formasi khusus</span></div>
+      <div class="fig fsaing"><b id="fSaing">–</b><span>pelamar per kebutuhan (rata-rata instansi)</span></div>
       <div class="qdesc" id="qdesc"></div>
     </div>
     <div class="panel">
@@ -153,7 +149,12 @@
   </details>
 
   <div class="main">
-    <section id="results" aria-live="polite"><div class="empty"><b>Memuat 8.060 formasi…</b>Sebentar, data sedang diambil.</div></section>
+    <section id="results" aria-live="polite" aria-busy="true"><p class="sr">Memuat data formasi…</p><div class="list" aria-hidden="true">
+      <div class="sk-card"><span class="sk sk-logo"></span><span class="sk-l"><i class="sk"></i><i class="sk"></i><i class="sk"></i></span><span class="sk sk-n"></span></div>
+      <div class="sk-card"><span class="sk sk-logo"></span><span class="sk-l"><i class="sk"></i><i class="sk"></i><i class="sk"></i></span><span class="sk sk-n"></span></div>
+      <div class="sk-card"><span class="sk sk-logo"></span><span class="sk-l"><i class="sk"></i><i class="sk"></i><i class="sk"></i></span><span class="sk sk-n"></span></div>
+      <div class="sk-card"><span class="sk sk-logo"></span><span class="sk-l"><i class="sk"></i><i class="sk"></i><i class="sk"></i></span><span class="sk sk-n"></span></div>
+    </div></section>
     <div class="detail-col"><div class="detail" id="detail"><div class="d-empty">Pilih formasi untuk melihat detailnya.</div></div></div>
   </div>
 </div>

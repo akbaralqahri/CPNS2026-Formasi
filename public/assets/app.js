@@ -138,12 +138,13 @@
       byId.set(o.id, o); return o;
     });
     [...cmp].forEach(id => { if (!byId.has(id)) cmp.delete(id); });
+    $("#results").removeAttribute("aria-busy");
     renderDeadline();
     const d = new Date(D.updated);
-    $("#updated").textContent = "diperbarui " + d.toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }) + " WIB";
     const P = D.pelamar;
     $("#heroData").textContent = `${fmt(R.length)} formasi · ${fmt(R.reduce((s, r) => s + r.jumlah, 0))} kebutuhan` + (P && P.total[0] ? ` · ${fmt(P.total[0])} pelamar` : "");
     // applicants per instansi (BKN release) against that instansi's total kebutuhan in the same seleksi
+    $("#heroData").textContent += " · data " + d.toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).replace(":", ".") + " WIB";
     C.pelEv = P ? D.events.indexOf(P.seleksi) : -1;
     C.instKb = new Array(D.inst.length).fill(0);
     if (C.pelEv >= 0) R.forEach(r => { if (r.event === C.pelEv) C.instKb[r.inst] += r.jumlah; });
@@ -232,7 +233,7 @@
     const base = filterAll();
     const evCount = {}; base.forEach(r => evCount[r.event] = (evCount[r.event] || 0) + 1);
     $("#tabs").innerHTML = [`<button type="button" data-ev="-1" aria-pressed="${st.event === -1}">Semua jalur <span class="n">${fmt(st.event === -2 ? 0 : base.length)}</span></button>`]
-      .concat(D.events.map((e, i) => `<button type="button" data-ev="${i}" aria-pressed="${st.event === i}">${esc(EV_SHORT[e] || e)} <span class="n">${st.event === -2 ? "" : fmt(evCount[i] || 0)}</span></button>`))
+      .concat(D.events.map((e, i) => `<button type="button" data-ev="${i}" aria-pressed="${st.event === i}" ${!evCount[i] && st.event !== i ? "data-zero" : ""}>${esc(EV_SHORT[e] || e)} <span class="n">${st.event === -2 ? "" : fmt(evCount[i] || 0)}</span></button>`))
       .concat(`<button type="button" data-ev="-2" aria-pressed="${st.event === -2}">${ico("star")}Tersimpan <span class="n">${saved.size}</span></button>`).join("");
     $("#savedN").textContent = saved.size;
     const inEv = base.filter(r => st.event < 0 || r.event === st.event);
@@ -277,7 +278,9 @@
     if (flat.length > st.shown) html += `<button type="button" class="more" id="more">Tampilkan ${fmt(Math.min(PAGE, flat.length - st.shown))} formasi lagi <span class="num">(${fmt(st.shown)}/${fmt(flat.length)})</span></button>`;
     html += closedNote;
     if (st.prov !== "") html += `<p class="footnote">Sebagian kecil formasi lokasinya belum terpetakan sehingga tidak ikut saat menyaring provinsi.</p>`;
-    $("#results").innerHTML = html;
+    const res = $("#results");
+    res.classList.toggle("anim", !!C.anim); C.anim = false;
+    res.innerHTML = html;
     if (mqWide.matches && (!st.sel || !flat.some(r => r.id === st.sel))) st.sel = flat[0].id;
     markSelected(); renderDetail();
   }
@@ -288,18 +291,18 @@
     $("#fFormasi").textContent = fmt(flat.length);
     $("#fKeb").textContent = fmt(kb);
     $("#fInst").textContent = fmt(Object.keys(byInst).length);
-    const gmax = flat.reduce((s, r) => Math.max(s, r.gmax), 0);
-    $("#fGaji").textContent = gmax ? "Rp" + (gmax / 1e6).toFixed(1).replace(".", ",") + " jt" : "–";
-    const pasti = flat.reduce((s, r) => s + (r.lvl <= 1 ? r.jumlah : 0), 0);
-    $("#fPasti").textContent = kb ? Math.round(pasti / kb * 100) + "%" : "–";
-    $("#fKhusus").textContent = fmt(flat.filter(r => D.jf[r.jf] !== "UMUM").length);
+    // average competition of the instansi in these results (applicants / kebutuhan, instansi level)
+    const insts = new Set(flat.filter(r => r.event === C.pelEv && pel(r.inst)).map(r => r.inst));
+    let sp = 0, sk = 0; insts.forEach(i => { sp += pel(i)[0]; sk += C.instKb[i]; });
+    $("#fSaing").textContent = sk ? fmtRatio(sp / sk) : "–";
     let desc;
     if (st.event === -2) desc = "Formasi yang kamu simpan di perangkat ini.";
     else if (!st.chips.length) desc = "Semua jurusan" + (st.jenjang ? ` · jenjang ${esc($("#jenjang").selectedOptions[0].text)}` : "");
     else desc = "Untuk " + st.chips.map(c => `<b>${esc(c.type === "name" ? D.pnames[c.v] : "“" + c.v.toLowerCase() + "”")}</b>`).join(", ")
       + (st.jenjang ? ` · ${esc($("#jenjang").selectedOptions[0].text)}` : "") + (st.usia ? ` · usia ${st.usia}` : "") + (st.prov !== "" ? ` · ${esc(D.provs[+st.prov])}` : "");
     $("#qdesc").innerHTML = (st.example ? `<span class="ex">Contoh</span>` : "") + `<span class="qd">${desc}</span>`
-      + (st.event === -2 ? "" : `<button type="button" class="sharebtn" data-share>${ico("share")}Bagikan pencarian</button>`);
+      + (st.event === -2 ? "" : `<button type="button" class="sharebtn" data-share>${ico("share")}Bagikan pencarian</button>`)
+      + `<button type="button" class="sharebtn showbars" data-showbars>${document.body.classList.contains("bars-open") ? "Sembunyikan grafik" : "Lihat grafik"}</button>`;
 
     // bars (F6): kebutuhan per instansi / provinsi / jalur. Each bar is a filter shortcut.
     const MODES_OV = {
@@ -495,21 +498,30 @@
   }
   const locTxt = r => D.labels[r.label] + (r.lvl <= 1 && r.prov.length && !D.labels[r.label].includes(D.provs[r.prov[0]]) ? ", " + D.provs[r.prov[0]] : "");
 
+  const niceEdu = s => s.replace(/[A-Z][A-Z'.&]*/g, w => /^(S|D)-?[0-9IV]+$|^[IVX]+$|^(IPA|IPS|PGSD|PAUD|PPKN|TIK|SD|SMA|SMK|SLTA|DKV|K3)$/.test(w) || w.length <= 2 && /^[A-Z]+$/.test(w) && w !== "DI" ? w : w.charAt(0) + w.slice(1).toLowerCase()).replace(/\b(Dan|Atau|Di|Ke)\b/g, m => m.toLowerCase());
+  function saingTag(r) {
+    const v = r.event === C.pelEv ? ratio(r.inst) : null;
+    if (v === null) return "";
+    const lv = v < 5 ? ["low", "Persaingan rendah"] : v < 20 ? ["mid", "Persaingan sedang"] : ["high", "Persaingan tinggi"];
+    return `<span class="tag saing ${lv[0]}" title="${esc(short(r.instName))}: ${fmt(pel(r.inst)[0])} pelamar untuk ${fmt(C.instKb[r.inst])} kebutuhan, data BKN per ${dWhen(D.pelamar.per)}">${lv[1]} · ${fmtRatio(v)}/kursi</span>`;
+  }
   function card(r) {
     const jf = D.jf[r.jf], g = gajiTxt(r);
     const tags = [];
     const stTag = statusTag(r); if (stTag) tags.push(stTag);
-    if (r._m.kind === "jurusan") tags.push(`<span class="tag match">Cocok: ${esc(r._m.label)}</span>`);
+    if (r._m.kind === "jurusan") tags.push(`<span class="tag match">Cocok: ${esc(niceEdu(r._m.label))}</span>`);
     if (r._m.kind === "mapel") tags.push(`<span class="tag mapel">Dicocokkan dari mapel</span>`);
-    tags.push(`<span class="tag">${esc(EV_SHORT[D.events[r.event]])}</span>`, `<span class="tag">${esc(D.peng[r.peng])}</span>`);
+    const sg = saingTag(r); if (sg) tags.push(sg);
+    if (D.peng[r.peng] !== "CPNS") tags.push(`<span class="tag">${esc(D.peng[r.peng])}</span>`);
     if (jf !== "UMUM") tags.push(`<span class="tag khusus">${esc(jf.charAt(0) + jf.slice(1).toLowerCase())}</span>`);
     if (r.str) tags.push(`<span class="tag">Butuh STR</span>`);
-    return `<article class="card" data-id="${r.id}" tabindex="0" aria-current="false">
+    return `<article class="card c2" data-id="${r.id}" tabindex="0" aria-current="false">
       ${logo(r.instName)}
-      <div><h3>${esc(r.jabName)}</h3><div class="sub">${esc(r.instName)}</div></div>
-      <div class="loc">${ico("pin")}<span><span class="lvl l${r.lvl}">${LVL[r.lvl]}</span> ${esc(locTxt(r))}</span></div>
-      <div class="fig2"><b>${fmt(r.jumlah)}</b><small>kebutuhan</small><span class="g ${g ? "" : "na"}">${g ? "Rp" + g : "Gaji tidak dicantumkan"}</span></div>
-      <div class="tags">${tags.join("")}<span class="acts2"><button type="button" class="cmpbtn" data-cmp="${r.id}" aria-pressed="${cmp.has(r.id)}" aria-label="Bandingkan formasi ini">${ico("cmp")}<span>Bandingkan</span></button><button type="button" class="star" data-star="${r.id}" aria-pressed="${saved.has(r.id)}" aria-label="${saved.has(r.id) ? "Hapus dari tersimpan" : "Simpan formasi"}">${ico("star")}<span>${saved.has(r.id) ? "Tersimpan" : "Simpan"}</span></button></span></div>
+      <div class="c2m"><h3>${esc(r.jabName)}</h3>
+        <div class="c2s"><b>${esc(short(r.instName))}</b><span class="dot l${r.lvl}" aria-hidden="true"></span><span>${esc(locTxt(r))}</span></div></div>
+      <div class="c2n"><b>${fmt(r.jumlah)}</b><small>kebutuhan</small>${g ? `<span class="g">Rp${g}</span>` : ""}</div>
+      <div class="c2t">${tags.join("")}</div>
+      <div class="c2a"><button type="button" class="ibtn" data-cmp="${r.id}" aria-pressed="${cmp.has(r.id)}" aria-label="Bandingkan formasi ini" title="Bandingkan">${ico("cmp")}</button><button type="button" class="ibtn star" data-star="${r.id}" aria-pressed="${saved.has(r.id)}" aria-label="${saved.has(r.id) ? "Hapus dari tersimpan" : "Simpan formasi"}" title="Simpan">${ico("star")}</button></div>
     </article>`;
   }
   function markSelected() {
@@ -524,37 +536,41 @@
     pend.sort((a, b) => isHit(b) - isHit(a));
     const LIM = 14, showAll = st.pendAll || pend.length <= LIM;
     const pendHtml = pend.length
-      ? `<div class="pend">${(showAll ? pend : pend.slice(0, LIM)).map(n => `<span class="${isHit(n) ? "hit" : ""}">${esc(n)}</span>`).join("")}</div>${showAll ? "" : `<button type="button" class="linkbtn" data-pendall>Tampilkan semua ${pend.length} jurusan</button>`}`
+      ? `<div class="pend">${(showAll ? pend : pend.slice(0, LIM)).map(n => `<span class="${isHit(n) ? "hit" : ""}">${esc(niceEdu(n))}</span>`).join("")}</div>${showAll ? "" : `<button type="button" class="linkbtn" data-pendall>Tampilkan semua ${pend.length} jurusan</button>`}`
       : `<p>Tidak dicantumkan di data SSCASN.${r.isGuru ? ` Untuk formasi guru, kualifikasi pendidikan mengikuti mapel <b>${esc(r.mapel.toLowerCase())}</b>. Cek pengumuman Kementerian Sosial.` : ""}</p>`;
     const reqs = (D.rsets[r.req] || []).map(([i, mand]) => `<li>${esc(D.reqs[i])}${mand ? "<em>Wajib</em>" : ""}</li>`).join("");
-    const why = m.kind === "jurusan" ? `<div class="why">${ico("check")}<span>Muncul karena jurusan <b>${esc(m.label)}</b> tercantum di kualifikasi pendidikan formasi ini.</span></div>`
+    const why = m.kind === "jurusan" ? `<div class="why">${ico("check")}<span>Muncul karena jurusan <b>${esc(niceEdu(m.label))}</b> tercantum di kualifikasi pendidikan formasi ini.</span></div>`
       : m.kind === "mapel" ? `<div class="why mapel">${ico("info")}<span>Muncul karena nama mapelnya cocok dengan pencarianmu. Pastikan jurusanmu memenuhi kualifikasi di pengumuman resmi.</span></div>` : "";
     const g = gajiTxt(r, true);
-    return `<div class="d-h">${logo(r.instName)}
-        <div><h2 id="dTitle">${esc(r.jabName)}</h2><p>${esc(r.instName)} · ${esc(EV_SHORT[D.events[r.event]])}</p></div>
-        <div class="acts"><button type="button" class="star" data-star="${r.id}" aria-pressed="${saved.has(r.id)}" aria-label="${saved.has(r.id) ? "Hapus dari tersimpan" : "Simpan formasi"}">${ico("star")}</button>${inSheet ? `<button type="button" class="x" data-close aria-label="Tutup">${ico("x")}</button>` : ""}</div></div>
-      <div class="d-b">
-        ${why}
-        <dl class="kv">
+    return detailTabs(r, inSheet, { why, pend, pendHtml, reqs, g });
+  }
+  function detailTabs(r, inSheet, x) {
+    const nReq = (D.rsets[r.req] || []).length;
+    const tabs = [["ringkas", "Ringkasan"], ["jurusan", `Jurusan · ${x.pend.length}`], ["dokumen", `Dokumen · ${nReq}`], ["jadwal", "Jadwal"]];
+    const cur = tabs.some(t => t[0] === st.dtab) ? st.dtab : "ringkas";
+    const panel = {
+      ringkas: `${x.why}
+        <dl class="kv kv2">
           <div><dt>Kebutuhan</dt><dd class="big">${fmt(r.jumlah)}</dd></div>
-          <div><dt>Penghasilan / bulan</dt><dd>${g || "Tidak dicantumkan"}</dd></div>
+          <div><dt>Penghasilan / bulan</dt><dd>${x.g ? x.g.replace(/ – /, "–<br>") : "Tidak dicantumkan"}</dd></div>
           <div><dt>Batas usia</dt><dd>${r.umin}–${r.umax} tahun</dd></div>
-          <div><dt>Pengadaan</dt><dd>${esc(D.peng[r.peng])}</dd></div>
-          <div><dt>Jenis formasi</dt><dd>${esc(D.jf[r.jf].charAt(0) + D.jf[r.jf].slice(1).toLowerCase())}</dd></div>
-          <div><dt>Jenjang</dt><dd>${esc(r.grp >= 0 ? D.grps[r.grp].replace(/\s*\|\s*/g, " · ") : "Lihat pengumuman")}</dd></div>
         </dl>
         ${saingHTML(r)}
-        <div class="sec"><h3>Lokasi penempatan</h3>
-          <p class="locline"><span class="lvl l${r.lvl}">${LVL[r.lvl]}</span>${esc(locTxt(r))}</p>
+        <div class="sec"><h3>Lokasi penempatan</h3><p class="locline"><span class="lvl l${r.lvl}">${LVL[r.lvl]}</span>${esc(locTxt(r))}</p>
           ${r.lvl === 2 ? `<p>Mencakup ${r.prov.map(p => esc(D.provs[p])).join(", ")}. Penempatan pastinya ditentukan instansi.</p>` : ""}
           ${r.lvl === 4 ? `<p>Lokasi belum disebut di data SSCASN. Biasanya ditetapkan instansi setelah kelulusan.</p>` : ""}
           <p class="rawloc">SSCASN: ${esc(D.lok[r.lok])}</p></div>
-        <div class="sec"><h3>Jurusan yang diterima · ${pend.length}</h3>${pendHtml}</div>
-        ${r.job >= 0 ? `<div class="sec"><h3>Uraian tugas</h3><p>${esc(D.jobs[r.job])}</p></div>` : ""}
-        <div class="sec"><h3>Dokumen yang diunggah</h3><ol class="reqs">${reqs || "<li>Lihat pengumuman instansi</li>"}</ol></div>
-        ${r.str || r.dis ? `<div class="sec"><h3>Keterangan</h3>${r.str ? "<p>Wajib memiliki STR (Surat Tanda Registrasi).</p>" : ""}${r.dis ? "<p>Dapat dilamar penyandang disabilitas.</p>" : ""}</div>` : ""}
-        ${jadwalHTML(r)}
-      </div>
+        <div class="sec"><h3>Formasi</h3><p>${esc(D.peng[r.peng])} · ${esc(D.jf[r.jf].charAt(0) + D.jf[r.jf].slice(1).toLowerCase())} · ${esc(r.grp >= 0 ? D.grps[r.grp].replace(/\s*\|\s*/g, " / ") : "jenjang di pengumuman")}${r.str ? " · wajib STR" : ""}${r.dis ? " · ramah disabilitas" : ""}</p></div>
+        ${r.job >= 0 ? `<div class="sec"><h3>Uraian tugas</h3><p>${esc(D.jobs[r.job])}</p></div>` : ""}`,
+      jurusan: `<div class="sec"><h3>Jurusan yang diterima · ${x.pend.length}</h3>${x.pendHtml}</div>`,
+      dokumen: `<div class="sec"><h3>Dokumen yang diunggah</h3><ol class="reqs">${x.reqs || "<li>Lihat pengumuman instansi</li>"}</ol></div>`,
+      jadwal: jadwalHTML(r) || `<p class="hint">Jadwal belum tercantum di SSCASN.</p>`,
+    };
+    return `<div class="d-h">${logo(r.instName)}
+        <div><h2 id="dTitle">${esc(r.jabName)}</h2><p>${esc(short(r.instName))} · ${esc(EV_SHORT[D.events[r.event]])}</p></div>
+        <div class="acts"><button type="button" class="star" data-star="${r.id}" aria-pressed="${saved.has(r.id)}" aria-label="${saved.has(r.id) ? "Hapus dari tersimpan" : "Simpan formasi"}">${ico("star")}</button>${inSheet ? `<button type="button" class="x" data-close aria-label="Tutup">${ico("x")}</button>` : ""}</div></div>
+      <div class="dtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-dtab="${k}" aria-selected="${k === cur}">${l}</button>`).join("")}</div>
+      <div class="d-b">${panel[cur]}</div>
       <div class="d-f"><small>Syarat khusus seperti IPK dan akreditasi ada di pengumuman resmi instansi.</small>
         <span class="ctas">${r.rk && r.rk.link_pengumuman ? `<a class="cta ghost" href="${esc(r.rk.link_pengumuman)}" target="_blank" rel="noopener">Pengumuman ${ico("ext")}</a>` : ""}
         <a class="cta" href="${SSCASN}" target="_blank" rel="noopener">${r.reg.s === "tutup" ? "Lihat di SSCASN" : "Daftar di SSCASN"} ${ico("ext")}</a></span></div>`;
@@ -644,7 +660,7 @@
     const t = document.querySelector('#tabs [data-ev="-2"] .n'); if (t) t.textContent = saved.size;
     if (st.event === -2) render();
   }
-  const rerender = () => { st.shown = PAGE; render(); };
+  const rerender = () => { st.shown = PAGE; C.anim = true; render(); };
 
   // ---------- search profile: first-visit questions that become the default filters ----------
   const PROF_KEY = "cf-profil", PROF_SKIP = "cf-profil-lewati";
@@ -807,7 +823,10 @@
       instToggle(e);
     });
     $("#barsMode").addEventListener("click", e => { const b = e.target.closest("[data-ov]"); if (b) { st.ov = b.dataset.ov; render(); } });
-    $("#qdesc").addEventListener("click", e => { if (e.target.closest("[data-share]")) share(); });
+    $("#qdesc").addEventListener("click", e => {
+      if (e.target.closest("[data-share]")) share();
+      if (e.target.closest("[data-showbars]")) { document.body.classList.toggle("bars-open"); render(); }
+    });
     $("#fTutup").addEventListener("change", e => { st.tutup = e.target.checked; rerender(); });
     $("#cmpOpen").addEventListener("click", openCmp);
     $("#cmpClear").addEventListener("click", () => { cmp.clear(); persistCmp(); document.querySelectorAll("[data-cmp]").forEach(b => b.setAttribute("aria-pressed", "false")); renderCmpBar(); });
@@ -841,6 +860,7 @@
     });
     $("#results").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) { e.preventDefault(); e.target.click(); } });
     const detailClicks = (e, inSheet) => {
+      const tb = e.target.closest("[data-dtab]"); if (tb) { st.dtab = tb.dataset.dtab; inSheet ? openSheet($("#sheet").dataset.id) : renderDetail(); return; }
       const s = e.target.closest("[data-star]"); if (s) { toggleSave(s.dataset.star); return; }
       if (e.target.closest("[data-pendall]")) { st.pendAll = true; inSheet ? openSheet($("#sheet").dataset.id) : renderDetail(); return; }
       if (inSheet && (e.target.closest("[data-close]") || e.target === $("#sheet"))) closeSheet();
