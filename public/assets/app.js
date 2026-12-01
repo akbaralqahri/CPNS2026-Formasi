@@ -14,7 +14,8 @@
   // Instansi names/logos come from the data file (pipeline/kamus/instansi.json); INST is only a fallback.
   const info = n => (D && D.instansi_info && D.instansi_info[n]) || {};
   const short = n => info(n).singkat || (INST[n] || [n.slice(0, 3).toUpperCase(), n])[1];
-  const mono = n => (INST[n] || [n.slice(0, 3).toUpperCase()])[0];
+  // Text badge when an instansi has no logo yet: "Kemenkeu" -> "KEU", so new ministries don't all read "KEM".
+  const mono = n => INST[n]?.[0] || (info(n).singkat || n).replace(/^Kemen(?=\w)/i, "").slice(0, 3).toUpperCase();
   const logoFile = n => info(n).logo || INST[n]?.[2];
   const logo = n => logoFile(n) ? `<span class="logo"><img src="logo/${esc(logoFile(n))}.webp" alt="" loading="lazy" decoding="async"></span>` : `<span class="logo txt">${esc(mono(n))}</span>`;
 

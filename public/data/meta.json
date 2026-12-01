@@ -21,12 +21,12 @@
  "instansi": 16,
  "nama_pendidikan": 1729,
  "lokasi_level_kebutuhan": {
-  "kabkota": 4275,
-  "provinsi": 25646,
-  "wilayah": 48040,
-  "pusat": 10390,
-  "belum_ditentukan": 10201,
-  "belum_dipetakan": 1555
+  "kabkota": 4620,
+  "provinsi": 25775,
+  "wilayah": 48072,
+  "pusat": 8622,
+  "belum_ditentukan": 11825,
+  "belum_dipetakan": 1193
  },
  "jenjang_pendidikan": {
   "S-1": 739,

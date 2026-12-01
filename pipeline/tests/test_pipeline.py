@@ -65,6 +65,21 @@ class TestLokasi(unittest.TestCase):
 
     def test_head_office(self):
         self.assertEqual(where("Badan Pengawasan Keuangan dan Pembangunan | SEKRETARIAT UTAMA | BIRO KEUANGAN")[0], "pusat")
+        self.assertEqual(where("Sekretariat Jenderal (SETJEN)")[0], "pusat")
+
+    def test_kemenkeu_nationwide_units(self):
+        # Kemenkeu only names the Ditjen; DJBC/DJP offices are spread across Indonesia, so this is not "kantor pusat"
+        self.assertEqual(where("Direktorat Jenderal Bea dan Cukai (DJBC)")[0], "belum_ditentukan")
+        self.assertEqual(where("Direktorat Jenderal Pajak (DJP)")[0], "belum_ditentukan")
+        self.assertEqual(where("Direktorat Jenderal Anggaran  (DJA)")[0], "pusat")
+
+    def test_kementan_regional_units(self):
+        unit = "Kementerian Pertanian | DIREKTORAT JENDERAL PETERNAKAN DAN KESEHATAN HEWAN | BALAI BESAR INSEMINASI BUATAN SINGOSARI"
+        self.assertEqual(where(unit), ("kabkota", ["Jawa Timur"], "Kab. Malang"))
+        polbangtan = "Kementerian Pertanian | BADAN PENYULUHAN DAN PENGEMBANGAN SUMBER DAYA MANUSIA PERTANIAN | POLITEKNIK PEMBANGUNAN PERTANIAN YOGYAKARTA - MAGELANG"
+        self.assertEqual(where(polbangtan)[:2], ("wilayah", ["DI Yogyakarta", "Jawa Tengah"]))
+        bogor = "Kementerian Pertanian | BADAN PERAKITAN DAN MODERNISASI PERTANIAN | PUSAT PERAKITAN DAN MODERNISASI PERTANIAN HORTIKULTURA"
+        self.assertEqual(where(bogor)[:2], ("provinsi", ["Jawa Barat"]))
 
 
 class TestJurusan(unittest.TestCase):

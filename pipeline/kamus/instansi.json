@@ -12,5 +12,15 @@
   "Kementerian Koperasi": {"singkat": "Kemenkop", "logo": "kemenkop"},
   "Kementerian Sosial": {"singkat": "Kemensos", "logo": "kemensos"},
   "Kepolisian Negara": {"singkat": "Polri", "logo": "polri"},
-  "Mahkamah Agung RI": {"singkat": "Mahkamah Agung", "logo": "ma"}
+  "Mahkamah Agung RI": {"singkat": "Mahkamah Agung", "logo": "ma"},
+  "Kementerian Keuangan": {"singkat": "Kemenkeu", "logo": "kemenkeu"},
+  "Kementerian Luar Negeri": {"singkat": "Kemenlu", "logo": "kemenlu"},
+  "Kementerian Pertanian": {"singkat": "Kementan", "logo": "kementan"},
+  "Kementerian Pendidikan Dasar dan Menengah": {"singkat": "Kemendikdasmen", "logo": "kemendikdasmen"},
+  "Kementerian Kesehatan": {"singkat": "Kemenkes", "logo": "kemenkes"},
+  "Kementerian Agama": {"singkat": "Kemenag", "logo": "kemenag"},
+  "Kementerian Imigrasi dan Pemasyarakatan": {"singkat": "Kemenimipas", "logo": "kemenimipas"},
+  "Badan Intelijen Negara": {"singkat": "BIN", "logo": "bin"},
+  "Badan Pusat Statistik": {"singkat": "BPS", "logo": "bps"},
+  "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {"singkat": "Kemendukbangga/BKKBN", "logo": "kemendukbangga"}
 }
