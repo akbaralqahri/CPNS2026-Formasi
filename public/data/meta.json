@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T14:13:05+07:00",
- "berubah_terakhir": "2026-12-01T16:59:24+07:00",
+ "updated": "2026-12-04T14:54:28+07:00",
+ "berubah_terakhir": "2026-12-04T14:54:28+07:00",
  "sumber": "https://api-rekrutmen.bkn.go.id/portal/api/event + https://api-rekrutmen.bkn.go.id/portal/api/spf/{event_id}",
  "formasi": 23441,
  "kebutuhan": 141009,
@@ -19,7 +19,7 @@
   }
  },
  "instansi": 23,
- "nama_pendidikan": 3097,
+ "nama_pendidikan": 3090,
  "lokasi_level_kebutuhan": {
   "kabkota": 15034,
   "provinsi": 42863,
@@ -29,10 +29,10 @@
   "belum_dipetakan": 1344
  },
  "jenjang_pendidikan": {
-  "S-1": 1033,
+  "S-1": 1031,
   "S-2": 689,
-  "D-III": 516,
-  "D-IV": 487,
+  "D-III": 513,
+  "D-IV": 485,
   "S-3": 162,
   "SPESIALIS": 48,
   "SMK": 39,

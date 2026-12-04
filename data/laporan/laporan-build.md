@@ -1,8 +1,8 @@
 # Laporan build data formasi
 
-- Data diambil: 2026-12-03T14:13:05+07:00
-- Data terakhir berubah: 2026-12-01T16:59:24+07:00
-- Total: **23.441 formasi**, **141.009 kebutuhan**, 23 instansi, 3.097 nama pendidikan
+- Data diambil: 2026-12-04T14:54:28+07:00
+- Data terakhir berubah: 2026-12-04T14:54:28+07:00
+- Total: **23.441 formasi**, **141.009 kebutuhan**, 23 instansi, 3.090 nama pendidikan
 - Pelamar (rilis BKN): 297.061 pelamar, 65.389 submit, per 2026-12-01T09:49:00+07:00
 
 ## Per jalur
@@ -28,7 +28,7 @@
 | Seleksi CASN Nasional 2026 | Kementerian Agama | 2026-11-27 s.d. 2026-12-21 | https://kemenag.go.id/informasi/pengumuman-pengadaan-calon-pegawai-negeri-sipil-kementerian-agama-republik-indonesia-tahun-anggaran-2026 |
 | Seleksi CASN Nasional 2026 | Kementerian Hak Asasi Manusia | 2026-11-27 s.d. 2026-12-21 | https://s.kemenham.go.id/seleksi-cpns-2026 |
 | Seleksi CASN Nasional 2026 | Kementerian Hukum | 2026-11-27 s.d. 2026-12-21 | https://casn.kemenkum.go.id/download/1 |
-| Seleksi CASN Nasional 2026 | Kementerian Imigrasi dan Pemasyarakatan | 2026-11-27 s.d. 2026-12-21 | - |
+| Seleksi CASN Nasional 2026 | Kementerian Imigrasi dan Pemasyarakatan | 2026-11-27 s.d. 2026-12-21 | https://seleksicasn.kemenimipas.go.id/pengumuman/seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-imigrasi-dan-pemasyarakatan-tahun-anggaran-2026 |
 | Seleksi CASN Nasional 2026 | Kementerian Kehutanan | 2026-11-27 s.d. 2026-12-21 | - |
 | Seleksi CASN Nasional 2026 | Kementerian Kelautan dan Perikanan | 2026-11-27 s.d. 2026-12-21 | https://sdmao.kkp.go.id/ |
 | Seleksi CASN Nasional 2026 | Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional | 2026-11-27 s.d. 2026-12-21 | https://drive.google.com/drive/folders/1h8uxuCdjRXsDqtqodFoHwDGUXQcRk3ui |
