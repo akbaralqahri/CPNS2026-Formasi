@@ -10,6 +10,7 @@ from jadwal import parse_rekrutmen  # noqa: E402
 from jurusan import Mapel, jenjang_of, nice_jabatan, split_pendidikan  # noqa: E402
 from lokasi import Locator  # noqa: E402
 import pelamar  # noqa: E402
+import perubahan  # noqa: E402
 
 LOC = Locator()
 
@@ -202,6 +203,24 @@ class TestPelamar(unittest.TestCase):
             pelamar.check(r)
         with self.assertRaises(pelamar.PelamarError):
             pelamar.check({"per": "x", "instansi": {"A": [1, 2]}})  # more submits than applicants
+
+class TestPerubahan(unittest.TestCase):
+    def row(self, i, inst="A", jumlah=1, **kw):
+        return {"id": i, "instansi": inst, "jumlah": jumlah, "nama_jabatan": "X", **kw}
+
+    def test_new_instansi_and_rows(self):
+        old = [self.row("1"), self.row("2")]
+        new = old + [self.row("3", "B", 5)]
+        e = perubahan.diff(old, new, "t")
+        self.assertEqual(e["formasi_baru"], 1)
+        self.assertEqual(e["instansi_baru"], [{"nama": "B", "formasi": 1, "kebutuhan": 5}])
+        self.assertEqual(e["ids_baru"], ["3"])
+
+    def test_reordered_requirements_are_not_a_change(self):
+        req = [{"nama": "KTP", "mandatory": 1}, {"nama": "Ijazah", "mandatory": 1}]
+        old = [self.row("1", persyaratan=req, nama_pendidikan="S-1 A | S-1 B")]
+        new = [self.row("1", persyaratan=req[::-1], nama_pendidikan="S-1 B | S-1 A")]
+        self.assertIsNone(perubahan.diff(old, new, "t"))
 
 
 if __name__ == "__main__":

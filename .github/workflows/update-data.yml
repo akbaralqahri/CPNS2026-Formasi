@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data data/raw/latest.json.gz data/raw/latest.meta.json data/raw/tahapan.json data/laporan
+          git add public/data data/raw/latest.json.gz data/raw/latest.meta.json data/raw/tahapan.json data/laporan data/perubahan.json
           if git diff --cached --quiet; then
             echo "Tidak ada perubahan data."
             exit 0

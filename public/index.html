@@ -74,7 +74,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="eyebrow" id="heroData">Memuat data formasi…</div>
-    <p class="deadline" id="deadline" hidden></p>
+    <div class="herochips"><p class="deadline" id="deadline" hidden></p><button type="button" class="newsbtn" id="newsBtn" hidden></button></div>
     <h1>Jurusanmu bisa daftar ke <span class="hl">formasi mana saja?</span></h1>
     <p class="lede">Ketik jurusan di ijazahmu, formasi yang cocok langsung tampil.</p>
     <div class="qrow">
@@ -151,6 +151,7 @@
       <option value="kb">Urut: kebutuhan terbanyak</option>
       <option value="gaji">Urut: gaji tertinggi</option>
       <option value="az">Urut: nama jabatan A–Z</option>
+      <option value="baru">Urut: terbaru ditambahkan</option>
     </select>
     <button type="button" class="reset" id="reset">Reset filter</button>
   </div>
@@ -185,6 +186,8 @@
   </div>
 </div>
 <dialog id="cmpdlg" class="cmpdlg" aria-labelledby="cmpTitle"></dialog>
+<dialog id="instdlg" class="infodlg" aria-labelledby="ipTitle"></dialog>
+<dialog id="newsdlg" class="infodlg" aria-labelledby="nwTitle"></dialog>
 <dialog id="welcome" class="welcome" aria-labelledby="wTitle" aria-describedby="wDesc">
   <div class="wbox">
     <div class="wh">

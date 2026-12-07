@@ -161,7 +161,7 @@
     if (!fromUrl && prof) applyProfil(prof);
     C.fromUrl = fromUrl;
     if (["inst", "prov", "ev", "saing"].includes(qs.get("ov"))) st.ov = qs.get("ov"); // review hook
-    bind(); bindProfil(); syncControls(); renderChips(); render(); renderCmpBar();
+    bind(); bindProfil(); bindInfo(); syncControls(); renderChips(); render(); renderCmpBar();
     if (pendingProfil || (load(WELCOME_KEY) === "1" && !(welcome && welcome.open))) maybeAskProfil();
     if (qs.get("profil") === "1") openProfil(); // review hook, like ?mode= and ?intro=0
     if (qs.get("open") && R.length) { const c = document.querySelector(".card"); if (c) openSheet(c.dataset.id); }
@@ -243,7 +243,8 @@
     $("#insts").innerHTML = order.map(i => `<button type="button" class="ichip" data-inst="${i}" aria-pressed="${st.inst.has(i)}" ${!ic[i] && !st.inst.has(i) ? "disabled" : ""} title="${esc(D.inst[i])}">${logo(D.inst[i])}${esc(short(D.inst[i]))}<span class="c">${fmt(ic[i] || 0)}</span></button>`).join("");
     renderKab(inEv);
     const rows = inEv.filter(r => !st.inst.size || st.inst.has(r.inst));
-    const sorter = { kb: (a, b) => b.jumlah - a.jumlah || b.gmax - a.gmax, gaji: (a, b) => b.gmax - a.gmax || b.jumlah - a.jumlah, az: (a, b) => a.jabName.localeCompare(b.jabName, "id") }[st.sort];
+    const rec = r => r.baru >= 0 ? r.baru : 1e6; // 0 = newest update
+    const sorter = { baru: (a, b) => rec(a) - rec(b) || b.jumlah - a.jumlah, kb: (a, b) => b.jumlah - a.jumlah || b.gmax - a.gmax, gaji: (a, b) => b.gmax - a.gmax || b.jumlah - a.jumlah, az: (a, b) => a.jabName.localeCompare(b.jabName, "id") }[st.sort];
     const groups = [[], [], []]; rows.forEach(r => groups[r._g].push(r)); groups.forEach(g => g.sort(sorter));
     const flat = groups.flat();
     renderOverview(flat, inEv, base);
@@ -302,6 +303,7 @@
       + (st.jenjang ? ` · ${esc($("#jenjang").selectedOptions[0].text)}` : "") + (st.usia ? ` · usia ${st.usia}` : "") + (st.prov !== "" ? ` · ${esc(D.provs[+st.prov])}` : "");
     $("#qdesc").innerHTML = (st.example ? `<span class="ex">Contoh</span>` : "") + `<span class="qd">${desc}</span>`
       + (st.event === -2 ? "" : `<button type="button" class="sharebtn" data-share>${ico("share")}Bagikan pencarian</button>`)
+      + (st.inst.size === 1 ? `<button type="button" class="sharebtn" data-instprof="${[...st.inst][0]}">${ico("info")}Profil ${esc(short(D.inst[[...st.inst][0]]))}</button>` : "")
       + `<button type="button" class="sharebtn showbars" data-showbars>${document.body.classList.contains("bars-open") ? "Sembunyikan grafik" : "Lihat grafik"}</button>`;
 
     // bars (F6): kebutuhan per instansi / provinsi / jalur. Each bar is a filter shortcut.
@@ -383,7 +385,7 @@
     st.dis = p.get("disabilitas") === "1";
     st.belum = p.get("tanpalokasi") !== "0";
     st.tutup = p.get("tutup") === "1";
-    if (["gaji", "az"].includes(p.get("urut"))) st.sort = p.get("urut");
+    if (["gaji", "az", "baru"].includes(p.get("urut"))) st.sort = p.get("urut");
     return true;
   }
   function buildQuery() {
@@ -508,6 +510,7 @@
   function card(r) {
     const jf = D.jf[r.jf], g = gajiTxt(r);
     const tags = [];
+    if (r.baru >= 0 && C.baru && C.baru.has(r.baru)) tags.push(`<span class="tag baru" title="Ditambahkan ${dShort(new Date(D.perubahan[r.baru].per))}">Baru</span>`);
     const stTag = statusTag(r); if (stTag) tags.push(stTag);
     if (r._m.kind === "jurusan") tags.push(`<span class="tag match">Cocok: ${esc(niceEdu(r._m.label))}</span>`);
     if (r._m.kind === "mapel") tags.push(`<span class="tag mapel">Dicocokkan dari mapel</span>`);
@@ -567,7 +570,7 @@
       jadwal: jadwalHTML(r) || `<p class="hint">Jadwal belum tercantum di SSCASN.</p>`,
     };
     return `<div class="d-h">${logo(r.instName)}
-        <div><h2 id="dTitle">${esc(r.jabName)}</h2><p>${esc(short(r.instName))} · ${esc(EV_SHORT[D.events[r.event]])}</p></div>
+        <div><h2 id="dTitle">${esc(r.jabName)}</h2><p><button type="button" class="instlink" data-instprof="${r.inst}">${esc(short(r.instName))} · lihat profil instansi</button> · ${esc(EV_SHORT[D.events[r.event]])}</p></div>
         <div class="acts"><button type="button" class="star" data-star="${r.id}" aria-pressed="${saved.has(r.id)}" aria-label="${saved.has(r.id) ? "Hapus dari tersimpan" : "Simpan formasi"}">${ico("star")}</button>${inSheet ? `<button type="button" class="x" data-close aria-label="Tutup">${ico("x")}</button>` : ""}</div></div>
       <div class="dtabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-dtab="${k}" aria-selected="${k === cur}">${l}</button>`).join("")}</div>
       <div class="d-b">${panel[cur]}</div>
@@ -787,6 +790,157 @@
       if (e.target.closest("[data-profil]")) openProfil();
       else if (e.target.closest("[data-profil-apply]")) { const p = loadProfil(); if (p) { applyProfil(p); syncControls(); renderChips(); render(); } }
     });
+  }
+
+  // ---------- instansi profile: what one instansi is looking for ----------
+  const JENJANG_RE = /^(S-[1-3]|D-IV|D-III|D-II|D-I|SLTA|SMA|SMK|PROFESI)\b/i;
+  const JJ_LABEL = { "S-1": "S-1", "S-2": "S-2", "S-3": "S-3", "D-IV": "D-IV", "D-III": "D-III", "D-II": "D-II", "D-I": "D-I", SLTA: "SMA/SMK", SMA: "SMA/SMK", SMK: "SMA/SMK", PROFESI: "Profesi" };
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  function miniBars(items, fmtV, attr) {
+    const max = items.length ? items[0][1] : 1;
+    return `<div class="bars ip-bars">${items.map(([k, v, label]) => `<${attr ? "button type=\"button\"" : "div"} class="bar" ${attr ? attr(k) : ""} title="${esc(label)}: ${fmtV(v)}"><span class="n"><span>${esc(label)}</span></span><span class="t"><i style="width:${Math.max(1, v / max * 100)}%"></i></span><span class="v">${fmtV(v)}</span></${attr ? "button" : "div"}>`).join("")}</div>`;
+  }
+  function instProfileHTML(i) {
+    const name = D.inst[i], s = short(name);
+    const all = R.filter(r => r.inst === i);
+    const open = all.filter(r => r.reg.s !== "tutup");
+    const rows = open.length ? open : all;
+    const kb = rows.reduce((t, r) => t + r.jumlah, 0);
+    const evs = [...new Set(rows.map(r => EV_SHORT[D.events[r.event]] || D.events[r.event]))];
+    const rk = (rows.find(r => r.event === C.pelEv && r.rk) || rows.find(r => r.rk) || {}).rk;
+    const reg = rows.find(r => r.rk) ? rows.find(r => r.rk).reg : { s: "?" };
+    const p = pel(i), v = ratio(i);
+    // jabatan, jurusan, jenjang, lokasi
+    const jab = new Map(), jur = new Map(), jj = new Map(), prov = new Map(), lv = new Array(6).fill(0);
+    let gmin = Infinity, gmax = 0, umin = 99, umax = 0;
+    rows.forEach(r => {
+      jab.set(r.jabName, (jab.get(r.jabName) || 0) + r.jumlah);
+      const names = D.psets[r.pset];
+      names.forEach(n => jur.set(n, (jur.get(n) || 0) + r.jumlah));
+      new Set(names.map(n => (D.pnames[n].match(JENJANG_RE) || [])[1]).filter(Boolean).map(x => JJ_LABEL[x.toUpperCase()] || x)).forEach(x => jj.set(x, (jj.get(x) || 0) + r.jumlah));
+      if (r.lvl <= 1 && r.prov.length === 1) prov.set(r.prov[0], (prov.get(r.prov[0]) || 0) + r.jumlah);
+      lv[r.lvl] += r.jumlah;
+      if (r.gmin) { gmin = Math.min(gmin, r.gmin); gmax = Math.max(gmax, r.gmax); }
+      if (r.umax) { umin = Math.min(umin, r.umin); umax = Math.max(umax, r.umax); }
+    });
+    const top = (m, n) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
+    const jabTop = top(jab, 6).map(([k, val]) => [k, val, k]);
+    const jurTop = top(jur, 8).map(([k, val]) => [k, val, niceEdu(D.pnames[k])]);
+    const provTop = top(prov, 6).map(([k, val]) => [k, val, D.provs[k]]);
+    const jjOrder = ["SMA/SMK", "D-I", "D-II", "D-III", "D-IV", "S-1", "Profesi", "S-2", "S-3"];
+    const jjList = [...jj.entries()].sort((a, b) => jjOrder.indexOf(a[0]) - jjOrder.indexOf(b[0]));
+    const g = gmax ? `Rp${(gmin / 1e6).toFixed(1).replace(".", ",")}–${(gmax / 1e6).toFixed(1).replace(".", ",")} jt` : "Tidak dicantumkan";
+    const lvTxt = [["pasti di kab/kota atau provinsi", lv[0] + lv[1]], ["tingkat wilayah", lv[2]], ["kantor pusat", lv[3]], ["ditentukan instansi", lv[4] + lv[5]]]
+      .filter(x => x[1]).map(([l, val]) => `<span><b>${pct(val, kb)}%</b> ${l}</span>`).join("");
+    const regTxt = reg.s === "buka" ? `ditutup ${dShort(reg.b)} · ${reg.sisa <= 0 ? "hari terakhir" : reg.sisa + " hari lagi"}` : reg.s === "tutup" ? `sudah ditutup ${dShort(reg.b)}` : reg.s === "belum" ? `dibuka ${dShort(reg.a)}` : "–";
+    return `<div class="detail ipwrap"><div class="d-h">${logo(name)}
+        <div><h2 id="ipTitle">${esc(s)}</h2><p>${esc(name)} · ${esc(evs.join(", "))}</p></div>
+        <div class="acts"><button type="button" class="x" data-close aria-label="Tutup">${ico("x")}</button></div></div>
+      <div class="d-b">
+        <dl class="kv ipkv">
+          <div><dt>Formasi</dt><dd class="big">${fmt(rows.length)}</dd></div>
+          <div><dt>Kebutuhan</dt><dd class="big">${fmt(kb)}</dd></div>
+          <div><dt>Pelamar per kebutuhan</dt><dd class="big">${v !== null ? fmtRatio(v) : "–"}</dd></div>
+          <div><dt>Pendaftaran</dt><dd>${regTxt}</dd></div>
+          <div><dt>Gaji / bulan</dt><dd>${g}</dd></div>
+          <div><dt>Batas usia</dt><dd>${umax ? `${umin}–${umax} tahun` : "–"}</dd></div>
+        </dl>
+        ${p && v !== null ? `<p class="ipnote">${fmt(p[0])} pelamar dan ${fmt(p[1])} sudah submit, data BKN per ${dWhen(D.pelamar.per)}. Dihitung untuk seluruh formasi ${esc(s)}.</p>` : ""}
+        <div class="sec"><h3>Jabatan dengan kebutuhan terbanyak</h3>${miniBars(jabTop, fmt)}</div>
+        ${jurTop.length ? `<div class="sec"><h3>Jurusan yang paling banyak diterima</h3>
+          <p class="ipnote">Angka = kebutuhan yang menerima jurusan itu. Satu formasi biasanya menerima banyak jurusan, jadi angkanya tidak dijumlahkan. Ketuk jurusan untuk melihat formasinya.</p>
+          ${miniBars(jurTop, fmt, k => `data-ipjur="${k}"`)}</div>` : `<div class="sec"><h3>Jurusan yang diterima</h3><p>Formasi ${esc(s)} tidak mencantumkan jurusan di data SSCASN.</p></div>`}
+        ${jjList.length ? `<div class="sec"><h3>Jenjang pendidikan</h3><div class="ipjj">${jjList.map(([k, val]) => `<span><b>${esc(k)}</b> ${fmt(val)} kebutuhan</span>`).join("")}</div></div>` : ""}
+        <div class="sec"><h3>Lokasi penempatan</h3><div class="iplv">${lvTxt}</div>
+          ${provTop.length ? miniBars(provTop, fmt) : `<p class="ipnote">Belum ada formasi dengan lokasi pasti per provinsi.</p>`}</div>
+      </div>
+      <div class="d-f"><span class="ctas">
+        <button type="button" class="cta" data-ipgo="mine">Formasi ${esc(s)} yang cocok untukku</button>
+        <button type="button" class="cta ghost" data-ipgo="all">Semua formasi ${esc(s)}</button></span>
+        ${rk && rk.link_pengumuman ? `<a class="linkbtn" href="${esc(rk.link_pengumuman)}" target="_blank" rel="noopener">Pengumuman resmi ${ico("ext")}</a>` : ""}</div></div>`;
+  }
+  const instDlg = $("#instdlg");
+  function openInst(i) {
+    if (!instDlg || !D || !D.inst[i]) return;
+    instDlg.dataset.inst = i;
+    instDlg.innerHTML = instProfileHTML(+i);
+    if (!instDlg.open) { if (instDlg.showModal) instDlg.showModal(); else instDlg.setAttribute("open", ""); }
+    instDlg.querySelector(".d-b").scrollTop = 0;
+  }
+  const closeDlg = d => { if (d.close) d.close(); else d.removeAttribute("open"); };
+  function goInst(i, mode, jur) {
+    if (mode === "all" || jur !== undefined) {
+      st.chips = jur !== undefined ? [{ type: "name", v: +jur }] : []; st.example = false;
+      if (mode === "all") { st.jenjang = ""; st.usia = null; st.prov = ""; st.kab = ""; }
+    }
+    st.inst = new Set([+i]); st.event = -1; st.sel = null;
+    closeDlg(instDlg); closeDlg($("#sheet"));
+    syncControls(); renderChips(); rerender();
+    $("#tabs").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- data updates: what changed since the last versions ----------
+  const KOLOM = { nama_pendidikan: "jurusan yang diterima", persyaratan: "syarat dokumen", lokasi_formasi: "lokasi", jumlah: "jumlah kebutuhan",
+    is_butuh_str: "status wajib STR", is_disabilitas: "status disabilitas", nama_jabatan: "nama jabatan", jenis_formasi: "jenis formasi",
+    usia_min: "batas usia", usia_max: "batas usia", penghasilan_min: "gaji", penghasilan_max: "gaji", jobdesc: "uraian tugas" };
+  const instIdx = n => D.inst.indexOf(n);
+  const dTime = s => { const d = new Date(s); return `${dLong(d)}, ${d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).replace(":", ".")} WIB`; };
+  function newsSummary(e) {
+    if (e.instansi_baru.length) return `${e.instansi_baru.map(x => short(x.nama)).join(", ")} masuk · +${fmt(e.formasi_baru)} formasi`;
+    if (e.formasi_baru || e.formasi_hilang) return `${e.formasi_baru ? "+" + fmt(e.formasi_baru) : ""}${e.formasi_hilang ? " −" + fmt(e.formasi_hilang) : ""} formasi`;
+    return "Isi formasi diperbarui";
+  }
+  function newsHTML() {
+    const list = D.perubahan || [];
+    const item = e => {
+      const s = e.sebelum, t = e.sesudah, dk = t.kebutuhan - s.kebutuhan;
+      const cols = {}; Object.entries(e.kolom_berubah || {}).forEach(([k, n]) => { const l = KOLOM[k] || k; cols[l] = Math.max(cols[l] || 0, n); });
+      const old = (e.per_instansi || []).filter(p => p.formasi[0]);
+      return `<li class="nw">
+        <div class="nw-h"><b>${dTime(e.per)}</b><span>${esc(newsSummary(e))}</span></div>
+        <p class="nw-t">${fmt(s.formasi)} → <b>${fmt(t.formasi)}</b> formasi · ${fmt(s.kebutuhan)} → <b>${fmt(t.kebutuhan)}</b> kebutuhan${dk ? ` (${dk > 0 ? "+" : "−"}${fmt(Math.abs(dk))})` : ""}</p>
+        ${e.instansi_baru.length ? `<div class="nw-g"><h4>Instansi baru</h4>${e.instansi_baru.map(x => { const k = instIdx(x.nama);
+          return `<div class="nw-i">${logo(x.nama)}<span><b>${esc(short(x.nama))}</b><small>${fmt(x.formasi)} formasi · ${fmt(x.kebutuhan)} kebutuhan</small></span>${k >= 0 ? `<button type="button" class="sharebtn" data-ipopen="${k}">Lihat profil</button>` : ""}</div>`; }).join("")}</div>` : ""}
+        ${old.length ? `<div class="nw-g"><h4>Berubah di instansi lama</h4><ul class="nw-l">${old.map(x => `<li><b>${esc(short(x.nama))}</b>: ${fmt(x.formasi[0])} → ${fmt(x.formasi[1])} formasi, ${fmt(x.kebutuhan[0])} → ${fmt(x.kebutuhan[1])} kebutuhan</li>`).join("")}</ul></div>` : ""}
+        ${Object.keys(cols).length ? `<div class="nw-g"><h4>Isi formasi yang diperbarui</h4><ul class="nw-l">${Object.entries(cols).map(([l, n]) => `<li>${esc(l)} di ${fmt(n)} formasi</li>`).join("")}</ul></div>` : ""}
+        ${e.contoh_baru && e.contoh_baru.length ? `<div class="nw-g"><h4>Formasi baru dengan kebutuhan terbanyak</h4><ul class="nw-l">${e.contoh_baru.slice(0, 5).map(c => `<li>${esc(niceJab(c.jabatan))} · ${esc(short(c.instansi))} · <b>${fmt(c.jumlah)}</b> kebutuhan</li>`).join("")}</ul></div>` : ""}
+      </li>`;
+    };
+    return `<div class="detail ipwrap"><div class="d-h nw-top"><span class="nw-ic">${ico("cal")}</span>
+        <div><h2 id="nwTitle">Pembaruan data</h2><p>Dicek otomatis dari SSCASN. Terakhir dicek ${dTime(D.updated)}.</p></div>
+        <div class="acts"><button type="button" class="x" data-close aria-label="Tutup">${ico("x")}</button></div></div>
+      <div class="d-b">${list.length ? `<ol class="nw-list">${list.map(item).join("")}</ol>` : `<p>Belum ada catatan pembaruan.</p>`}
+        <p class="ipnote">Formasi yang ditambahkan dalam 7 hari terakhir diberi label <span class="tag baru">Baru</span> di daftar, dan bisa diurutkan lewat “Urut: terbaru ditambahkan”.</p></div></div>`;
+  }
+  const newsDlg = $("#newsdlg");
+  function openNews() {
+    if (!newsDlg || !D) return;
+    newsDlg.innerHTML = newsHTML();
+    if (newsDlg.showModal) newsDlg.showModal(); else newsDlg.setAttribute("open", "");
+  }
+  function renderNewsBtn() {
+    const el = $("#newsBtn"); if (!el) return;
+    const e = (D.perubahan || []).find(x => x.formasi_baru || x.instansi_baru.length) || (D.perubahan || [])[0];
+    if (!e) { el.hidden = true; return; }
+    el.innerHTML = `<span class="nb-dot"></span><b>Baru ${dShort(new Date(e.per))}</b><span>${esc(newsSummary(e))}</span>${ico("ext", "i nb-go")}`;
+    el.hidden = false;
+  }
+  function bindInfo() {
+    // which updates count as "baru": added within 7 days of the latest data check
+    const ref = Date.parse(D.updated) || Date.now();
+    C.baru = new Set((D.perubahan || []).map((e, k) => ref - Date.parse(e.per) <= 7 * 864e5 ? k : -1).filter(k => k >= 0));
+    renderNewsBtn();
+    $("#newsBtn")?.addEventListener("click", openNews);
+    [instDlg, newsDlg].forEach(d => d && d.addEventListener("click", e => {
+      if (e.target.closest("[data-close]") || e.target === d) { closeDlg(d); return; }
+      const o = e.target.closest("[data-ipopen]"); if (o) { closeDlg(newsDlg); openInst(+o.dataset.ipopen); return; }
+      const j = e.target.closest("[data-ipjur]"); if (j) { goInst(instDlg.dataset.inst, "mine", j.dataset.ipjur); return; }
+      const g = e.target.closest("[data-ipgo]"); if (g) goInst(instDlg.dataset.inst, g.dataset.ipgo);
+    }));
+    document.addEventListener("click", e => { const b = e.target.closest("[data-instprof]"); if (b) { e.preventDefault(); openInst(+b.dataset.instprof); } });
+    const lihat = qs.get("lihat");
+    if (lihat) { const k = D.inst.findIndex((n, x) => instSlug(x) === lihat); if (k >= 0) openInst(k); }
+    if (qs.get("pembaruan") === "1") openNews();
   }
 
   function bind() {

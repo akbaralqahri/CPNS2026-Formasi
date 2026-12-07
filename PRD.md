@@ -213,6 +213,8 @@ Acuan visual ada di preview `preview/index.html`.
   9. Judul huruf normal (bukan kapital semua).
   10. Latar polos tanpa titik bintang; panel dan kartu padat.
   11. Kerangka kartu saat data dimuat, kartu muncul dengan transisi singkat saat filter berubah, dan semua animasi mati bila perangkat meminta gerakan dikurangi.
+- **Profil instansi** (7 Des 2026): dibuka dari nama instansi di panel detail, tombol "Profil …" saat satu instansi disaring, atau `?lihat=<slug>`. Isinya ringkasan (formasi, kebutuhan, pelamar per kebutuhan, tenggat, gaji, usia), jabatan terbanyak, jurusan yang paling banyak diterima (bisa diketuk untuk menyaring; angkanya tidak dijumlahkan karena satu formasi menerima banyak jurusan), jenjang, dan sebaran lokasi.
+- **Pembaruan data** (7 Des 2026): `pipeline/perubahan.py` mencatat setiap perubahan data ke `data/perubahan.json` (bot ikut meng-commit) dan laporan `data/laporan/perubahan.md`. Situs menampilkan tombol "Baru …" di bagian atas yang membuka riwayat pembaruan, label "Baru" pada formasi yang ditambahkan dalam 7 hari terakhir, dan urutan "terbaru ditambahkan". Perubahan urutan syarat atau jurusan tidak dihitung sebagai perubahan.
 - **Logo instansi** ditampilkan di chip filter, kartu formasi, panel detail, dan grafik. Logo diambil dari aset publik SSCASN dan disimpan sendiri. Logo BKN tidak dipakai.
 - **Tata letak:** di desktop, daftar formasi dengan panel detail di samping. Di HP, daftar formasi dengan detail sebagai lembar dari bawah dan filter yang bisa dilipat.
 - Tema dipasang sebelum halaman tampil, supaya tidak ada kedipan warna saat halaman dibuka.

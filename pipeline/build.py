@@ -27,6 +27,7 @@ from jurusan import Mapel, jenjang_of, load_sinonim, nice_jabatan, split_pendidi
 from jadwal import parse_rekrutmen  # noqa: E402
 from lokasi import LEVELS, Locator  # noqa: E402
 import pelamar as pelamar_mod  # noqa: E402
+import perubahan as perubahan_mod  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "latest.json.gz"
@@ -39,7 +40,7 @@ KAMUS = Path(__file__).resolve().parent / "kamus"
 WIB = timezone(timedelta(hours=7))
 JENIS_JABATAN = {"JF": "fungsional", "JP": "pelaksana"}
 COLS = ["event", "peng", "inst", "jab", "jf", "lok", "jumlah", "gmin", "gmax", "umin", "umax", "pset", "job", "str", "dis",
-        "req", "grp", "lvl", "prov", "kab", "label", "id", "rek", "jenis_jabatan"]
+        "req", "grp", "lvl", "prov", "kab", "label", "id", "rek", "jenis_jabatan", "baru"]
 
 
 class Table:
@@ -96,6 +97,13 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
             rekrutmen.append(jadwal[rid])
         return i
 
+    # change log: newest first; each formasi gets the index of the update that added it (-1 = in the first snapshot)
+    ubah = perubahan_mod.load()[:30]
+    first_seen = {}
+    for k in range(len(ubah) - 1, -1, -1):
+        for fid in ubah[k].get("ids_baru", []):
+            first_seen[fid] = k
+
     for x in rows:
         names = tuple(sorted({T["pnames"](n) for n in split_pendidikan(x.get("nama_pendidikan"))}))
         if names not in pset_idx:
@@ -124,7 +132,7 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
             pset_idx[names], T["jobs"](x.get("jobdesc")), 1 if str(x.get("is_butuh_str")) == "1" else 0,
             1 if str(x.get("is_disabilitas")) == "1" else 0, rset_idx[req], T["grps"](x.get("group_pendidikan")),
             LEVELS.index(L.level), [prov_idx[p] for p in L.prov], kab_i, T["labels"](L.label), x["id"],
-            rek_index(x.get("rekrutmen_id")), T["jenis_jabatan"](jenis_jabatan),
+            rek_index(x.get("rekrutmen_id")), T["jenis_jabatan"](jenis_jabatan), first_seen.get(x["id"], -1),
         ])
         kb = x["jumlah"]
         stats["level"][L.level] += 1
@@ -159,6 +167,7 @@ def build(rows: list[dict]) -> tuple[dict, dict, str]:
         "mapel": {str(k): v for k, v in sorted(jab_mapel.items())},
         "rekrutmen": rekrutmen,
         "jenis_jabatan": T["jenis_jabatan"].items,
+        "perubahan": [{k: v for k, v in e.items() if k != "ids_baru"} for e in ubah],
         "rows": out_rows,
     }
     # applicants per instansi (BKN releases): latest release in full, older ones only as totals for a trend

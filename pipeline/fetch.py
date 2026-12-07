@@ -25,6 +25,9 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import perubahan  # noqa: E402
+
 API = "https://api-rekrutmen.bkn.go.id/portal/api"
 EVENT_URL = f"{API}/event"  # daftar jalur seleksi (event_id + nama_event)
 URL = f"{API}/spf"  # + "/{event_id}"
@@ -133,6 +136,15 @@ def save(body: bytes, rows: list[dict]) -> bool:
         "sumber": f"{EVENT_URL} + {URL}/{{event_id}}",
     }
     changed = prev.get("sha256") != digest
+    if changed and LATEST.exists():
+        # record what changed for the site's "Pembaruan data" list, before the old file is replaced
+        try:
+            old = json.loads(gzip.decompress(LATEST.read_bytes()))["data"]
+            e = perubahan.add(old, rows, state["diambil"])
+            if e:
+                print(f"perubahan: +{e['formasi_baru']} / -{e['formasi_hilang']} formasi, {len(e['instansi_baru'])} instansi baru")
+        except Exception as ex:  # the change log must never block a data update
+            print(f"log perubahan dilewati: {ex}", file=sys.stderr)
     if changed:
         LATEST.write_bytes(gzip.compress(body, compresslevel=9))
         ARCHIVE.mkdir(parents=True, exist_ok=True)

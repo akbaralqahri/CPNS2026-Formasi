@@ -31,6 +31,10 @@ python -I -m unittest discover -s pipeline/tests -v
 
 `fetch.py` mengambil daftar jalur dari `api/event`, lalu formasi tiap jalur dari `api/spf/{event_id}`, dan menggabungkannya ke `data/raw/latest.json.gz` (format sama seperti sebelumnya).
 
+### Log perubahan (`data/perubahan.json`)
+
+`fetch.py` membandingkan data baru dengan data sebelumnya setiap kali isinya berubah, lalu menambah satu entri ke `data/perubahan.json` dan menulis ulang `data/laporan/perubahan.md`. Untuk menyusun ulang dari semua versi data di git: `python -I pipeline/perubahan.py --isi-riwayat`.
+
 ### Data pelamar (`data/pelamar.json`)
 
 Jumlah pelamar per instansi tidak tersedia lewat API, jadi diketik dari infografis resmi BKN. Setiap ada rilis baru:
