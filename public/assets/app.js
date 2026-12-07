@@ -83,7 +83,7 @@
   const mqWide = matchMedia("(min-width: 1080px)");
 
   let D, R = [], C = {}, byId = new Map();
-  const st = { chips: [{ type: "text", v: "AKUNTANSI" }], example: true, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", jenisJabatan: "", dis: false, belum: true, tutup: false, sort: "kb", ov: "inst", bdir: "desc", ball: false, shown: PAGE, sel: null, pendAll: false };
+  const st = { chips: [{ type: "text", v: "AKUNTANSI" }], example: true, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", jenisJabatan: "", dok: "", dis: false, belum: true, tutup: false, sort: "kb", ov: "inst", bdir: "desc", ball: false, shown: PAGE, sel: null, pendAll: false };
   const saved = new Set(), cmp = new Set();
   const CMP_MAX = 4;
   try { JSON.parse(localStorage.getItem("cf-saved") || "[]").forEach(x => saved.add(x)); } catch (e) {}
@@ -156,6 +156,16 @@
     $("#peng").insertAdjacentHTML("beforeend", D.peng.map((p, i) => `<option value="${i}">${esc(p)}</option>`).join(""));
     $("#jf").insertAdjacentHTML("beforeend", D.jf.map((p, i) => `<option value="${i}">${esc(p.charAt(0) + p.slice(1).toLowerCase())}</option>`).join(""));
     $("#jenisJabatan").disabled = !D.jenis_jabatan?.length;
+    // special documents: classify each mandatory requirement once, then tag every row with a bitmask
+    const reqBits = D.reqs.map(t => DOKS.reduce((m, d, b) => d.re && d.re.test(t) ? m | (1 << b) : m, 0));
+    const dc = DOKS.map(() => [0, new Set()]);
+    R.forEach(r => {
+      let m = 0; (D.rsets[r.req] || []).forEach(([i, mand]) => { if (mand) m |= reqBits[i]; });
+      DOKS.forEach((d, b) => { if (d.row && d.row(r)) m |= 1 << b; });
+      r.dok = m; DOKS.forEach((d, b) => { if (m & (1 << b)) { dc[b][0]++; dc[b][1].add(r.inst); } });
+    });
+    $("#dok").insertAdjacentHTML("beforeend", DOKS.map((d, b) => dc[b][0] ? `<option value="${d.k}">${esc(d.l)} · ${fmt(dc[b][0])} formasi, ${dc[b][1].size} instansi</option>` : "").join("")
+      + `<option value="tanpa">Tanpa dokumen khusus apa pun</option>`);
     const fromUrl = readUrl();
     const prof = loadProfil();
     if (!fromUrl && prof) applyProfil(prof);
@@ -219,6 +229,7 @@
       if (!st.belum && r.lvl === 4) continue;
       if (st.peng !== "" && r.peng !== +st.peng) continue;
       if (st.jf !== "" && r.jf !== +st.jf) continue;
+      if (!dokOk(r)) continue;
       if (st.jenisJabatan && D.jenis_jabatan[r.jenis_jabatan] !== st.jenisJabatan) continue;
       const g = locGroup(r); if (g === null) continue;
       if (!st.tutup && r.reg.s === "tutup") { hidden++; continue; }
@@ -248,7 +259,7 @@
     const groups = [[], [], []]; rows.forEach(r => groups[r._g].push(r)); groups.forEach(g => g.sort(sorter));
     const flat = groups.flat();
     renderOverview(flat, inEv, base);
-    const selects = ["prov", "kab", "peng", "jf", "jenisJabatan"];
+    const selects = ["prov", "kab", "peng", "jf", "dok", "jenisJabatan"];
     selects.forEach(k => $("#" + k).classList.toggle("set", st[k] !== ""));
     const nAct = selects.filter(k => st[k] !== "").length + st.dis + !st.belum + st.tutup;
     $("#factive").textContent = nAct ? `${nAct} aktif` : "";
@@ -303,6 +314,20 @@
       tg.textContent = cls === "ketat" ? "lebih ketat dari rata-rata" : cls === "longgar" ? "lebih longgar dari rata-rata" : "setara rata-rata";
       tg.className = "fs-tag " + cls; tg.title = `Rata-rata semua instansi: ${fmtRatio(C.pelNas)} pelamar per kursi (data BKN per ${dWhen(D.pelamar.per)})`; tg.hidden = false;
     } else tg.hidden = true;
+    // extra info for the left column: competition meter + kebutuhan per jenjang
+    let ex = "";
+    if (sk && C.pelNas) {
+      const q = sp / sk / C.pelNas, pos = Math.min(96, Math.max(4, (0.5 + Math.log2(q) / 4) * 100)), cls = q > 1.25 ? 2 : q < 0.8 ? 0 : 1;
+      ex += `<div class="fx"><p class="fx-h">Tingkat persaingan</p><div class="meter" title="${esc(tg.title)}"><i></i><i></i><i></i><b style="left:${pos.toFixed(1)}%"></b></div>`
+        + `<p class="fx-l"><span>${["Longgar", "Sedang", "Ketat"].map((s, k) => k === cls ? `<b>${s}</b>` : s).join(" · ")}</span><span>rata-rata semua instansi ${fmtRatio(C.pelNas)}</span></p></div>`;
+    }
+    const jj = {}; flat.forEach(r => { const g = r.grp >= 0 ? D.grps[r.grp] : ""; new Set(g.split(" | ").filter(Boolean).map(jShort)).forEach(s => jj[s] = (jj[s] || 0) + r.jumlah); });
+    const je = Object.entries(jj).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    if (je.length) {
+      const jm = je[0][1];
+      ex += `<div class="fx"><p class="fx-h">Kebutuhan per jenjang <span title="Satu formasi bisa menerima beberapa jenjang, jadi angkanya tidak dijumlahkan">(bisa tumpang tindih)</span></p><div class="jbars">${je.map(([s, v]) => `<div><span>${esc(s)}</span><span class="t"><i style="width:${Math.max(3, v / jm * 100)}%"></i></span><b>${fmt(v)}</b></div>`).join("")}</div></div>`;
+    }
+    $("#fextra").innerHTML = ex;
     let desc;
     if (st.event === -2) desc = "Formasi yang kamu simpan di perangkat ini.";
     else if (!st.chips.length) desc = "Semua jurusan" + (st.jenjang ? ` · jenjang ${esc($("#jenjang").selectedOptions[0].text)}` : "");
@@ -375,7 +400,7 @@
   const instSlug = i => info(D.inst[i]).logo || String(i);
   function readUrl() {
     const p = new URLSearchParams(location.search);
-    const keys = ["jurusan", "jenjang", "usia", "jalur", "prov", "kab", "instansi", "pengadaan", "formasi", "jenis_jabatan", "disabilitas", "tanpalokasi", "tutup", "urut"];
+    const keys = ["jurusan", "jenjang", "usia", "jalur", "prov", "kab", "instansi", "pengadaan", "formasi", "dokumen", "jenis_jabatan", "disabilitas", "tanpalokasi", "tutup", "urut"];
     if (!keys.some(k => p.has(k))) return false;
     st.example = false;
     st.chips = [];
@@ -392,6 +417,7 @@
     (p.get("instansi") || "").split(",").filter(Boolean).forEach(s => { const i = D.inst.findIndex((n, k) => instSlug(k) === s); if (i >= 0) st.inst.add(i); });
     if (p.get("pengadaan")) { const i = D.peng.indexOf(p.get("pengadaan")); if (i >= 0) st.peng = String(i); }
     if (p.get("formasi")) { const i = D.jf.indexOf(p.get("formasi").toUpperCase()); if (i >= 0) st.jf = String(i); }
+    if (p.get("dokumen") && (p.get("dokumen") === "tanpa" || DOKS.some(d => d.k === p.get("dokumen")))) st.dok = p.get("dokumen");
     const jenisJabatan = p.get("jenis_jabatan");
     if (D.jenis_jabatan?.length && ["fungsional", "pelaksana"].includes(jenisJabatan)) st.jenisJabatan = jenisJabatan;
     st.dis = p.get("disabilitas") === "1";
@@ -401,7 +427,7 @@
     return true;
   }
   function buildQuery() {
-    if (st.example && st.event === -1 && st.prov === "" && !st.inst.size && !st.jenjang && !st.usia && st.peng === "" && st.jf === "" && !st.jenisJabatan && !st.dis && st.belum && !st.tutup && st.sort === "kb") return "";
+    if (st.example && st.event === -1 && st.prov === "" && !st.inst.size && !st.jenjang && !st.usia && st.peng === "" && st.jf === "" && !st.dok && !st.jenisJabatan && !st.dis && st.belum && !st.tutup && st.sort === "kb") return "";
     const p = new URLSearchParams();
     if (st.chips.length) p.set("jurusan", st.chips.map(c => c.type === "name" ? D.pnames[c.v] : "~" + c.v.toLowerCase()).join("|"));
     if (st.jenjang) p.set("jenjang", st.jenjang);
@@ -412,6 +438,7 @@
     if (st.inst.size) p.set("instansi", [...st.inst].map(instSlug).join(","));
     if (st.peng !== "") p.set("pengadaan", D.peng[+st.peng]);
     if (st.jf !== "") p.set("formasi", D.jf[+st.jf].toLowerCase());
+    if (st.dok) p.set("dokumen", st.dok);
     if (st.jenisJabatan) p.set("jenis_jabatan", st.jenisJabatan);
     if (st.dis) p.set("disabilitas", "1");
     if (!st.belum) p.set("tanpalokasi", "0");
@@ -430,6 +457,7 @@
     $("#prov").value = st.prov;
     $("#peng").value = st.peng;
     $("#jf").value = st.jf;
+    $("#dok").value = st.dok;
     $("#jenisJabatan").value = st.jenisJabatan;
     $("#sort").value = st.sort;
     $("#fDis").checked = st.dis;
@@ -494,6 +522,19 @@
   // ---------- competition: BKN applicants per instansi / kebutuhan of that instansi ----------
   const pel = i => (D.pelamar && D.pelamar.inst[String(i)]) || null;
   const ratio = i => { const p = pel(i); return p && C.instKb[i] ? p[0] / C.instKb[i] : null; };
+  const DOKS = [
+    { k: "inggris", l: "Sertifikat bahasa Inggris (TOEFL, IELTS, TOEIC)", re: /TOEFL|IELTS|TOEIC|BAHASA INGGRIS/i },
+    { k: "asing", l: "Sertifikat bahasa asing lain", re: /SERTIFIKAT BAHASA (SPANYOL|PRANCIS|PERANCIS|ARAB|JEPANG|MANDARIN|JERMAN|RUSIA|KOREA)/i },
+    { k: "str", l: "STR (Surat Tanda Registrasi)", row: r => r.str },
+    { k: "keahlian", l: "Sertifikat keahlian (kompetensi, BST, ANKAPIN, bela diri)", re: /SERTIFIKAT (KOMPETENSI|KETERAMPILAN|KEAHLIAN|BST|ANKAPIN|ATKAPIN|BELA DIRI)|BASIC SAFETY/i },
+    { k: "cumlaude", l: "Bukti cum laude dan akreditasi A/Unggul", re: /CUM LAUDE/i },
+    { k: "sehat", l: "Surat sehat, tinggi badan, atau tidak buta warna", re: /SURAT KETERANGAN SEHAT|TINGGI BADAN|BUTA WARNA/i },
+    { k: "menikah", l: "Surat belum menikah", re: /BELUM (PERNAH )?MENIKAH|TIDAK PERNAH MENIKAH/i },
+    { k: "skck", l: "SKCK", re: /SKCK|CATATAN KEPOLISIAN/i },
+    { k: "papua", l: "Surat keterangan asli Papua", re: /ASLI PAPUA/i },
+  ];
+  const jShort = s => /^SLTA/.test(s) ? "SMA/SMK" : s.replace(/\/.*/, "").replace(/^Diploma /, "D-").trim();
+  const dokOk = r => { if (!st.dok) return true; if (st.dok === "tanpa") return !r.dok; const b = DOKS.findIndex(d => d.k === st.dok); return b < 0 || !!(r.dok & (1 << b)); };
   const pelNas = () => { let p = 0, k = 0; Object.keys((D.pelamar && D.pelamar.inst) || {}).forEach(i => { if (C.instKb[i]) { p += pel(i)[0]; k += C.instKb[i]; } }); return k ? p / k : null; };
   const fmtRatio = v => v === null ? "–" : (v < 10 ? v.toFixed(1).replace(".", ",") : fmt(Math.round(v)));
   const dWhen = s => { const d = new Date(s); return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" }) + " " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).replace(":", ".") + " WIB"; };
@@ -531,6 +572,7 @@
     if (D.peng[r.peng] !== "CPNS") tags.push(`<span class="tag">${esc(D.peng[r.peng])}</span>`);
     if (jf !== "UMUM") tags.push(`<span class="tag khusus">${esc(jf.charAt(0) + jf.slice(1).toLowerCase())}</span>`);
     if (r.str) tags.push(`<span class="tag">Butuh STR</span>`);
+    if (r.dok & 1) tags.push(`<span class="tag">Wajib TOEFL/IELTS</span>`);
     return `<article class="card c2" data-id="${r.id}" tabindex="0" aria-current="false">
       ${logo(r.instName)}
       <div class="c2m"><h3>${esc(r.jabName)}</h3>
@@ -1009,12 +1051,13 @@
     $("#kab").addEventListener("change", e => { st.kab = e.target.value; st.sel = null; rerender(); });
     $("#peng").addEventListener("change", e => { st.peng = e.target.value; rerender(); });
     $("#jf").addEventListener("change", e => { st.jf = e.target.value; rerender(); });
+    $("#dok").addEventListener("change", e => { st.dok = e.target.value; st.sel = null; rerender(); });
     $("#jenisJabatan").addEventListener("change", e => { st.jenisJabatan = e.target.value; rerender(); });
     $("#fDis").addEventListener("change", e => { st.dis = e.target.checked; rerender(); });
     $("#fBelum").addEventListener("change", e => { st.belum = e.target.checked; rerender(); });
     $("#sort").addEventListener("change", e => { st.sort = e.target.value; render(); });
     $("#reset").addEventListener("click", () => {
-      Object.assign(st, { prov: "", kab: "", peng: "", jf: "", jenisJabatan: "", dis: false, belum: true, tutup: false, sel: null });
+      Object.assign(st, { prov: "", kab: "", peng: "", jf: "", dok: "", jenisJabatan: "", dis: false, belum: true, tutup: false, sel: null });
       st.inst.clear(); syncControls(); rerender();
     });
     $("#results").addEventListener("click", e => {
