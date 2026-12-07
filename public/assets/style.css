@@ -583,3 +583,13 @@ select.ctl::-ms-expand { display: none; }
 /* number fields: no spinner arrows (age is typed) */
 input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---------- summary bars: order + show all ---------- */
+.bars-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; }
+.miniseg.sm button { padding: 4px 10px; font-size: 12px; }
+.bars-dir { font-size: 12px; color: var(--muted); }
+.bars-unit { margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.bars-more { align-self: flex-start; margin-top: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 10px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.bars-more:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 560px) { .bars-tools .miniseg { width: 100%; } .bars-tools .miniseg button { flex: 1; } .bars-unit { font-size: 10.5px; } }
+

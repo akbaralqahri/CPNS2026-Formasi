@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>Story Cari Formasi (dev only)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap">
+<script src="data.js"></script>
+<link rel="stylesheet" href="story.css">
+<body><div id="s"></div>
+<script>
+const I = window.IG, n = +(new URLSearchParams(location.search).get("s") || 1), T = 5;
+const f = x => Math.round(x).toLocaleString("id-ID");
+const r1 = x => x < 10 ? x.toFixed(1).replace(".", ",") : f(x);
+const logo = k => `<span class="lg">${k ? `<img src="../../public/logo/${k}.webp" alt="">` : ""}</span>`;
+const hdr = `<div class="top"><img src="../../public/brand.svg" alt=""><div><b>Cari Formasi</b><small>oleh <u>@ali.akbaralqahri</u></small></div><span class="pg">${n}/${T}</span></div>`;
+const foot = (src) => `<div class="foot"><span>${src}<br>Situs tidak resmi · bukan dari BKN</span><span><b>Cari Formasi</b><br>@ali.akbaralqahri</span></div>`;
+const bars = (list, color, val, sub) => { const m = Math.max(...list.map(val)); return `<div class="rows">${list.map(x => `<div class="row">${logo(x.logo)}<div class="nm">${x.s}<small>${sub(x)}</small><div class="t"><i style="width:${Math.max(4, val(x) / m * 100)}%;background:${color}"></i></div></div><div class="v">${r1(val(x))}<small>per kursi</small></div></div>`).join("")}</div>`; };
+const S = {
+  1: `${hdr}
+    <p class="kick">Update CPNS 2026 · ${I.tanggal}</p>
+    <h1>Formasi CPNS <em>makin banyak.</em></h1>
+    <p class="lead">Rekap terbaru formasi CASN 2026 dari SSCASN dan jumlah pelamar dari BKN.</p>
+    <div class="panel" style="margin-top:60px"><div class="big">${f(I.formasi)}</div><div class="lab">formasi dari ${I.instansi} instansi</div></div>
+    <div class="grid" style="margin-top:22px">
+      <div class="panel stat"><b>${f(I.kebutuhan)}</b><span>total kebutuhan</span></div>
+      <div class="panel stat"><b style="color:var(--coral)">${f(I.pelamar)}</b><span>pelamar per ${I.pelamar_per.split(",")[0]}</span></div>
+    </div>
+    <div style="margin-top:30px"><span class="chip green"><i></i>Pendaftaran ditutup ${I.akhir} · <b>${I.sisa} hari lagi</b></span></div>
+    ${foot("Sumber: SSCASN (formasi) dan BKN (pelamar)")}`,
+  2: `${hdr}
+    <p class="kick">Jumlah pelamar</p>
+    <h1>Pelamar <em>naik ${f((I.pelamar / I.pelamar_lama - 1) * 100)}%</em> dalam 3 hari.</h1>
+    <div class="panel" style="margin-top:60px"><div class="big">${f(I.pelamar)}</div><div class="lab">pelamar sudah memilih formasi · naik dari ${f(I.pelamar_lama)} (${I.pelamar_lama_per})</div></div>
+    <div class="grid" style="margin-top:22px">
+      <div class="panel stat"><b style="color:var(--good)">${f(I.submit)}</b><span>sudah submit (${f(I.submit / I.pelamar * 100)}%)</span></div>
+      <div class="panel stat"><b style="color:var(--gold)">${r1(I.rata)}</b><span>pelamar per kursi rata-rata</span></div>
+    </div>
+    <div class="panel" style="margin-top:22px"><p class="sec-h" style="color:var(--teal)">Lonjakan terbesar</p>
+      <div class="rows">${I.naik.map(x => `<div class="row">${logo(x.logo)}<div class="nm">${x.s}<small>${f(x.a)} → ${f(x.b)} pelamar</small></div><div class="v" style="color:var(--teal)">+${f((x.b - x.a) / 1000)}rb</div></div>`).join("")}</div></div>
+    ${foot(`Sumber: BKN, data per ${I.pelamar_per}`)}`,
+  3: `${hdr}
+    <p class="kick" style="margin-top:50px">Peta persaingan</p>
+    <h1 style="font-size:80px">Instansi paling <em>ketat</em> dan paling longgar.</h1>
+    <div class="panel" style="margin-top:40px;padding:32px 40px"><p class="sec-h" style="color:var(--coral)">Paling ketat</p>
+      ${bars(I.ketat.slice(0, 4), "linear-gradient(90deg,#FF7A59,#EE8A9C)", x => x.v, x => `${f(x.p)} pelamar · ${f(x.k)} kebutuhan`)}</div>
+    <div class="panel" style="margin-top:20px;padding:32px 40px"><p class="sec-h" style="color:var(--good)">Paling longgar</p>
+      ${bars(I.longgar.slice(0, 4), "#63D08F", x => x.v, x => `${f(x.p)} pelamar · ${f(x.k)} kebutuhan`)}</div>
+    ${foot(`Dihitung per instansi, bukan per formasi. Sumber: BKN (${I.pelamar_per}) dan SSCASN`)}`,
+  4: `${hdr}
+    <p class="kick">Yang baru di SSCASN</p>
+    <h1><em>${I.baru.nama}</em> buka ${f(I.baru.formasi)} formasi.</h1>
+    <div class="panel" style="margin-top:50px;display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center">
+      <span class="lg" style="width:120px;height:120px;border-radius:50%;background:#F3F5F4;padding:10px;display:block"><img src="../../public/logo/${I.baru.logo}.webp" alt="" style="width:100%;height:100%;object-fit:contain"></span>
+      <div><div style="font-size:30px;font-weight:700;line-height:1.25">${I.baru.full}</div><div class="lab">${f(I.baru.kebutuhan)} kebutuhan · masuk 7 Desember 2026</div></div></div>
+    <div class="panel" style="margin-top:22px"><p class="sec-h" style="color:var(--gold)">Jabatan terbanyak</p>
+      <div class="rows">${I.baru.jab.map(([j, v]) => `<div class="row" style="grid-template-columns:minmax(0,1fr) 150px"><div class="nm">${j}</div><div class="v">${f(v)}<small>kebutuhan</small></div></div>`).join("")}</div></div>
+    <div class="panel" style="margin-top:22px"><p class="sec-h" style="color:var(--teal)">Gelombang instansi baru</p>
+      <div class="tl">${I.gelombang.map(g => { const d = new Date(g.tgl); return `<div><time>${d.getDate()} ${d.toLocaleDateString("id-ID", { month: "short" })}</time><p><b>+${f(g.formasi)} formasi</b> · ${g.inst.join(", ")}</p></div>`; }).join("")}</div></div>
+    ${foot("Sumber: SSCASN, dicatat otomatis oleh Cari Formasi")}`,
+  5: `${hdr}
+    <p class="kick">Bingung mau daftar di mana?</p>
+    <h1>Cari formasi yang <em>cocok dengan jurusanmu.</em></h1>
+    <div class="steps">
+      <div><span>1</span>Ketik jurusan di ijazahmu</div>
+      <div><span>2</span>Atur usia dan lokasi yang kamu mau</div>
+      <div><span>3</span>Lihat lokasi, gaji, syarat, dan persaingannya</div>
+      <div><span>4</span>Simpan dan bandingkan sebelum mendaftar</div>
+    </div>
+    <div><span class="cta"><img src="../../public/brand.svg" alt="" style="width:56px;height:56px">Buka Cari Formasi</span></div>
+    <img src="../../public/og.png" alt="" style="margin-top:40px;width:84%;border-radius:28px;border:2px solid var(--line)">
+    <p class="note" style="margin-top:26px;font-size:26px">Tautan ada di bio <b style="color:var(--gold)">@ali.akbaralqahri</b>. Gratis, tanpa akun.</p>
+    ${foot("Data diperbarui otomatis dari SSCASN")}`,
+};
+document.getElementById("s").innerHTML = `<div class="s">${S[n]}</div>`;
+</script>
+</body>
+</html>

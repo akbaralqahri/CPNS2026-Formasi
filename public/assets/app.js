@@ -83,7 +83,7 @@
   const mqWide = matchMedia("(min-width: 1080px)");
 
   let D, R = [], C = {}, byId = new Map();
-  const st = { chips: [{ type: "text", v: "AKUNTANSI" }], example: true, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", jenisJabatan: "", dis: false, belum: true, tutup: false, sort: "kb", ov: "inst", shown: PAGE, sel: null, pendAll: false };
+  const st = { chips: [{ type: "text", v: "AKUNTANSI" }], example: true, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", jenisJabatan: "", dis: false, belum: true, tutup: false, sort: "kb", ov: "inst", bdir: "desc", ball: false, shown: PAGE, sel: null, pendAll: false };
   const saved = new Set(), cmp = new Set();
   const CMP_MAX = 4;
   try { JSON.parse(localStorage.getItem("cf-saved") || "[]").forEach(x => saved.add(x)); } catch (e) {}
@@ -315,7 +315,7 @@
               attr: i => `data-prov="${i}" aria-pressed="${st.prov === String(i)}"`, name: i => `<span>${esc(D.provs[i])}</span>`, full: i => D.provs[i], other: "provinsi lain" },
       ev: { title: "Kebutuhan per jalur", hint: "Klik untuk membuka jalur seleksi itu.", rows: base, key: r => [r.event],
             attr: i => `data-ev="${i}" aria-pressed="${st.event === i}"`, name: i => `<span>${esc(EV_SHORT[D.events[i]] || D.events[i])}</span>`, full: i => D.events[i], other: "jalur lain" },
-      saing: { title: "Persaingan per instansi", hint: D.pelamar ? `Pelamar per kebutuhan di ${EV_SHORT[D.pelamar.seleksi] || D.pelamar.seleksi}, data BKN per ${dWhen(D.pelamar.per)}. Dihitung per instansi, bukan per formasi.` : "Data pelamar belum tersedia.",
+      saing: { title: "Persaingan per instansi", hint: D.pelamar ? `Pelamar per kebutuhan di ${EV_SHORT[D.pelamar.seleksi] || D.pelamar.seleksi}, data BKN per ${dWhen(D.pelamar.per)}. Angka 11 berarti sekitar 11 pelamar berebut 1 kursi. Dihitung per instansi, bukan per formasi.` : "Data pelamar belum tersedia.",
                attr: i => `data-inst="${i}" aria-pressed="${st.inst.has(i)}"`, name: i => `${logo(D.inst[i])}<span>${esc(short(D.inst[i]))}</span>`, full: i => D.inst[i], other: "instansi lain",
                calc: () => { const seen = new Set(); inEv.forEach(r => seen.add(r.inst)); return [...seen].map(i => [i, ratio(i)]).filter(([, v]) => v !== null); },
                fv: v => fmtRatio(v), tip: (i, v) => `${D.inst[i]}: ${fmt(pel(i)[0])} pelamar untuk ${fmt(C.instKb[i])} kebutuhan` },
@@ -330,13 +330,18 @@
       const all = {}; (st.event === -2 ? flat : M.rows).forEach(r => M.key(r).forEach(k => all[k] = (all[k] || 0) + r.jumlah));
       ent = Object.entries(all).map(([i, v]) => [+i, v]).sort((a, b) => b[1] - a[1]);
     }
-    const top = ent.slice(0, M.calc ? 8 : 6), rest = ent.slice(M.calc ? 8 : 6);
     const max = ent.length ? ent[0][1] : 1;
+    const asc = st.bdir === "asc", lim = M.calc ? 8 : 6;
+    if (asc) ent = ent.slice().reverse();
+    const top = st.ball ? ent : ent.slice(0, lim), rest = st.ball ? [] : ent.slice(lim);
+    const lab = M.calc ? ["Paling ketat", "Paling longgar"] : ["Terbanyak", "Tersedikit"];
+    const dirTxt = M.calc ? (asc ? "Makin atas makin longgar" : "Makin atas makin ketat") : (asc ? "Dari kebutuhan paling sedikit" : "Dari kebutuhan paling banyak");
+    const tools = ent.length > 1 ? `<div class="bars-tools"><div class="miniseg sm" role="group" aria-label="Urutan"><button type="button" data-bdir="desc" aria-pressed="${!asc}">${lab[0]}</button><button type="button" data-bdir="asc" aria-pressed="${asc}">${lab[1]}</button></div><span class="bars-dir">${dirTxt}</span><span class="bars-unit">${M.calc ? "pelamar per kursi" : "kebutuhan"}</span></div>` : "";
     const fv = M.fv || fmt, tip = M.tip || ((i, v) => `${M.full(i)}: ${fmt(v)} kebutuhan`);
     let h = top.map(([i, v]) => `<button type="button" class="bar" ${M.attr(i)} title="${esc(tip(i, v))}"><span class="n">${M.name(i)}</span><span class="t"><i style="width:${Math.max(0.6, v / max * 100)}%"></i></span><span class="v">${fv(v)}</span></button>`).join("");
-    if (rest.length && !M.calc) { const rv = rest.reduce((s, [, v]) => s + v, 0); h += `<div class="bar other" title="${rest.length} ${M.other}"><span class="n">${rest.length} ${M.other}</span><span class="t"><i style="width:${Math.min(100, Math.max(0.6, rv / max * 100))}%"></i></span><span class="v">${fmt(rv)}</span></div>`; }
-    if (rest.length && M.calc) h += `<p class="barsnote">${rest.length} ${M.other} dengan persaingan lebih rendah.</p>`;
-    $("#bars").innerHTML = h || `<p class="footnote" style="margin:0">Belum ada data untuk ringkasan ini.</p>`;
+    if (rest.length && !M.calc && !asc) { const rv = rest.reduce((s, [, v]) => s + v, 0); h += `<div class="bar other" title="${rest.length} ${M.other}"><span class="n">${rest.length} ${M.other}</span><span class="t"><i style="width:${Math.min(100, Math.max(0.6, rv / max * 100))}%"></i></span><span class="v">${fmt(rv)}</span></div>`; }
+    if (ent.length > lim) h += `<button type="button" class="bars-more" data-ball>${st.ball ? "Ringkas lagi" : `Tampilkan semua ${ent.length} ${M.other.replace(" lain", "")}`}</button>`;
+    $("#bars").innerHTML = h ? tools + h : `<p class="footnote" style="margin:0">Belum ada data untuk ringkasan ini.</p>`;
   }
 
   // ---------- deadline banner ----------
@@ -976,7 +981,8 @@
       if (ev) { st.event = st.event === +ev.dataset.ev ? -1 : +ev.dataset.ev; st.sel = null; rerender(); return; }
       instToggle(e);
     });
-    $("#barsMode").addEventListener("click", e => { const b = e.target.closest("[data-ov]"); if (b) { st.ov = b.dataset.ov; render(); } });
+    $("#barsMode").addEventListener("click", e => { const b = e.target.closest("[data-ov]"); if (b) { st.ov = b.dataset.ov; st.bdir = "desc"; st.ball = false; render(); } });
+    $("#bars").addEventListener("click", e => { const d = e.target.closest("[data-bdir]"); if (d) { st.bdir = d.dataset.bdir; render(); return; } if (e.target.closest("[data-ball]")) { st.ball = !st.ball; render(); } });
     $("#qdesc").addEventListener("click", e => {
       if (e.target.closest("[data-share]")) share();
       if (e.target.closest("[data-showbars]")) { document.body.classList.toggle("bars-open"); render(); }

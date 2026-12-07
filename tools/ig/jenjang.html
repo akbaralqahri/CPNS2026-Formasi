@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>Story top rank per jenjang (dev only)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="story.css">
+<script src="data_jenjang.js"></script>
+<style>
+  .lvtag { display: inline-block; font-size: 46px; font-weight: 900; color: #1A0D08; background: linear-gradient(96deg, #F7B94A, #F0703F); border-radius: 16px; padding: 4px 20px; margin-right: 14px; vertical-align: 8px; letter-spacing: -0.02em; }
+  .rank { display: grid; gap: 8px; }
+  .rk { display: grid; grid-template-columns: 54px minmax(0, 1fr) 160px; gap: 18px; align-items: center; }
+  .rk .no { width: 54px; height: 54px; border-radius: 16px; background: var(--sunken); display: grid; place-items: center; font-size: 26px; font-weight: 900; color: var(--gold); }
+  .rk:first-child .no { background: linear-gradient(135deg, #F7B94A, #F0703F); color: #1A0D08; }
+  .rk .nm { font-size: 30px; font-weight: 700; line-height: 1.15; min-width: 0; }
+  .rk .t { height: 12px; background: var(--sunken); border-radius: 6px; overflow: hidden; margin-top: 10px; }
+  .rk .t i { display: block; height: 100%; border-radius: 6px; }
+  .rk .v { text-align: right; font-size: 40px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+  .rk .v small { display: block; font-size: 19px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+  .rk.withlogo { grid-template-columns: 54px 58px minmax(0, 1fr) 160px; }
+  .rk .lg { width: 58px; height: 58px; border-radius: 50%; background: #F3F5F4; padding: 6px; }
+  .rk .lg img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .lvrow { display: grid; grid-template-columns: 170px minmax(0, 1fr) 190px; gap: 20px; align-items: center; }
+  .lvrow b { font-size: 36px; font-weight: 900; }
+  .lvrow .t { height: 22px; background: var(--sunken); border-radius: 11px; overflow: hidden; }
+  .lvrow .t i { display: block; height: 100%; border-radius: 11px; background: linear-gradient(90deg, #F7B94A, #F0703F); }
+  .lvrow .v { text-align: right; font-size: 40px; font-weight: 900; letter-spacing: -0.03em; }
+  .lvrow .v small { display: block; font-size: 19px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+</style>
+<body><div id="s"></div>
+<script>
+const J = window.IJ, L = J.levels, n = +(new URLSearchParams(location.search).get("s") || 1), T = L.length + 1;
+const f = x => Math.round(x).toLocaleString("id-ID");
+const hdr = `<div class="top"><img src="../../public/brand.svg" alt=""><div><b>Cari Formasi</b><small>oleh <u>@ali.akbaralqahri</u></small></div><span class="pg">${n}/${T}</span></div>`;
+const foot = src => `<div class="foot"><span>${src}<br>Situs tidak resmi · bukan dari BKN</span><span><b>Cari Formasi</b><br>@ali.akbaralqahri</span></div>`;
+const rank = (items, color, logo) => { const m = items.length ? items[0].v : 1; return `<div class="rank">${items.map((x, i) => `<div class="rk ${logo ? "withlogo" : ""}"><span class="no">${i + 1}</span>${logo ? `<span class="lg">${x.logo ? `<img src="../../public/logo/${x.logo}.webp" alt="">` : ""}</span>` : ""}<div class="nm">${x.s}<div class="t"><i style="width:${Math.max(4, x.v / m * 100)}%;background:${color}"></i></div></div><div class="v">${f(x.v)}<small>kebutuhan</small></div></div>`).join("")}</div>`; };
+let html;
+if (n === 1) {
+  const m = Math.max(...L.map(l => l.kebutuhan));
+  html = `${hdr}
+    <p class="kick">Top rank per jenjang · CASN Nasional 2026</p>
+    <h1>Lulusan mana yang <em>paling dicari?</em></h1>
+    <p class="lead">Kebutuhan yang bisa dilamar per jenjang pendidikan, plus jurusan dan instansi teratas di slide berikutnya.</p>
+    <div class="panel" style="margin-top:56px;display:grid;gap:30px">${L.map(l => `<div class="lvrow"><b>${l.nama}</b><span class="t"><i style="width:${Math.max(4, l.kebutuhan / m * 100)}%"></i></span><span class="v">${f(l.kebutuhan)}<small>${f(l.formasi)} formasi</small></span></div>`).join("")}</div>
+    <p class="note" style="margin-top:24px">Satu formasi bisa menerima beberapa jenjang sekaligus (misalnya D-IV dan S-1), jadi angka antarjenjang tidak dijumlahkan.</p>
+    ${foot("Sumber: SSCASN, data 7 Desember 2026")}`;
+} else {
+  const l = L[n - 2];
+  html = `${hdr}
+    <p class="kick">Top rank jenjang ${l.nama}</p>
+    <h1 style="font-size:84px"><span class="lvtag">${l.nama}</span>bisa lamar <em>${f(l.kebutuhan)} kebutuhan.</em></h1>
+    <p class="lead">${f(l.formasi)} formasi di ${l.instansi} instansi menerima lulusan ${l.nama}.</p>
+    <div class="panel" style="margin-top:36px;padding:30px 38px"><p class="sec-h" style="color:var(--gold)">5 jurusan paling banyak diterima</p><p class="note" style="margin:-6px 0 18px;font-size:21px">Kebutuhan formasi yang menerima jurusan itu. Satu formasi bisa menerima banyak jurusan, jadi angkanya tidak dijumlahkan.</p>
+      ${rank(l.jurusan.map(([s, v]) => ({ s, v })), "linear-gradient(90deg,#F6C453,#FF7A59)")}</div>
+    <div class="panel" style="margin-top:18px;padding:30px 38px"><p class="sec-h" style="color:var(--teal)">5 instansi dengan kebutuhan terbanyak</p>
+      ${rank(l.inst, "#5EEAD4", true)}</div>
+    ${foot("Sumber: SSCASN, data 7 Desember 2026")}`;
+}
+document.getElementById("s").innerHTML = `<div class="s">${html}</div>`;
+</script>
+</body>
+</html>
