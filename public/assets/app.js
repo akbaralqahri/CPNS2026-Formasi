@@ -296,6 +296,13 @@
     const insts = new Set(flat.filter(r => r.event === C.pelEv && pel(r.inst)).map(r => r.inst));
     let sp = 0, sk = 0; insts.forEach(i => { sp += pel(i)[0]; sk += C.instKb[i]; });
     $("#fSaing").textContent = sk ? fmtRatio(sp / sk) : "–";
+    const tg = $("#fSaingT");
+    if (C.pelNas === undefined) C.pelNas = pelNas();
+    if (sk && C.pelNas) {
+      const q = sp / sk / C.pelNas, cls = q > 1.25 ? "ketat" : q < 0.8 ? "longgar" : "sedang";
+      tg.textContent = cls === "ketat" ? "lebih ketat dari rata-rata" : cls === "longgar" ? "lebih longgar dari rata-rata" : "setara rata-rata";
+      tg.className = "fs-tag " + cls; tg.title = `Rata-rata semua instansi: ${fmtRatio(C.pelNas)} pelamar per kursi (data BKN per ${dWhen(D.pelamar.per)})`; tg.hidden = false;
+    } else tg.hidden = true;
     let desc;
     if (st.event === -2) desc = "Formasi yang kamu simpan di perangkat ini.";
     else if (!st.chips.length) desc = "Semua jurusan" + (st.jenjang ? ` · jenjang ${esc($("#jenjang").selectedOptions[0].text)}` : "");
@@ -487,6 +494,7 @@
   // ---------- competition: BKN applicants per instansi / kebutuhan of that instansi ----------
   const pel = i => (D.pelamar && D.pelamar.inst[String(i)]) || null;
   const ratio = i => { const p = pel(i); return p && C.instKb[i] ? p[0] / C.instKb[i] : null; };
+  const pelNas = () => { let p = 0, k = 0; Object.keys((D.pelamar && D.pelamar.inst) || {}).forEach(i => { if (C.instKb[i]) { p += pel(i)[0]; k += C.instKb[i]; } }); return k ? p / k : null; };
   const fmtRatio = v => v === null ? "–" : (v < 10 ? v.toFixed(1).replace(".", ",") : fmt(Math.round(v)));
   const dWhen = s => { const d = new Date(s); return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" }) + " " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }).replace(":", ".") + " WIB"; };
   function saingHTML(r) {
