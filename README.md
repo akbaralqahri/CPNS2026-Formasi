@@ -36,7 +36,7 @@ Lalu buka http://localhost:8790.
 ## Otomatisasi
 
 - `.github/workflows/update-data.yml`: setiap 6 jam menjalankan tes, mengambil data, mengolahnya, lalu meng-commit perubahan.
-- `.github/workflows/deploy-pages.yml`: men-deploy `public/` ke GitHub Pages setiap ada perubahan di `public/` atau setelah data diperbarui.
+- Hosting: Vercel, terhubung ke repo ini dengan Root Directory `public`. Setiap commit ke `main` (termasuk commit data dari bot) otomatis di-deploy ulang.
 
 ## Mengubah warna tema
 

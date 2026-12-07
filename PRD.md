@@ -334,7 +334,7 @@ Halaman: `/` (beranda dan pencarian), `/formasi/[id]` (detail), `/tentang` (sumb
 
 **Frontend (diputuskan saat M1):** situs statis HTML + CSS + JavaScript biasa tanpa framework dan tanpa langkah build, di folder `public/`. Alasannya: preview desain sudah lengkap dalam bentuk ini, sehingga paling cepat dirilis selama pendaftaran berjalan. Pencarian dan filter berjalan di klien, karena 8.060 baris masih ringan (~1,4 MB JSON, ~300 KB setelah kompresi). Pencarian memakai pencocokan kata, belum fuzzy. Framework baru dipertimbangkan bila fitur P1/P2 membutuhkannya.
 
-**Hosting:** GitHub Pages di repo `akbaralqahri/CPNS2026-Formasi`. Workflow `update-data.yml` memperbarui data setiap 6 jam, lalu `deploy-pages.yml` men-deploy folder `public/`.
+**Hosting:** Vercel, terhubung ke repo `akbaralqahri/CPNS2026-Formasi` dengan Root Directory `public`. Workflow `update-data.yml` memperbarui data (jadwal 6 jam) dan meng-commit-nya; Vercel men-deploy ulang otomatis setiap commit. Workflow GitHub Pages (`deploy-pages.yml`) dihapus 7 Des 2026.
 
 **Kenapa statis:** biaya nol, cepat, tahan lonjakan trafik di akhir masa pendaftaran, dan tidak ada server yang perlu dijaga.
 
@@ -383,7 +383,7 @@ Karena pendaftaran sedang berjalan, targetnya dihitung dalam hari, bukan minggu.
 
 1. ~~Batas akhir pendaftaran~~ → Terjawab dari `api/tahapan`: CASN Nasional 2026 dibuka 27 Nov – **21 Des 2026**. Sekolah Rakyat (8–14 Jun 2026) dan Guru Agama Sekolah Rakyat (9–15 Okt 2026) sudah ditutup.
 2. **Nama dan domain situs.** Sementara "Cari Formasi" di `akbaralqahri.github.io/CPNS2026-Formasi`. Domain sendiri bisa ditambahkan nanti.
-3. **Analitik.** Hosting sudah diputuskan (GitHub Pages). Analitik belum dipasang: Plausible, Umami, atau tanpa analitik?
+3. **Analitik.** Hosting sudah diputuskan (Vercel). Analitik belum dipasang: Plausible, Umami, atau tanpa analitik?
 4. ~~Kanal laporan kesalahan data~~ → GitHub Issues di repo proyek (tautan ada di footer dan halaman Tentang).
 5. **Tautan per formasi ke SSCASN.** Situs SSCASN belum terlihat punya URL per formasi, jadi sementara arahkan ke halaman daftar formasi beserta instruksi filternya. Perlu dicek lagi.
 6. **Mengikuti tahap seleksi berikutnya.** Apakah dashboard nanti ikut menampilkan info pengumuman hasil atau jadwal SKD, atau tetap fokus ke formasi?
