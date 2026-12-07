@@ -22,5 +22,6 @@
   "Kementerian Imigrasi dan Pemasyarakatan": {"singkat": "Kemenimipas", "logo": "kemenimipas"},
   "Badan Intelijen Negara": {"singkat": "BIN", "logo": "bin"},
   "Badan Pusat Statistik": {"singkat": "BPS", "logo": "bps"},
-  "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {"singkat": "Kemendukbangga/BKKBN", "logo": "kemendukbangga"}
+  "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {"singkat": "Kemendukbangga/BKKBN", "logo": "kemendukbangga"},
+  "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {"singkat": "Kemdiktisaintek"}
 }

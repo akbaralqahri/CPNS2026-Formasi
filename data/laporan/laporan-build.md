@@ -1,8 +1,8 @@
 # Laporan build data formasi
 
-- Data diambil: 2026-12-07T15:04:03+07:00
-- Data terakhir berubah: 2026-12-07T03:28:52+07:00
-- Total: **23.441 formasi**, **141.009 kebutuhan**, 23 instansi, 3.090 nama pendidikan
+- Data diambil: 2026-12-07T18:04:13+07:00
+- Data terakhir berubah: 2026-12-07T18:04:13+07:00
+- Total: **30.695 formasi**, **151.465 kebutuhan**, 24 instansi, 4.467 nama pendidikan
 - Pelamar (rilis BKN): 297.061 pelamar, 65.389 submit, per 2026-12-01T09:49:00+07:00
 
 ## Per jalur
@@ -10,7 +10,7 @@
 | Jalur | Formasi | Kebutuhan |
 |---|---:|---:|
 | Seleksi CASN Guru Agama Sekolah Rakyat 2026 | 258 | 331 |
-| Seleksi CASN Nasional 2026 | 21.429 | 132.498 |
+| Seleksi CASN Nasional 2026 | 28.683 | 142.954 |
 | Seleksi CASN Sekolah Rakyat 2026 | 1.754 | 8.180 |
 
 ## Jadwal pendaftaran per instansi
@@ -37,6 +37,7 @@
 | Seleksi CASN Nasional 2026 | Kementerian Koperasi | 2026-11-27 s.d. 2026-12-21 | https://kop.go.id/pengumuman-cpns2026 |
 | Seleksi CASN Nasional 2026 | Kementerian Luar Negeri | 2026-11-27 s.d. 2026-12-21 | https://e-casn.kemlu.go.id/ |
 | Seleksi CASN Nasional 2026 | Kementerian Pendidikan Dasar dan Menengah | 2026-11-27 s.d. 2026-12-21 | https://casn.kemendikdasmen.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Pendidikan Tinggi, Sains, dan Teknologi | 2026-11-27 s.d. 2026-12-21 | https://osdm.kemdiktisaintek.go.id/pengadaan |
 | Seleksi CASN Nasional 2026 | Kementerian Pertanian | 2026-11-27 s.d. 2026-12-21 | https://casn.pertanian.go.id/2026/pengumuman/pengumuman-seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-pertanian-republik-indonesia-tahun-anggaran-2026 |
 | Seleksi CASN Nasional 2026 | Kepolisian Negara | 2026-11-27 s.d. 2026-12-21 | https://drive.google.com/drive/folders/1yAzAmppXB4_e5RJSfW8aWE8ih-iSUCFO?usp=sharing |
 | Seleksi CASN Nasional 2026 | Mahkamah Agung RI | 2026-11-27 s.d. 2026-12-21 | https://www.mahkamahagung.go.id/media/15383 |
@@ -47,12 +48,12 @@
 
 | Tingkat lokasi | Baris | Kebutuhan | Porsi |
 |---|---:|---:|---:|
-| kabkota | 10.842 | 15.034 | 10.7% |
-| provinsi | 8.823 | 42.863 | 30.4% |
-| wilayah | 811 | 48.123 | 34.1% |
-| pusat | 2.150 | 9.793 | 6.9% |
-| belum_ditentukan | 419 | 23.852 | 16.9% |
-| belum_dipetakan | 396 | 1.344 | 1.0% |
+| kabkota | 14.275 | 20.104 | 13.3% |
+| provinsi | 12.334 | 47.792 | 31.6% |
+| wilayah | 924 | 48.249 | 31.9% |
+| pusat | 2.295 | 10.060 | 6.6% |
+| belum_ditentukan | 471 | 23.916 | 15.8% |
+| belum_dipetakan | 396 | 1.344 | 0.9% |
 
 ## Per instansi
 
@@ -61,6 +62,7 @@
 | Kementerian Kehutanan | 0 | 20.904 | 47.100 | 841 | 0 | 1.155 |
 | Kementerian Kesehatan | 9.768 | 2.744 | 51 | 42 | 0 | 7 |
 | Kementerian Imigrasi dan Pemasyarakatan | 0 | 0 | 0 | 91 | 10.538 | 0 |
+| Kementerian Pendidikan Tinggi, Sains, dan Teknologi | 5.070 | 4.929 | 126 | 267 | 64 | 0 |
 | Kementerian Sosial | 3.305 | 79 | 0 | 0 | 5.127 | 0 |
 | Badan Pusat Statistik | 0 | 7.205 | 0 | 80 | 0 | 0 |
 | Kementerian Agama | 552 | 5.132 | 0 | 127 | 0 | 29 |
@@ -93,7 +95,7 @@
 ### Lokasi PPPK yang tidak terbaca (0)
 - (tidak ada)
 
-### Unit kerja belum dipetakan (66 unit, 1.0% kebutuhan)
+### Unit kerja belum dipetakan (66 unit, 0.9% kebutuhan)
 
 Tambahkan ke `pipeline/kamus/aturan_lokasi.json` bagian `unit` bila lokasinya sudah dipastikan.
 
@@ -170,13 +172,13 @@ Tambahkan ke `pipeline/kamus/aturan_lokasi.json` bagian `unit` bila lokasinya su
 
 | Aturan | Baris |
 |---|---:|
-| kabkota-eksplisit | 7.948 |
-| nama-provinsi | 3.709 |
-| nama-kabkota | 3.362 |
-| kamus-unit | 2.639 |
-| pusat | 2.106 |
+| kabkota-eksplisit | 7.970 |
+| kamus-unit | 6.574 |
+| nama-provinsi | 5.353 |
+| nama-kabkota | 4.818 |
+| pusat | 2.251 |
 | pppk-kabkota | 1.971 |
-| belum | 419 |
+| belum | 471 |
 | unit-tak-dikenal | 396 |
 | kppg-ii | 320 |
 | wilayah | 306 |
