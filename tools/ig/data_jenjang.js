@@ -27,20 +27,6 @@ window.IJ = {
      1062
     ]
    ],
-   "jabatan": [
-    [
-     "Polisi Kehutanan Pemula",
-     21000
-    ],
-    [
-     "Manggala Agni Pemula",
-     3825
-    ],
-    [
-     "Pengaman Pemasyarakatan Pemula",
-     2680
-    ]
-   ],
    "inst": [
     {
      "s": "Kemenhut",
@@ -77,7 +63,7 @@ window.IJ = {
    "jurusan": [
     [
      "Pertanian",
-     20648
+     20649
     ],
     [
      "Geografi",
@@ -92,22 +78,8 @@ window.IJ = {
      20135
     ],
     [
-     "Pengelolaan Hasil Hutan",
+     "Budi Daya Tanaman Hutan",
      20133
-    ]
-   ],
-   "jabatan": [
-    [
-     "Polisi Kehutanan Terampil",
-     18000
-    ],
-    [
-     "Pengolah Data Dan Informasi",
-     1997
-    ],
-    [
-     "Manggala Agni Terampil",
-     1640
     ]
    ],
    "inst": [
@@ -146,7 +118,7 @@ window.IJ = {
    "jurusan": [
     [
      "Pertanian",
-     29565
+     29612
     ],
     [
      "Peternakan",
@@ -162,21 +134,7 @@ window.IJ = {
     ],
     [
      "Biologi",
-     21199
-    ]
-   ],
-   "jabatan": [
-    [
-     "Polisi Kehutanan Ahli Pertama",
-     21000
-    ],
-    [
-     "Statistisi Ahli Pertama",
-     7043
-    ],
-    [
-     "Penelaah Teknis Kebijakan",
-     2090
+     21637
     ]
    ],
    "inst": [
@@ -214,38 +172,24 @@ window.IJ = {
    "instansi": 21,
    "jurusan": [
     [
+     "Hukum",
+     31186
+    ],
+    [
      "Ilmu Komunikasi",
-     30230
+     30250
     ],
     [
      "Pertanian",
-     29634
-    ],
-    [
-     "Hukum",
-     28760
-    ],
-    [
-     "Ilmu Hukum",
-     28742
+     29839
     ],
     [
      "Sosiologi",
-     23792
-    ]
-   ],
-   "jabatan": [
-    [
-     "Polisi Kehutanan Ahli Pertama",
-     21000
+     23918
     ],
     [
-     "Statistisi Ahli Pertama",
-     7083
-    ],
-    [
-     "Penelaah Teknis Kebijakan",
-     4140
+     "Biologi",
+     23337
     ]
    ],
    "inst": [
@@ -284,7 +228,7 @@ window.IJ = {
    "jurusan": [
     [
      "Ilmu Komputer",
-     607
+     615
     ],
     [
      "Sistem Informasi",
@@ -299,22 +243,8 @@ window.IJ = {
      489
     ],
     [
-     "Akuntansi",
-     402
-    ]
-   ],
-   "jabatan": [
-    [
-     "Dosen Asisten Ahli",
-     11208
-    ],
-    [
-     "Medik Veteriner Ahli Pertama",
-     500
-    ],
-    [
-     "Widyaiswara Ahli Pertama",
-     159
+     "Ilmu Hukum",
+     472
     ]
    ],
    "inst": [
@@ -345,5 +275,248 @@ window.IJ = {
     }
    ]
   }
- ]
+ ],
+ "semua": {
+  "kebutuhan": 142954,
+  "formasi": 28683,
+  "instansi": 23,
+  "inst": [
+   {
+    "s": "Kemenhut",
+    "logo": "kemenhut",
+    "v": 70000,
+    "f": 3782,
+    "pct": 48.966800509254725
+   },
+   {
+    "s": "Kemenkes",
+    "logo": "kemenkes",
+    "v": 12612,
+    "f": 9922,
+    "pct": 8.82241840032458
+   },
+   {
+    "s": "Kemenimipas",
+    "logo": "kemenimipas",
+    "v": 10629,
+    "f": 206,
+    "pct": 7.43525889446955
+   },
+   {
+    "s": "Kemdiktisaintek",
+    "logo": "kemdiktisaintek",
+    "v": 10456,
+    "f": 7254,
+    "pct": 7.3142409446395344
+   },
+   {
+    "s": "BPS",
+    "logo": "bps",
+    "v": 7285,
+    "f": 135,
+    "pct": 5.096044881570296
+   },
+   {
+    "s": "Kemenag",
+    "logo": "kemenag",
+    "v": 5840,
+    "f": 2319,
+    "pct": 4.085230213914966
+   },
+   {
+    "s": "Mahkamah Agung",
+    "logo": "ma",
+    "v": 4430,
+    "f": 22,
+    "pct": 3.0988989465142636
+   },
+   {
+    "s": "Kemendikdasmen",
+    "logo": "kemendikdasmen",
+    "v": 3187,
+    "f": 1229,
+    "pct": 2.2293884746142116
+   },
+   {
+    "s": "Kementan",
+    "logo": "kementan",
+    "v": 2364,
+    "f": 1013,
+    "pct": 1.6536788057696883
+   },
+   {
+    "s": "KKP",
+    "logo": "kkp",
+    "v": 2132,
+    "f": 606,
+    "pct": 1.4913888383675866
+   }
+  ],
+  "jurusan": [
+   {
+    "s": "Pertanian",
+    "v": 50723,
+    "f": 2271
+   },
+   {
+    "s": "Geografi",
+    "v": 43526,
+    "f": 1956
+   },
+   {
+    "s": "Kehutanan",
+    "v": 42467,
+    "f": 2059
+   },
+   {
+    "s": "Pengelolaan Hutan",
+    "v": 42372,
+    "f": 1984
+   },
+   {
+    "s": "Hukum",
+    "v": 32664,
+    "f": 2123
+   },
+   {
+    "s": "Ilmu Komunikasi",
+    "v": 31326,
+    "f": 1296
+   },
+   {
+    "s": "SMK Kehutanan",
+    "v": 26621,
+    "f": 1317
+   },
+   {
+    "s": "Sosiologi",
+    "v": 24697,
+    "f": 1009
+   },
+   {
+    "s": "Biologi",
+    "v": 24604,
+    "f": 1632
+   },
+   {
+    "s": "Budidaya Hutan",
+    "v": 23634,
+    "f": 1099
+   }
+  ],
+  "jurusan_nonhut": [
+   {
+    "s": "Manajemen",
+    "v": 15356
+   },
+   {
+    "s": "Ekonomi",
+    "v": 13867
+   },
+   {
+    "s": "Hukum",
+    "v": 10973
+   },
+   {
+    "s": "Ilmu Komunikasi",
+    "v": 10058
+   },
+   {
+    "s": "Statistika",
+    "v": 8990
+   }
+  ],
+  "jabatan": [
+   {
+    "s": "Polisi Kehutanan Pemula",
+    "v": 21000,
+    "inst": [
+     "Kemenhut"
+    ],
+    "lain": 0
+   },
+   {
+    "s": "Polisi Kehutanan Ahli Pertama",
+    "v": 21000,
+    "inst": [
+     "Kemenhut"
+    ],
+    "lain": 0
+   },
+   {
+    "s": "Polisi Kehutanan Terampil",
+    "v": 18000,
+    "inst": [
+     "Kemenhut"
+    ],
+    "lain": 0
+   },
+   {
+    "s": "Dosen Asisten Ahli",
+    "v": 11765,
+    "inst": [
+     "Kemdiktisaintek",
+     "Kemenag"
+    ],
+    "lain": 3
+   },
+   {
+    "s": "Statistisi Ahli Pertama",
+    "v": 7083,
+    "inst": [
+     "BPS",
+     "KKP"
+    ],
+    "lain": 8
+   }
+  ],
+  "jabatan_nonhut": [
+   {
+    "s": "Dosen Asisten Ahli",
+    "v": 11765,
+    "inst": [
+     "Kemdiktisaintek",
+     "Kemenag"
+    ],
+    "lain": 3
+   },
+   {
+    "s": "Statistisi Ahli Pertama",
+    "v": 7083,
+    "inst": [
+     "BPS",
+     "KKP"
+    ],
+    "lain": 8
+   },
+   {
+    "s": "Dokter Ahli Pertama – Dokter (Umum)",
+    "v": 4352,
+    "inst": [
+     "Kemenkes",
+     "Kemdiktisaintek"
+    ],
+    "lain": 2
+   },
+   {
+    "s": "Dokter Gigi Ahli Pertama – Dokter Gigi (Umum)",
+    "v": 4165,
+    "inst": [
+     "Kemenkes",
+     "Kemdiktisaintek"
+    ],
+    "lain": 1
+   },
+   {
+    "s": "Penelaah Teknis Kebijakan",
+    "v": 4155,
+    "inst": [
+     "BGN",
+     "Kemenkeu"
+    ],
+    "lain": 9
+   }
+  ],
+  "polhut": 60000
+ }
 };

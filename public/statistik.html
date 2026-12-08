@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id" data-style="space">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="@ali.akbaralqahri">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statistik · Cari Formasi CASN 2026</title>
+<meta name="description" content="Statistik CASN Nasional 2026: persaingan pelamar per kursi tiap instansi, instansi dengan kebutuhan terbanyak, jurusan dan jabatan paling banyak dibuka, dan peringkat per jenjang pendidikan.">
+<link rel="canonical" href="https://akbaralqahri.github.io/CPNS2026-Formasi/statistik.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Statistik CASN 2026 · Cari Formasi">
+<meta property="og:description" content="Persaingan per instansi, jurusan dan jabatan paling banyak dibuka, dan peringkat per jenjang. Diperbarui otomatis dari SSCASN dan rilis BKN.">
+<meta property="og:url" content="https://akbaralqahri.github.io/CPNS2026-Formasi/statistik.html">
+<meta property="og:image" content="https://akbaralqahri.github.io/CPNS2026-Formasi/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://akbaralqahri.github.io/CPNS2026-Formasi/og.png">
+<meta name="theme-color" content="#120B0A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBF6F2" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+/* Apply the saved light/dark choice before first paint (theme is always Sunset Signal). */
+(function () {
+  var r = document.documentElement, m = null;
+  window.__cfHostTheme = r.getAttribute("data-theme");
+  try { m = localStorage.getItem("cf-theme"); } catch (e) {}
+  if (m === "light" || m === "dark") r.setAttribute("data-theme", m);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/statistik.css">
+<script src="assets/statistik.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a href="./" aria-label="Cari Formasi, kembali ke pencarian"><img class="mark" src="brand.svg" alt="" width="34" height="34"></a><span class="bn"><a class="home" href="./"><b>Cari Formasi <i class="badge">CASN 2026</i></b></a><small class="by">oleh <a href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener">@ali.akbaralqahri</a></small></span></div>
+    <div class="hmeta"><a class="savedbtn" href="./">← Cari formasi</a></div>
+  </div>
+</header>
+
+<main class="st">
+  <section class="hero st-hero">
+    <div class="wrap">
+      <div class="eyebrow" id="sUpd">Memuat data…</div>
+      <h1>Statistik <span class="hl">CASN Nasional 2026</span></h1>
+      <p class="lede">Persaingan tiap instansi, dan jurusan, jabatan, serta jenjang yang paling banyak dibuka. Klik salah satu baris untuk melihat formasinya.</p>
+      <div class="st-figs" id="sFigs" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <nav class="st-nav" aria-label="Bagian halaman">
+    <div class="wrap">
+      <a href="#persaingan">Persaingan</a><a href="#instansi">Instansi</a><a href="#jurusan">Jurusan</a><a href="#jabatan">Jabatan</a><a href="#jenjang">Per jenjang</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <section class="sx" id="persaingan" aria-labelledby="hPers">
+      <div class="sx-h"><h2 id="hPers">Persaingan per instansi</h2><p id="pPers"></p></div>
+      <div class="sx-g">
+        <div class="panel"><div class="ph"><h3>Rata-rata pelamar per kursi</h3></div><div id="cTrend"></div><p class="fn" id="fTrend"></p></div>
+        <div class="panel"><div class="ph"><h3>Peringkat instansi</h3>
+          <div class="miniseg" id="segPers" role="group" aria-label="Urutan persaingan"><button type="button" data-v="ketat" aria-pressed="true">Paling ketat</button><button type="button" data-v="longgar" aria-pressed="false">Paling longgar</button></div></div>
+          <ol class="rk" id="lPers"></ol><button type="button" class="more" id="mPers" hidden></button>
+          <p class="fn">Pelamar per kursi = jumlah pelamar instansi dibagi total kebutuhannya. BKN tidak merilis pelamar per formasi, jadi persaingan tiap formasi bisa lebih ketat atau lebih longgar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sx" id="instansi" aria-labelledby="hInst">
+      <div class="sx-h"><h2 id="hInst">Instansi dengan kebutuhan terbanyak</h2><p id="pInst"></p></div>
+      <div class="panel"><ol class="rk two" id="lInst"></ol><button type="button" class="more" id="mInst" hidden></button></div>
+    </section>
+
+    <section class="sx" id="jurusan" aria-labelledby="hJur">
+      <div class="sx-h"><h2 id="hJur">Jurusan paling banyak diterima</h2><p>Kebutuhan formasi yang menerima jurusan itu, dari semua jenjang. Satu formasi bisa menerima banyak jurusan, jadi angkanya tidak bisa dijumlahkan.</p></div>
+      <div class="panel"><div class="ph"><h3 id="tJur">Semua instansi</h3><div class="miniseg" id="segJur" role="group" aria-label="Cakupan instansi"></div></div>
+        <ol class="rk two" id="lJur"></ol><button type="button" class="more" id="mJur" hidden></button><p class="fn" id="fJur"></p></div>
+    </section>
+
+    <section class="sx" id="jabatan" aria-labelledby="hJab">
+      <div class="sx-h"><h2 id="hJab">Jabatan dengan kebutuhan terbanyak</h2><p>Tiap formasi punya satu jabatan, jadi angka di sini bisa dijumlahkan.</p></div>
+      <div class="panel"><div class="ph"><h3 id="tJab">Semua instansi</h3><div class="miniseg" id="segJab" role="group" aria-label="Cakupan instansi"></div></div>
+        <ol class="rk two" id="lJab"></ol><button type="button" class="more" id="mJab" hidden></button></div>
+    </section>
+
+    <section class="sx" id="jenjang" aria-labelledby="hJen">
+      <div class="sx-h"><h2 id="hJen">Peringkat per jenjang pendidikan</h2><p>Satu formasi bisa menerima beberapa jenjang sekaligus (misalnya D-IV dan S-1), jadi angka antarjenjang tidak dijumlahkan.</p></div>
+      <div class="panel lv-sum"><ol class="lvs" id="lLv"></ol></div>
+      <div class="ph lv-pick"><div class="miniseg" id="segLv" role="group" aria-label="Pilih jenjang"></div><p id="pLv"></p></div>
+      <div class="sx-g">
+        <div class="panel"><div class="ph"><h3>Jurusan paling banyak diterima</h3></div><ol class="rk" id="lLvJ"></ol></div>
+        <div class="panel"><div class="ph"><h3>Instansi dengan kebutuhan terbanyak</h3></div><ol class="rk" id="lLvI"></ol></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span id="sSrc">Sumber: daftar formasi publik di <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">sscasn.bkn.go.id</a> dan rilis jumlah pelamar BKN. Situs ini tidak berafiliasi dengan BKN.</span>
+    <nav class="flinks" aria-label="Tautan bawah"><a href="./">Cari formasi</a><a href="tentang.html">Tentang &amp; cara kerja</a><a href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener">Kontak (Instagram)</a></nav>
+    <p class="copy">© 2026 Cari Formasi · Dibuat oleh <a href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener"><b>@ali.akbaralqahri</b></a></p>
+  </div>
+</footer>
+</body>
+</html>

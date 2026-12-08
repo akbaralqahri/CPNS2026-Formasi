@@ -11,6 +11,7 @@ SSCASN (1 GET)  ──►  fetch.py  ──►  data/raw/latest.json.gz
                         │
                         ├─► public/data/formasi.json   data untuk situs
                         ├─► public/data/meta.json      waktu pembaruan dan ringkasan
+                        ├─► public/data/statistik.json peringkat untuk halaman Statistik dan story IG (statistik.py)
                         ├─► data/laporan/laporan-build.md   yang perlu dicek manual
                         └─► preview/data.json          (dengan --preview)
 ```

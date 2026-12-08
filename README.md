@@ -10,7 +10,7 @@ Data diambil dari daftar formasi publik [SSCASN](https://sscasn.bkn.go.id/daftar
 
 | Folder | Isi |
 |---|---|
-| `public/` | Situs yang di-deploy: `index.html`, `tentang.html`, `assets/`, `logo/`, `data/` |
+| `public/` | Situs yang di-deploy: `index.html`, `statistik.html`, `tentang.html`, `assets/`, `logo/`, `data/` |
 | `pipeline/` | Pengambil dan pengolah data (Python 3.12, tanpa dependensi). Lihat [pipeline/README.md](pipeline/README.md) |
 | `data/` | Data mentah terbaru dan laporan build |
 | `tools/` | `gen_palettes.py` (warna tema) dan `shots.html` (bingkai HP untuk screenshot) |

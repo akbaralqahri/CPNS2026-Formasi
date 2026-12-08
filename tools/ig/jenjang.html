@@ -9,7 +9,7 @@
 <script src="data_jenjang.js"></script>
 <style>
   .lvtag { display: inline-block; font-size: 46px; font-weight: 900; color: #1A0D08; background: linear-gradient(96deg, #F7B94A, #F0703F); border-radius: 16px; padding: 4px 20px; margin-right: 14px; vertical-align: 8px; letter-spacing: -0.02em; }
-  .rank { display: grid; gap: 8px; }
+  .rank { display: grid; gap: 6px; }
   .rk { display: grid; grid-template-columns: 54px minmax(0, 1fr) 160px; gap: 18px; align-items: center; }
   .rk .no { width: 54px; height: 54px; border-radius: 16px; background: var(--sunken); display: grid; place-items: center; font-size: 26px; font-weight: 900; color: var(--gold); }
   .rk:first-child .no { background: linear-gradient(135deg, #F7B94A, #F0703F); color: #1A0D08; }
@@ -21,6 +21,17 @@
   .rk.withlogo { grid-template-columns: 54px 58px minmax(0, 1fr) 160px; }
   .rk .lg { width: 58px; height: 58px; border-radius: 50%; background: var(--plate); border: 2px solid var(--line); padding: 6px; }
   .rk .lg img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .rk .sub { display: block; font-size: 20px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .rank.tight { gap: 14px; }
+  .rank.tight .rk .nm { font-size: 28px; }
+  .rank.tight .rk .t { margin-top: 6px; height: 10px; }
+  .rank.tight .rk .v { font-size: 36px; }
+  .rank.compact { gap: 4px; }
+  .rank.compact .rk .nm { font-size: 27px; line-height: 1.1; }
+  .rank.compact .rk .sub { font-size: 18px; margin-top: 1px; }
+  .rank.compact .rk .t { margin-top: 6px; height: 10px; }
+  .rank.compact .rk .v { font-size: 34px; }
+  .rank.compact .rk .no { width: 48px; height: 48px; font-size: 23px; }
   .lvrow { display: grid; grid-template-columns: 170px minmax(0, 1fr) 190px; gap: 20px; align-items: center; }
   .lvrow b { font-size: 36px; font-weight: 900; }
   .lvrow .t { height: 22px; background: var(--sunken); border-radius: 11px; overflow: hidden; }
@@ -31,11 +42,12 @@
 <body><div id="s"></div>
 <script>if (/[?&]dark/.test(location.search)) document.documentElement.classList.add("dark");</script>
 <script>
-const J = window.IJ, L = J.levels, n = +(new URLSearchParams(location.search).get("s") || 1), T = L.length + 1;
+const J = window.IJ, L = J.levels, n = +(new URLSearchParams(location.search).get("s") || 1), T = L.length + 4;
+const TGL = "8 Desember 2026";
 const f = x => Math.round(x).toLocaleString("id-ID");
 const hdr = `<div class="top"><img src="../../public/brand.svg" alt=""><div><b>Cari Formasi</b><small>oleh <u>@ali.akbaralqahri</u></small></div><span class="pg">${n}/${T}</span></div>`;
 const foot = src => `<div class="foot"><span>${src}<br>Situs tidak resmi · bukan dari BKN</span><span><b>Cari Formasi</b><br>@ali.akbaralqahri</span></div>`;
-const rank = (items, color, logo) => { const m = items.length ? items[0].v : 1; return `<div class="rank">${items.map((x, i) => `<div class="rk ${logo ? "withlogo" : ""}"><span class="no">${i + 1}</span>${logo ? `<span class="lg">${x.logo ? `<img src="../../public/logo/${x.logo}.webp" alt="">` : ""}</span>` : ""}<div class="nm">${x.s}<div class="t"><i style="width:${Math.max(4, x.v / m * 100)}%;background:${color}"></i></div></div><div class="v">${f(x.v)}<small>kebutuhan</small></div></div>`).join("")}</div>`; };
+const rank = (items, color, logo) => { const m = items.length ? items[0].v : 1; return `<div class="rank">${items.map((x, i) => `<div class="rk ${logo ? "withlogo" : ""}"><span class="no">${i + 1}</span>${logo ? `<span class="lg">${x.logo ? `<img src="../../public/logo/${x.logo}.webp" alt="">` : ""}</span>` : ""}<div class="nm">${x.s}${x.sub ? `<span class="sub">${x.sub}</span>` : ""}<div class="t"><i style="width:${Math.max(4, x.v / m * 100)}%;background:${color}"></i></div></div><div class="v">${f(x.v)}<small>kebutuhan</small></div></div>`).join("")}</div>`; };
 let html;
 if (n === 1) {
   const m = Math.max(...L.map(l => l.kebutuhan));
@@ -45,18 +57,51 @@ if (n === 1) {
     <p class="lead">Kebutuhan yang bisa dilamar per jenjang pendidikan, plus jurusan dan instansi teratas di slide berikutnya.</p>
     <div class="panel" style="margin-top:56px;display:grid;gap:30px">${L.map(l => `<div class="lvrow"><b>${l.nama}</b><span class="t"><i style="width:${Math.max(4, l.kebutuhan / m * 100)}%"></i></span><span class="v">${f(l.kebutuhan)}<small>${f(l.formasi)} formasi</small></span></div>`).join("")}</div>
     <p class="note" style="margin-top:24px">Satu formasi bisa menerima beberapa jenjang sekaligus (misalnya D-IV dan S-1), jadi angka antarjenjang tidak dijumlahkan.</p>
-    ${foot("Sumber: SSCASN, data 7 Desember 2026")}`;
+    ${foot(`Sumber: SSCASN, data ${TGL}`)}`;
+} else if (n === 2) {
+  const A = J.semua, top = A.inst[0], m = top.v;
+  html = `${hdr}
+    <p class="kick">Top rank instansi · semua jenjang</p>
+    <h1 style="font-size:84px">${top.s} pegang <em>${Math.round(top.pct)}% kursi</em> CPNS 2026.</h1>
+    <p class="lead" style="max-width:none">${f(A.kebutuhan)} kebutuhan di ${A.instansi} instansi, dari SMA/SMK sampai S-3. Ini 10 instansi dengan kebutuhan terbanyak.</p>
+    <div class="panel" style="margin-top:34px;padding:30px 38px"><div class="rank tight">${A.inst.map((x, i) => `<div class="rk withlogo"><span class="no">${i + 1}</span><span class="lg">${x.logo ? `<img src="../../public/logo/${x.logo}.webp" alt="">` : ""}</span><div class="nm">${x.s}<span class="sub">${f(x.f)} formasi · ${x.pct < 1 ? "<1" : f(x.pct)}% dari semua kursi</span><div class="t"><i style="width:${Math.max(3, x.v / m * 100)}%;background:var(--bar-teal)"></i></div></div><div class="v">${f(x.v)}<small>kebutuhan</small></div></div>`).join("")}</div></div>
+    ${foot(`Sumber: SSCASN, data ${TGL}`)}`;
+} else if (n === 3) {
+  const A = J.semua, J1 = A.jurusan.slice(0, 5), top = J1[0];
+  html = `${hdr}
+    <p class="kick">Top rank jurusan · semua jenjang</p>
+    <h1 style="font-size:84px"><em>${top.s}</em> paling banyak diterima.</h1>
+    <p class="lead" style="max-width:none;font-size:29px">Kebutuhan formasi yang menerima jurusan itu. Satu formasi bisa menerima banyak jurusan, jadi angkanya tidak dijumlahkan.</p>
+    <div class="panel" style="margin-top:24px;padding:26px 38px"><p class="sec-h" style="color:var(--gold)">Semua instansi</p><p class="note" style="margin:-8px 0 16px;font-size:21px">Kemenhut menerima banyak jurusan sekaligus untuk ${f(J.semua.inst[0].v)} kebutuhannya, jadi jurusan seperti ${J1[1].s} ikut terangkat.</p>
+      ${rank(J1.map(x => ({ s: x.s, v: x.v })), "var(--bar-warm)")}</div>
+    <div class="panel" style="margin-top:16px;padding:28px 38px"><p class="sec-h" style="color:var(--teal)">Di luar Kemenhut</p>
+      ${rank(A.jurusan_nonhut, "var(--bar-teal)")}</div>
+    ${foot(`Sumber: SSCASN, data ${TGL}`)}`;
+} else if (n === 4) {
+  const A = J.semua;
+  const jn = s => s.replace(/ – (Dokter Gigi|Dokter) \(Umum\)$/, " (umum)");
+  const sub = x => x.inst.join(", ") + (x.lain ? ` +${x.lain} instansi` : "");
+  const row = x => ({ s: jn(x.s), v: x.v, sub: sub(x) });
+  html = `${hdr}
+    <p class="kick">Top rank jabatan · semua jenjang</p>
+    <h1 style="font-size:84px">Polisi Kehutanan buka <em>${f(A.polhut)} kursi.</em></h1>
+    <p class="lead" style="max-width:none;font-size:29px">Jabatan dengan kebutuhan terbanyak. Tiap formasi punya satu jabatan, jadi angka di sini bisa dijumlahkan.</p>
+    <div class="panel" style="margin-top:24px;padding:26px 38px"><p class="sec-h" style="color:var(--gold)">Semua instansi</p>
+      ${rank(A.jabatan.map(row), "var(--bar-warm)").replace('class="rank"', 'class="rank compact"')}</div>
+    <div class="panel" style="margin-top:16px;padding:26px 38px"><p class="sec-h" style="color:var(--teal)">Di luar Kemenhut</p>
+      ${rank(A.jabatan_nonhut.map(row), "var(--bar-teal)").replace('class="rank"', 'class="rank compact"')}</div>
+    ${foot(`Sumber: SSCASN, data ${TGL}`)}`;
 } else {
-  const l = L[n - 2];
+  const l = L[n - 5];
   html = `${hdr}
     <p class="kick">Top rank jenjang ${l.nama}</p>
     <h1 style="font-size:84px"><span class="lvtag">${l.nama}</span>bisa lamar <em>${f(l.kebutuhan)} kebutuhan.</em></h1>
     <p class="lead">${f(l.formasi)} formasi di ${l.instansi} instansi menerima lulusan ${l.nama}.</p>
-    <div class="panel" style="margin-top:36px;padding:30px 38px"><p class="sec-h" style="color:var(--gold)">5 jurusan paling banyak diterima</p><p class="note" style="margin:-6px 0 18px;font-size:21px">Kebutuhan formasi yang menerima jurusan itu. Satu formasi bisa menerima banyak jurusan, jadi angkanya tidak dijumlahkan.</p>
+    <div class="panel" style="margin-top:26px;padding:28px 38px"><p class="sec-h" style="color:var(--gold)">5 jurusan paling banyak diterima</p><p class="note" style="margin:-6px 0 18px;font-size:21px">Kebutuhan formasi yang menerima jurusan itu. Satu formasi bisa menerima banyak jurusan, jadi angkanya tidak dijumlahkan.</p>
       ${rank(l.jurusan.map(([s, v]) => ({ s, v })), "var(--bar-warm)")}</div>
-    <div class="panel" style="margin-top:18px;padding:30px 38px"><p class="sec-h" style="color:var(--teal)">5 instansi dengan kebutuhan terbanyak</p>
+    <div class="panel" style="margin-top:16px;padding:28px 38px"><p class="sec-h" style="color:var(--teal)">5 instansi dengan kebutuhan terbanyak</p>
       ${rank(l.inst, "var(--bar-teal)", true)}</div>
-    ${foot("Sumber: SSCASN, data 7 Desember 2026")}`;
+    ${foot(`Sumber: SSCASN, data ${TGL}`)}`;
 }
 document.getElementById("s").innerHTML = `<div class="s">${html}</div>`;
 </script>

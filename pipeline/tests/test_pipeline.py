@@ -11,6 +11,7 @@ from jurusan import Mapel, jenjang_of, nice_jabatan, split_pendidikan  # noqa: E
 from lokasi import Locator  # noqa: E402
 import pelamar  # noqa: E402
 import perubahan  # noqa: E402
+import statistik  # noqa: E402
 
 LOC = Locator()
 
@@ -225,3 +226,39 @@ class TestPerubahan(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestStatistik(unittest.TestCase):
+    COLS = ["event", "inst", "jab", "jumlah", "pset"]
+
+    def F(self):
+        pn = ["S-1 ILMU PERTANIAN", "S-1 PERTANIAN", "S-1 MANAJEMEN", "D-III KEHUTANAN", "SLTA SEDERAJAT"]
+        return {"updated": "x", "cols": self.COLS, "events": ["Seleksi CASN Nasional 2026", "Sekolah Rakyat"],
+                "inst": ["Kementerian A", "Badan B"], "jab": ["Polhut", "Analis"], "pnames": pn,
+                "psets": [[0, 1, 2], [3, 4], [2]], "instansi_info": {"Kementerian A": {"singkat": "KemA", "logo": "kema"}},
+                "rows": [[0, 0, 0, 10, 0], [0, 0, 0, 5, 1], [0, 1, 1, 3, 2], [1, 1, 1, 99, 2]]}
+
+    def test_ranks_and_scope(self):
+        S = statistik.compute(self.F(), [])
+        self.assertEqual((S["formasi"], S["kebutuhan"]), (3, 18))  # the other track is left out
+        self.assertEqual([(x["s"], x["v"], x["slug"]) for x in S["instansi"]], [("KemA", 15, "kema"), ("Badan B", 3, "1")])
+        self.assertEqual(S["dominan"]["n"], "Kementerian A")
+        self.assertEqual([(x["s"], x["v"]) for x in S["jabatan"]["semua"]], [("Polhut", 15), ("Analis", 3)])
+        self.assertEqual([(x["s"], x["v"]) for x in S["jabatan"]["tanpa_dominan"]], [("Analis", 3)])
+        # "Ilmu Pertanian" and "Pertanian" merge; a formasi counts once per jurusan; the generic SLTA entry is left out
+        jur = {x["q"]: x["v"] for x in S["jurusan"]["semua"]}
+        self.assertEqual(jur, {"pertanian": 10, "manajemen": 13, "kehutanan": 5})
+        self.assertEqual({x["q"]: x["v"] for x in S["jurusan"]["tanpa_dominan"]}, {"manajemen": 3})
+        lv = {l["nama"]: l for l in S["jenjang"]}
+        self.assertEqual((lv["S-1"]["kebutuhan"], lv["D-III"]["kebutuhan"], lv["SMA/SMK"]["kebutuhan"]), (13, 5, 5))
+        self.assertIsNone(lv["SMA/SMK"]["jurusan"][0]["q"])  # "semua jurusan" is not a search term
+        self.assertIsNone(S["persaingan"])
+
+    def test_competition_per_release(self):
+        ev = "Seleksi CASN Nasional 2026"
+        rilis = [{"per": "2", "seleksi": ev, "total_pelamar": 90, "total_submit": 9, "instansi": {"Kementerian A": [60, 6], "Badan B": [30, 3]}},
+                 {"per": "1", "seleksi": ev, "total_pelamar": 30, "total_submit": 3, "instansi": {"Kementerian A": [30, 3]}}]
+        P = statistik.compute(self.F(), rilis)["persaingan"]
+        self.assertEqual([(x["s"], x["v"], x["vo"]) for x in P["rows"]], [("Badan B", 10, None), ("KemA", 4, 2)])
+        self.assertEqual((P["rata"], P["rata_lama"]), (5, 2))
+        self.assertEqual([r["per"] for r in P["riwayat"]], ["1", "2"])

@@ -3,6 +3,7 @@
 Outputs:
     public/data/formasi.json   all formasi, compact (lookup tables + one array per row)
     public/data/meta.json      update time, totals, location coverage
+    public/data/statistik.json summary ranks for the Statistik page and the stories
     data/laporan/laporan-build.md   what still needs manual mapping
 
 Usage:
@@ -28,6 +29,7 @@ from jadwal import parse_rekrutmen  # noqa: E402
 from lokasi import LEVELS, Locator  # noqa: E402
 import pelamar as pelamar_mod  # noqa: E402
 import perubahan as perubahan_mod  # noqa: E402
+import statistik as statistik_mod  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "latest.json.gz"
@@ -270,6 +272,9 @@ def main() -> int:
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     (OUT / "formasi.json").write_text(json.dumps(formasi, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    stat = statistik_mod.compute(formasi, pelamar_mod.load())
+    if stat:
+        (OUT / "statistik.json").write_text(json.dumps(stat, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     REPORT.write_text(report, encoding="utf-8")
     if args.preview:
         shutil.copyfile(OUT / "formasi.json", PREVIEW)
