@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>Story persaingan (dev only)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="story.css">
+<script src="data_saing.js"></script>
+<style>
+  .chg { font-size: 22px; color: var(--muted); font-weight: 600; }
+  .chg b { color: var(--coral); font-weight: 800; }
+  .row .v.k { color: var(--coral); }
+  .row .v.l { color: var(--good); }
+  .shift { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+  .shift div { text-align: center; }
+  .shift b { display: block; font-size: 104px; font-weight: 900; letter-spacing: -0.05em; line-height: 0.95; }
+  .shift span { font-size: 24px; color: var(--muted); }
+  .shift .ar { font-size: 64px; color: var(--muted); font-weight: 900; }
+  .full { display: grid; gap: 7px; }
+  .fr { display: grid; grid-template-columns: 40px 300px minmax(0, 1fr) 96px; gap: 14px; align-items: center; font-size: 25px; }
+  .fr .no { color: var(--muted); font-weight: 700; text-align: right; }
+  .fr .nm { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fr .t { height: 20px; background: var(--sunken); border-radius: 0 6px 6px 0; overflow: hidden; }
+  .fr .t i { display: block; height: 100%; border-radius: 0 6px 6px 0; }
+  .fr .v { text-align: right; font-weight: 900; font-size: 28px; letter-spacing: -0.02em; }
+  .fr.avg { border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line); padding: 6px 0; margin: 4px 0; color: var(--gold); }
+  .fr.avg .nm { font-weight: 800; }
+  .tagnew { font-size: 18px; font-weight: 800; color: var(--surface); background: var(--teal); border-radius: 8px; padding: 2px 8px; margin-left: 8px; vertical-align: 4px; }
+</style>
+<body><div id="s"></div>
+<script>if (/[?&]dark/.test(location.search)) document.documentElement.classList.add("dark");</script>
+<script>
+const I = window.IS, n = +(new URLSearchParams(location.search).get("s") || 1), T = 5;
+const f = x => Math.round(x).toLocaleString("id-ID");
+const r1 = x => x.toFixed(1).replace(".", ",");
+const logo = k => `<span class="lg">${k ? `<img src="../../public/logo/${k}.webp" alt="">` : ""}</span>`;
+const hdr = `<div class="top"><img src="../../public/brand.svg" alt=""><div><b>Cari Formasi</b><small>oleh <u>@ali.akbaralqahri</u></small></div><span class="pg">${n}/${T}</span></div>`;
+const foot = src => `<div class="foot"><span>${src}<br>Situs tidak resmi · bukan dari BKN</span><span><b>Cari Formasi</b><br>@ali.akbaralqahri</span></div>`;
+const isNew = x => x.vo === null;
+const rows = (list, color, cls) => { const m = Math.max(...list.map(x => x.v)); return `<div class="rows" style="gap:22px">${list.map(x => `<div class="row">${logo(x.logo)}<div class="nm">${x.s}${isNew(x) ? `<span class="tagnew">BARU</span>` : ""}<small>${f(x.p)} pelamar · ${f(x.k)} kursi</small><div class="t"><i style="width:${Math.max(3, x.v / m * 100)}%;background:${color}"></i></div><span class="chg">${isNew(x) ? "baru dibuka 7 Des" : `4 Des: ${r1(x.vo)} → sekarang <b>${r1(x.v)}</b>`}</span></div><div class="v ${cls}">${r1(x.v)}<small>per kursi</small></div></div>`).join("")}</div>`; };
+const src = `Pelamar: BKN, ${I.per}. Kursi: SSCASN`;
+const R = I.rows, sorted = [...R].sort((a, b) => a.v - b.v);
+let html;
+if (n === 1) {
+  html = `${hdr}
+    <p class="kick">Update persaingan CPNS 2026</p>
+    <h1>Persaingan <em>makin ketat.</em></h1>
+    <p class="lead">Dalam 4 hari, rata-rata pelamar per kursi naik dari ${r1(I.rata_lama)} jadi ${r1(I.rata)}.</p>
+    <div class="panel shift" style="margin-top:36px;padding:30px 44px">
+      <div><b style="color:var(--muted)">${r1(I.rata_lama)}</b><span>per kursi · ${I.per_lama}</span></div>
+      <span class="ar">→</span>
+      <div><b style="color:var(--coral)">${r1(I.rata)}</b><span>per kursi · ${I.per.split(",")[0].replace(" 2026", "")}</span></div>
+    </div>
+    <div class="grid" style="margin-top:22px">
+      <div class="panel stat"><b>${f(I.pelamar)}</b><span>pelamar memilih formasi (+${f((I.pelamar / I.pelamar_lama - 1) * 100)}%)</span></div>
+      <div class="panel stat"><b style="color:var(--good)">${f(I.submit)}</b><span>sudah submit (${f(I.submit / I.pelamar * 100)}%)</span></div>
+    </div>
+    <div class="panel" style="margin-top:22px;padding:30px 40px"><p class="sec-h" style="color:var(--teal);margin-bottom:18px">Pelamar paling banyak bertambah</p>
+      <div class="rows">${[...R].filter(x => !isNew(x)).sort((a, b) => (b.p - b.vo * b.k) - (a.p - a.vo * a.k)).slice(0, 3).map(x => `<div class="row">${logo(x.logo)}<div class="nm">${x.s}<small>${f(x.vo * x.k)} → ${f(x.p)} pelamar</small></div><div class="v" style="color:var(--teal)">+${f((x.p - x.vo * x.k) / 1000)}rb</div></div>`).join("")}</div></div>
+    <p class="note" style="margin-top:16px;font-size:22px">Dihitung dari ${f(I.kebutuhan)} kursi di ${I.instansi} instansi yang datanya dirilis BKN. Pelamar per kursi = pelamar dibagi kebutuhan instansi.</p>
+    ${foot(src)}`;
+} else if (n === 2) {
+  html = `${hdr}
+    <p class="kick" style="color:var(--coral)">Paling ketat</p>
+    <h1 style="font-size:84px">${R[0].s}: <em>${f(R[0].v)} orang</em> rebutan 1 kursi.</h1>
+    <div class="panel" style="margin-top:44px;padding:34px 40px">${rows(R.slice(0, 6), "var(--bar-hot)", "k")}</div>
+    ${foot(src)}`;
+} else if (n === 3) {
+  const l = sorted.slice(0, 5);
+  html = `${hdr}
+    <p class="kick" style="color:var(--good)">Paling longgar</p>
+    <h1 style="font-size:84px">Masih ada instansi di bawah <em>3 pelamar per kursi.</em></h1>
+    <div class="panel" style="margin-top:44px;padding:34px 40px">${rows(l, "var(--bar-good)", "l")}</div>
+    <p class="note" style="margin-top:20px">${l.filter(isNew).map(x => `${x.s} baru masuk 7 Des, jadi pelamarnya masih sedikit.`).join(" ")} Angka ini per instansi; persaingan tiap formasi bisa beda.</p>
+    ${foot(src)}`;
+} else if (n === 4) {
+  const m = R[0].v, avgAt = R.findIndex(x => x.v < I.rata);
+  const line = (x, i) => `<div class="fr"><span class="no">${i + 1}</span><span class="nm">${x.s}</span><span class="t"><i style="width:${Math.max(1.5, x.v / m * 100)}%;background:${x.v >= I.rata ? "var(--bar-hot)" : "var(--bar-good)"}"></i></span><span class="v">${r1(x.v)}</span></div>`;
+  html = `${hdr}
+    <p class="kick" style="margin-top:50px">Peringkat lengkap</p>
+    <h1 style="font-size:72px">Pelamar per kursi di <em>${I.instansi} instansi.</em></h1>
+    <div class="panel" style="margin-top:34px;padding:28px 34px"><div class="full">
+      ${R.slice(0, avgAt).map(line).join("")}
+      <div class="fr avg"><span></span><span class="nm">Rata-rata</span><span class="t" style="background:none"></span><span class="v">${r1(I.rata)}</span></div>
+      ${R.slice(avgAt).map((x, i) => line(x, i + avgAt)).join("")}
+    </div></div>
+    ${foot(src)}`;
+}
+document.getElementById("s").innerHTML = `<div class="s">${html}</div>`;
+</script>
+</body>
+</html>

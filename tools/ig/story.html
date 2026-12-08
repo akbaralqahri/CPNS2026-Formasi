@@ -8,6 +8,7 @@
 <script src="data.js"></script>
 <link rel="stylesheet" href="story.css">
 <body><div id="s"></div>
+<script>if (/[?&]dark/.test(location.search)) document.documentElement.classList.add("dark");</script>
 <script>
 const I = window.IG, n = +(new URLSearchParams(location.search).get("s") || 1), T = 5;
 const f = x => Math.round(x).toLocaleString("id-ID");
@@ -43,15 +44,15 @@ const S = {
     <p class="kick" style="margin-top:50px">Peta persaingan</p>
     <h1 style="font-size:80px">Instansi paling <em>ketat</em> dan paling longgar.</h1>
     <div class="panel" style="margin-top:40px;padding:32px 40px"><p class="sec-h" style="color:var(--coral)">Paling ketat</p>
-      ${bars(I.ketat.slice(0, 4), "linear-gradient(90deg,#FF7A59,#EE8A9C)", x => x.v, x => `${f(x.p)} pelamar · ${f(x.k)} kebutuhan`)}</div>
+      ${bars(I.ketat.slice(0, 4), "var(--bar-hot)", x => x.v, x => `${f(x.p)} pelamar · ${f(x.k)} kebutuhan`)}</div>
     <div class="panel" style="margin-top:20px;padding:32px 40px"><p class="sec-h" style="color:var(--good)">Paling longgar</p>
-      ${bars(I.longgar.slice(0, 4), "#63D08F", x => x.v, x => `${f(x.p)} pelamar · ${f(x.k)} kebutuhan`)}</div>
+      ${bars(I.longgar.slice(0, 4), "var(--bar-good)", x => x.v, x => `${f(x.p)} pelamar · ${f(x.k)} kebutuhan`)}</div>
     ${foot(`Dihitung per instansi, bukan per formasi. Sumber: BKN (${I.pelamar_per}) dan SSCASN`)}`,
   4: `${hdr}
     <p class="kick">Yang baru di SSCASN</p>
     <h1><em>${I.baru.nama}</em> buka ${f(I.baru.formasi)} formasi.</h1>
     <div class="panel" style="margin-top:50px;display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center">
-      <span class="lg" style="width:120px;height:120px;border-radius:50%;background:#F3F5F4;padding:10px;display:block"><img src="../../public/logo/${I.baru.logo}.webp" alt="" style="width:100%;height:100%;object-fit:contain"></span>
+      <span class="lg" style="width:120px;height:120px;border-radius:50%;background:var(--plate);border:2px solid var(--line);padding:10px;display:block"><img src="../../public/logo/${I.baru.logo}.webp" alt="" style="width:100%;height:100%;object-fit:contain"></span>
       <div><div style="font-size:30px;font-weight:700;line-height:1.25">${I.baru.full}</div><div class="lab">${f(I.baru.kebutuhan)} kebutuhan · masuk 7 Desember 2026</div></div></div>
     <div class="panel" style="margin-top:22px"><p class="sec-h" style="color:var(--gold)">Jabatan terbanyak</p>
       <div class="rows">${I.baru.jab.map(([j, v]) => `<div class="row" style="grid-template-columns:minmax(0,1fr) 150px"><div class="nm">${j}</div><div class="v">${f(v)}<small>kebutuhan</small></div></div>`).join("")}</div></div>
@@ -68,7 +69,7 @@ const S = {
       <div><span>4</span>Simpan dan bandingkan sebelum mendaftar</div>
     </div>
     <div><span class="cta"><img src="../../public/brand.svg" alt="" style="width:56px;height:56px">Buka Cari Formasi</span></div>
-    <img src="../../public/og.png" alt="" style="margin-top:40px;width:84%;border-radius:28px;border:2px solid var(--line)">
+    <img src="${document.documentElement.classList.contains("dark") ? "../../public/og.png" : "og-light.png"}" alt="" style="margin-top:30px;width:70%;border-radius:28px;border:2px solid var(--line);box-shadow:var(--panel-shadow)">
     <p class="note" style="margin-top:26px;font-size:26px">Tautan ada di bio <b style="color:var(--gold)">@ali.akbaralqahri</b>. Gratis, tanpa akun.</p>
     ${foot("Data diperbarui otomatis dari SSCASN")}`,
 };

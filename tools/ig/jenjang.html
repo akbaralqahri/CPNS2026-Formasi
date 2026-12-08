@@ -19,7 +19,7 @@
   .rk .v { text-align: right; font-size: 40px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
   .rk .v small { display: block; font-size: 19px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
   .rk.withlogo { grid-template-columns: 54px 58px minmax(0, 1fr) 160px; }
-  .rk .lg { width: 58px; height: 58px; border-radius: 50%; background: #F3F5F4; padding: 6px; }
+  .rk .lg { width: 58px; height: 58px; border-radius: 50%; background: var(--plate); border: 2px solid var(--line); padding: 6px; }
   .rk .lg img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .lvrow { display: grid; grid-template-columns: 170px minmax(0, 1fr) 190px; gap: 20px; align-items: center; }
   .lvrow b { font-size: 36px; font-weight: 900; }
@@ -29,6 +29,7 @@
   .lvrow .v small { display: block; font-size: 19px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
 </style>
 <body><div id="s"></div>
+<script>if (/[?&]dark/.test(location.search)) document.documentElement.classList.add("dark");</script>
 <script>
 const J = window.IJ, L = J.levels, n = +(new URLSearchParams(location.search).get("s") || 1), T = L.length + 1;
 const f = x => Math.round(x).toLocaleString("id-ID");
@@ -52,9 +53,9 @@ if (n === 1) {
     <h1 style="font-size:84px"><span class="lvtag">${l.nama}</span>bisa lamar <em>${f(l.kebutuhan)} kebutuhan.</em></h1>
     <p class="lead">${f(l.formasi)} formasi di ${l.instansi} instansi menerima lulusan ${l.nama}.</p>
     <div class="panel" style="margin-top:36px;padding:30px 38px"><p class="sec-h" style="color:var(--gold)">5 jurusan paling banyak diterima</p><p class="note" style="margin:-6px 0 18px;font-size:21px">Kebutuhan formasi yang menerima jurusan itu. Satu formasi bisa menerima banyak jurusan, jadi angkanya tidak dijumlahkan.</p>
-      ${rank(l.jurusan.map(([s, v]) => ({ s, v })), "linear-gradient(90deg,#F6C453,#FF7A59)")}</div>
+      ${rank(l.jurusan.map(([s, v]) => ({ s, v })), "var(--bar-warm)")}</div>
     <div class="panel" style="margin-top:18px;padding:30px 38px"><p class="sec-h" style="color:var(--teal)">5 instansi dengan kebutuhan terbanyak</p>
-      ${rank(l.inst, "#5EEAD4", true)}</div>
+      ${rank(l.inst, "var(--bar-teal)", true)}</div>
     ${foot("Sumber: SSCASN, data 7 Desember 2026")}`;
 }
 document.getElementById("s").innerHTML = `<div class="s">${html}</div>`;
