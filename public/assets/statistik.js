@@ -138,6 +138,7 @@
       list($("#lJab"), $("#mJab"), items, {
         max: items[0].v, unit: "kebutuhan",
         sub: x => esc(x.inst.join(", ")) + (x.lain ? ` +${x.lain} instansi lain` : ""),
+        link: x => href({ jabatan: x.s }),
       });
     };
     seg($("#segJab"), [["semua", "Semua instansi"], ["tanpa_dominan", `Tanpa ${D ? D.s : "instansi terbesar"}`]], "semua", draw);

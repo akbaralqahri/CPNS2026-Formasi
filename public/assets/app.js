@@ -83,7 +83,7 @@
   const mqWide = matchMedia("(min-width: 1080px)");
 
   let D, R = [], C = {}, byId = new Map();
-  const st = { chips: [{ type: "text", v: "AKUNTANSI" }], example: true, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", jenisJabatan: "", dok: "", dis: false, belum: true, tutup: false, sort: "kb", ov: "inst", bdir: "desc", ball: false, shown: PAGE, sel: null, pendAll: false };
+  const st = { chips: [{ type: "text", v: "AKUNTANSI" }], example: true, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", jab: "", jenisJabatan: "", dok: "", dis: false, belum: true, tutup: false, sort: "kb", ov: "inst", bdir: "desc", ball: false, shown: PAGE, sel: null, pendAll: false };
   const saved = new Set(), cmp = new Set();
   const CMP_MAX = 4;
   try { JSON.parse(localStorage.getItem("cf-saved") || "[]").forEach(x => saved.add(x)); } catch (e) {}
@@ -156,6 +156,10 @@
     $("#peng").insertAdjacentHTML("beforeend", D.peng.map((p, i) => `<option value="${i}">${esc(p)}</option>`).join(""));
     $("#jf").insertAdjacentHTML("beforeend", D.jf.map((p, i) => `<option value="${i}">${esc(p.charAt(0) + p.slice(1).toLowerCase())}</option>`).join(""));
     $("#jenisJabatan").disabled = !D.jenis_jabatan?.length;
+    // jabatan names A-Z, with how many kebutuhan each has
+    const jk = new Array(D.jab.length).fill(0); R.forEach(r => jk[r.jab] += r.jumlah);
+    $("#jab").insertAdjacentHTML("beforeend", D.jab.map((n, i) => [niceJab(n), i]).filter(x => jk[x[1]]).sort((a, b) => a[0].localeCompare(b[0], "id"))
+      .map(([n, i]) => `<option value="${i}">${esc(n)} · ${fmt(jk[i])}</option>`).join(""));
     // special documents: classify each mandatory requirement once, then tag every row with a bitmask
     const reqBits = D.reqs.map(t => DOKS.reduce((m, d, b) => d.re && d.re.test(t) ? m | (1 << b) : m, 0));
     const dc = DOKS.map(() => [0, new Set()]);
@@ -229,6 +233,7 @@
       if (!st.belum && r.lvl === 4) continue;
       if (st.peng !== "" && r.peng !== +st.peng) continue;
       if (st.jf !== "" && r.jf !== +st.jf) continue;
+      if (st.jab !== "" && r.jab !== +st.jab) continue;
       if (!dokOk(r)) continue;
       if (st.jenisJabatan && D.jenis_jabatan[r.jenis_jabatan] !== st.jenisJabatan) continue;
       const g = locGroup(r); if (g === null) continue;
@@ -259,7 +264,7 @@
     const groups = [[], [], []]; rows.forEach(r => groups[r._g].push(r)); groups.forEach(g => g.sort(sorter));
     const flat = groups.flat();
     renderOverview(flat, inEv, base);
-    const selects = ["prov", "kab", "peng", "jf", "dok", "jenisJabatan"];
+    const selects = ["prov", "kab", "peng", "jf", "jab", "dok", "jenisJabatan"];
     selects.forEach(k => $("#" + k).classList.toggle("set", st[k] !== ""));
     const nAct = selects.filter(k => st[k] !== "").length + st.dis + !st.belum + st.tutup;
     $("#factive").textContent = nAct ? `${nAct} aktif` : "";
@@ -333,6 +338,7 @@
     else if (!st.chips.length) desc = "Semua jurusan" + (st.jenjang ? ` · jenjang ${esc($("#jenjang").selectedOptions[0].text)}` : "");
     else desc = "Untuk " + st.chips.map(c => `<b>${esc(c.type === "name" ? D.pnames[c.v] : "“" + c.v.toLowerCase() + "”")}</b>`).join(", ")
       + (st.jenjang ? ` · ${esc($("#jenjang").selectedOptions[0].text)}` : "") + (st.usia ? ` · usia ${st.usia}` : "") + (st.prov !== "" ? ` · ${esc(D.provs[+st.prov])}` : "");
+    if (st.jab !== "" && st.event !== -2) desc += ` · jabatan <b>${esc(niceJab(D.jab[+st.jab]))}</b>`;
     $("#qdesc").innerHTML = (st.example ? `<span class="ex">Contoh</span>` : "") + `<span class="qd">${desc}</span>`
       + (st.event === -2 ? "" : `<button type="button" class="sharebtn" data-share>${ico("share")}Bagikan pencarian</button>`)
       + (st.inst.size === 1 ? `<button type="button" class="sharebtn" data-instprof="${[...st.inst][0]}">${ico("info")}Profil ${esc(short(D.inst[[...st.inst][0]]))}</button>` : "")
@@ -400,7 +406,7 @@
   const instSlug = i => info(D.inst[i]).logo || String(i);
   function readUrl() {
     const p = new URLSearchParams(location.search);
-    const keys = ["jurusan", "jenjang", "usia", "jalur", "prov", "kab", "instansi", "pengadaan", "formasi", "dokumen", "jenis_jabatan", "disabilitas", "tanpalokasi", "tutup", "urut"];
+    const keys = ["jurusan", "jenjang", "usia", "jalur", "prov", "kab", "instansi", "pengadaan", "formasi", "jabatan", "dokumen", "jenis_jabatan", "disabilitas", "tanpalokasi", "tutup", "urut"];
     if (!keys.some(k => p.has(k))) return false;
     st.example = false;
     st.chips = [];
@@ -417,6 +423,7 @@
     (p.get("instansi") || "").split(",").filter(Boolean).forEach(s => { const i = D.inst.findIndex((n, k) => instSlug(k) === s); if (i >= 0) st.inst.add(i); });
     if (p.get("pengadaan")) { const i = D.peng.indexOf(p.get("pengadaan")); if (i >= 0) st.peng = String(i); }
     if (p.get("formasi")) { const i = D.jf.indexOf(p.get("formasi").toUpperCase()); if (i >= 0) st.jf = String(i); }
+    if (p.get("jabatan")) { const v = p.get("jabatan").toUpperCase(); const i = D.jab.findIndex(n => n.toUpperCase() === v); if (i >= 0) st.jab = String(i); }
     if (p.get("dokumen") && (p.get("dokumen") === "tanpa" || DOKS.some(d => d.k === p.get("dokumen")))) st.dok = p.get("dokumen");
     const jenisJabatan = p.get("jenis_jabatan");
     if (D.jenis_jabatan?.length && ["fungsional", "pelaksana"].includes(jenisJabatan)) st.jenisJabatan = jenisJabatan;
@@ -427,7 +434,7 @@
     return true;
   }
   function buildQuery() {
-    if (st.example && st.event === -1 && st.prov === "" && !st.inst.size && !st.jenjang && !st.usia && st.peng === "" && st.jf === "" && !st.dok && !st.jenisJabatan && !st.dis && st.belum && !st.tutup && st.sort === "kb") return "";
+    if (st.example && st.event === -1 && st.prov === "" && !st.inst.size && !st.jenjang && !st.usia && st.peng === "" && st.jf === "" && st.jab === "" && !st.dok && !st.jenisJabatan && !st.dis && st.belum && !st.tutup && st.sort === "kb") return "";
     const p = new URLSearchParams();
     if (st.chips.length) p.set("jurusan", st.chips.map(c => c.type === "name" ? D.pnames[c.v] : "~" + c.v.toLowerCase()).join("|"));
     if (st.jenjang) p.set("jenjang", st.jenjang);
@@ -438,6 +445,7 @@
     if (st.inst.size) p.set("instansi", [...st.inst].map(instSlug).join(","));
     if (st.peng !== "") p.set("pengadaan", D.peng[+st.peng]);
     if (st.jf !== "") p.set("formasi", D.jf[+st.jf].toLowerCase());
+    if (st.jab !== "") p.set("jabatan", D.jab[+st.jab]);
     if (st.dok) p.set("dokumen", st.dok);
     if (st.jenisJabatan) p.set("jenis_jabatan", st.jenisJabatan);
     if (st.dis) p.set("disabilitas", "1");
@@ -457,6 +465,7 @@
     $("#prov").value = st.prov;
     $("#peng").value = st.peng;
     $("#jf").value = st.jf;
+    $("#jab").value = st.jab;
     $("#dok").value = st.dok;
     $("#jenisJabatan").value = st.jenisJabatan;
     $("#sort").value = st.sort;
@@ -1051,13 +1060,14 @@
     $("#kab").addEventListener("change", e => { st.kab = e.target.value; st.sel = null; rerender(); });
     $("#peng").addEventListener("change", e => { st.peng = e.target.value; rerender(); });
     $("#jf").addEventListener("change", e => { st.jf = e.target.value; rerender(); });
+    $("#jab").addEventListener("change", e => { st.jab = e.target.value; st.sel = null; rerender(); });
     $("#dok").addEventListener("change", e => { st.dok = e.target.value; st.sel = null; rerender(); });
     $("#jenisJabatan").addEventListener("change", e => { st.jenisJabatan = e.target.value; rerender(); });
     $("#fDis").addEventListener("change", e => { st.dis = e.target.checked; rerender(); });
     $("#fBelum").addEventListener("change", e => { st.belum = e.target.checked; rerender(); });
     $("#sort").addEventListener("change", e => { st.sort = e.target.value; render(); });
     $("#reset").addEventListener("click", () => {
-      Object.assign(st, { prov: "", kab: "", peng: "", jf: "", dok: "", jenisJabatan: "", dis: false, belum: true, tutup: false, sel: null });
+      Object.assign(st, { prov: "", kab: "", peng: "", jf: "", jab: "", dok: "", jenisJabatan: "", dis: false, belum: true, tutup: false, sel: null });
       st.inst.clear(); syncControls(); rerender();
     });
     $("#results").addEventListener("click", e => {
