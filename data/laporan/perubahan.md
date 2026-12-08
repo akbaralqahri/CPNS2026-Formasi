@@ -2,6 +2,12 @@
 
 Dibuat otomatis oleh `pipeline/perubahan.py` setiap kali data SSCASN berubah. Terbaru di atas.
 
+## 2026-12-09 01:20 WIB
+
+- Total: 30.695 → **30.695 formasi**, 151.465 → **151.465 kebutuhan**, 24 → 24 instansi
+- Formasi baru: 0, formasi hilang: 0
+- Isi formasi yang diubah: usia max (78)
+
 ## 2026-12-07 18:04 WIB
 
 - Total: 23.441 → **30.695 formasi**, 141.009 → **151.465 kebutuhan**, 23 → 24 instansi
