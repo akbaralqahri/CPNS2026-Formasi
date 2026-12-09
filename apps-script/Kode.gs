@@ -2,12 +2,12 @@
  * Cari Formasi · penerima data dukungan (Google Apps Script, ditempel di Google Sheet).
  *
  * - POST  : halaman dukung.html mengirim satu dukungan -> ditambahkan sebagai baris baru.
- * - GET   : ?aksi=dinding -> daftar pendukung yang SUDAH DITERIMA, nama disamarkan.
+ * - GET   : ?aksi=dinding -> daftar pendukung (kecuali yang ditolak), nama disamarkan.
  *
- * Kolom "Status" kamu isi sendiri setelah mencocokkan mutasi QRIS:
- *   belum dicek  -> bawaan, tidak tampil di situs
- *   diterima     -> tampil di dinding (jika pendukung mengizinkan)
- *   ditolak      -> tidak tampil (mis. tidak ada pembayaran yang cocok)
+ * Dukungan langsung tampil di dinding (jika pendukung mengizinkan). Kolom "Status" untuk catatanmu:
+ *   belum dicek  -> bawaan, tetap tampil
+ *   diterima     -> sudah dicocokkan dengan mutasi QRIS, tetap tampil
+ *   ditolak      -> disembunyikan dari dinding (mis. tidak ada pembayaran yang cocok, pesan tidak pantas)
  *
  * Cara pasang: lihat apps-script/README.md.
  */
@@ -17,7 +17,7 @@ var HEADERS = ["Waktu", "Kode", "Nama", "Pesan", "Nominal", "Kode unik", "Total 
 var COL = { waktu: 1, kode: 2, nama: 3, pesan: 4, nominal: 5, unik: 6, total: 7, tampil: 8, status: 9 };
 var MAKS_PER_MENIT = 20;      // batas kiriman global per menit (penahan spam)
 var CACHE_DINDING = 300;      // detik; dihapus otomatis saat sheet diedit
-var CACHE_KEY = "dinding-v2";
+var CACHE_KEY = "dinding-v3";
 
 /** Jalankan SEKALI dari editor: membuat sheet, judul kolom, dan pilihan Status. */
 function setup() {
@@ -65,6 +65,7 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+  cache.removeAll([CACHE_KEY, "dinding-v2", "dinding"]); // dukungan baru langsung terlihat di dinding
   return json({ ok: true, kode: kode });
 }
 
@@ -76,8 +77,8 @@ function doGet(e) {
   var c = cache.get(CACHE_KEY);
   if (c) return ContentService.createTextOutput(c).setMimeType(ContentService.MimeType.JSON);
 
-  var diterima = barisData().filter(function (r) { return statusDari(r) === "diterima"; });
-  var daftar = diterima
+  var tampil = barisData().filter(function (r) { return statusDari(r) !== "ditolak"; });
+  var daftar = tampil
     .filter(function (r) { var t = norm(r[COL.tampil - 1]); return t === "ya" || t === "true" || t === "y"; })
     .sort(function (a, b) { return (waktuMs(b[0]) || 0) - (waktuMs(a[0]) || 0); })
     .slice(0, 120)
@@ -85,14 +86,14 @@ function doGet(e) {
       var ms = waktuMs(r[0]);
       return { nama: samarkan(String(r[COL.nama - 1])), pesan: sensor(String(r[COL.pesan - 1])), waktu: ms ? new Date(ms).toISOString() : null };
     });
-  var out = JSON.stringify({ ok: true, jumlah: diterima.length, daftar: daftar, diperbarui: new Date().toISOString() });
+  var out = JSON.stringify({ ok: true, jumlah: tampil.length, daftar: daftar, diperbarui: new Date().toISOString() });
   cache.put(CACHE_KEY, out, CACHE_DINDING);
   return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
 }
 
 /** Simple trigger: setiap kali kamu mengedit Sheet, dinding di situs langsung ikut diperbarui. */
 function onEdit() {
-  CacheService.getScriptCache().removeAll([CACHE_KEY, "dinding"]);
+  CacheService.getScriptCache().removeAll([CACHE_KEY, "dinding-v2", "dinding"]);
 }
 
 /* ---------- membaca Sheet ---------- */

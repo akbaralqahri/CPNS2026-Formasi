@@ -83,7 +83,7 @@
   const mqWide = matchMedia("(min-width: 1080px)");
 
   let D, R = [], C = {}, byId = new Map();
-  const st = { chips: [{ type: "text", v: "AKUNTANSI" }], example: true, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", jab: "", jenisJabatan: "", dok: "", dis: false, belum: true, tutup: false, sort: "kb", ov: "inst", bdir: "desc", ball: false, shown: PAGE, sel: null, pendAll: false };
+  const st = { chips: [], example: false, jenjang: "", usia: null, event: -1, prov: "", kab: "", inst: new Set(), peng: "", jf: "", jab: "", jenisJabatan: "", dok: "", dis: false, belum: true, tutup: false, sort: "kb", ov: "inst", bdir: "desc", ball: false, shown: PAGE, sel: null, pendAll: false };
   const saved = new Set(), cmp = new Set();
   const CMP_MAX = 4;
   try { JSON.parse(localStorage.getItem("cf-saved") || "[]").forEach(x => saved.add(x)); } catch (e) {}

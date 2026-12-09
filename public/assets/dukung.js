@@ -1,5 +1,5 @@
 /* Halaman Dukung: nominal -> nama & pesan -> QRIS dinamis -> catat ke Google Sheet.
- * Dinding terima kasih diambil dari Apps Script (?aksi=dinding), hanya yang sudah diterima. */
+ * Dinding terima kasih diambil dari Apps Script (?aksi=dinding): semua dukungan kecuali yang ditolak. */
 (function () {
   "use strict";
 
@@ -137,7 +137,7 @@
       btn.disabled = false; btn.textContent = "Saya sudah bayar";
       $("#s3Title").textContent = "Terima kasih" + (nama ? ", " + nama.split(" ")[0] : "") + "!";
       $("#s3Text").innerHTML = ok
-        ? (data.tampil === "ya" ? "Pesanmu akan muncul di dinding terima kasih setelah pembayarannya dicocokkan, biasanya dalam 1×24 jam." : "Dukunganmu sudah dicatat. Sesuai pilihanmu, namamu tidak ditampilkan di dinding.")
+        ? (data.tampil === "ya" ? "Pesanmu sudah muncul di dinding terima kasih di halaman ini." : "Dukunganmu sudah dicatat. Sesuai pilihanmu, namamu tidak ditampilkan di dinding.")
         : "Pembayaranmu tetap masuk, tetapi pesannya gagal tercatat. Kirim kode di bawah lewat DM Instagram <a href=\"https://www.instagram.com/ali.akbaralqahri/\" target=\"_blank\" rel=\"noopener\">@ali.akbaralqahri</a> supaya bisa dicatat manual.";
       $("#s3Kode").textContent = st.kode + " · " + rp(st.amt + st.unik);
       step(3);
@@ -148,7 +148,7 @@
     btn.disabled = true; btn.textContent = "Mencatat…";
     fetch(ENDPOINT, { method: "POST", body: new URLSearchParams(data) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { done(!!(j && j.ok)); })
+      .then(function (j) { done(!!(j && j.ok)); if (j && j.ok) muatDinding(); })
       .catch(function () { done(false); });
   });
 
@@ -194,12 +194,12 @@
   }
   $("#emptyGo").addEventListener("click", function () { setTimeout(function () { inp.focus(); }, 300); });
   window.CFDukung = { wall: wall };
-  if (!ENDPOINT) {
-    wallMsg("Dinding terima kasih segera hadir.");
-  } else {
-    fetch(ENDPOINT + "?aksi=dinding")
+  function muatDinding() {
+    if (!ENDPOINT) { wallMsg("Dinding terima kasih segera hadir."); return; }
+    fetch(ENDPOINT + "?aksi=dinding&t=" + Date.now())
       .then(function (r) { return r.json(); })
       .then(function (j) { if (!j || !j.ok) throw new Error("gagal"); wall(j); })
       .catch(function () { wallMsg("Dinding terima kasih sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti."); });
   }
+  muatDinding();
 })();
