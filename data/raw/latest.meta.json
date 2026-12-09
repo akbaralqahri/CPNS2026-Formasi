@@ -1,8 +1,8 @@
 {
- "diambil": "2026-12-09T01:20:15+07:00",
- "sha256": "0bddee0688dde5ac183d8ee971b67420dcca255fa1e902ce179270e478551f41",
+ "diambil": "2026-12-09T18:17:03+07:00",
+ "sha256": "f73a5b64ac3046c0db2e6bad624d26f646cf1a842f1044bd7db2d0e199e02628",
  "baris": 30695,
  "kebutuhan": 151465,
- "berubah_terakhir": "2026-12-09T01:20:15+07:00",
+ "berubah_terakhir": "2026-12-09T18:17:03+07:00",
  "sumber": "https://api-rekrutmen.bkn.go.id/portal/api/event + https://api-rekrutmen.bkn.go.id/portal/api/spf/{event_id}"
 }
