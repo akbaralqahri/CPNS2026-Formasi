@@ -43,8 +43,9 @@
     <div class="wrap dk-grid">
       <div class="dk-intro">
         <div class="eyebrow">Dukung Cari Formasi</div>
-        <h1>Situs ini gratis. <span class="hl">Kalau membantumu,</span> dukung pembuatnya.</h1>
-        <p class="lede">Cari Formasi dibuat dan dirawat sendiri: memperbarui data SSCASN, memasukkan rilis pelamar BKN, dan menambah fitur. Dukunganmu sukarela dan tidak membuka fitur apa pun. Semua tetap gratis untuk semua orang.</p>
+        <h1>Gratis, cukup <span class="hl">bayar dengan doa.</span></h1>
+        <p class="lede">Cari Formasi dibuat dan dirawat sendiri, tanpa iklan: memperbarui data SSCASN, memasukkan rilis pelamar BKN, dan menambah fitur. Kalau situs ini membantumu, doakan pembuatnya sehat dan situs ini terus terawat sampai seleksi selesai.</p>
+        <p class="dk-rezeki"><b>Ada rezeki lebih?</b> Kamu juga bisa ikut mendukung lewat QRIS dengan nominal bebas. Sifatnya sukarela dan tidak membuka fitur apa pun.</p>
         <ul class="dk-how">
           <li><b>1</b><span>Pilih nominal</span></li>
           <li><b>2</b><span>Tulis nama &amp; pesan</span></li>
@@ -69,14 +70,20 @@
 
   <section class="wrap dk-wall" id="dinding" aria-labelledby="wallTitle">
     <div class="dk-wh">
-      <div>
-        <h2 id="wallTitle">Dinding terima kasih</h2>
-        <p id="wallSub">Memuat…</p>
-      </div>
+      <h2 id="wallTitle">Dinding terima kasih</h2>
+      <span class="dk-cnt" id="wallCnt" hidden></span>
+      <p>Pesan dari mereka yang sudah mendukung. Nama ditampilkan tersamar.</p>
     </div>
-    <div class="dk-notes" id="notes"></div>
-    <p class="dk-also" id="also" hidden></p>
-    <p class="dk-fine">Nama disamarkan dan pesan tampil setelah pembayarannya dicocokkan secara manual, biasanya dalam 1×24 jam. Nominal tidak pernah ditampilkan.</p>
+    <div class="panel dk-board">
+      <ul class="dk-notes" id="notes" hidden></ul>
+      <p class="dk-also" id="also" hidden></p>
+      <div class="dk-empty" id="empty" hidden>
+        <p id="emptyText"><b>Belum ada pesan di dinding.</b> Jadilah pendukung pertama, atau cukup doakan saja.</p>
+        <a class="savedbtn" href="#pick" id="emptyGo">Dukung sekarang</a>
+      </div>
+      <p class="dk-load" id="wallLoad">Memuat dinding…</p>
+    </div>
+    <p class="dk-fine">Pesan tampil setelah pembayarannya dicocokkan secara manual, biasanya dalam 1×24 jam. Nominal tidak pernah ditampilkan.</p>
   </section>
 </main>
 

@@ -24,6 +24,8 @@ Halaman `public/dukung.html` mengirim setiap dukungan ke Google Sheet lewat skri
 3. Ubah **Status** menjadi **diterima** (tampil di situs jika kolom *Tampilkan* = `ya`) atau **ditolak**.
 4. Dinding di situs ikut diperbarui maksimal 5 menit kemudian (langsung, jika perubahan dilakukan dengan mengedit sel).
 
+Status dibaca longgar: `diterima`, `Diterima`, atau `terima` sama saja. Untuk memastikan Status terbaca, buka `URL-exec?aksi=cek`: hasilnya jumlah baris per status (tanpa data pribadi), misalnya `{"belum dicek":0,"diterima":1,"ditolak":0,"lain":0}`. Kalau ada yang masuk `lain`, berarti isi kolom Status tidak dikenali.
+
 ## Yang tampil di situs
 
 - Hanya baris berstatus **diterima** dan **Tampilkan = ya**.

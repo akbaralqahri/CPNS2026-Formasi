@@ -16,6 +16,17 @@
 
   var st = { amt: 25000, unik: 0, kode: "", payload: "" };
 
+  // Kartu ajakan (assets/ajakan.js) tidak perlu muncul lagi dalam waktu dekat untuk yang sudah
+  // membuka halaman ini, apalagi yang sudah berdonasi.
+  function tundaAjakan(hari) {
+    try {
+      var s = JSON.parse(localStorage.getItem("cf-ajak")) || {};
+      s.next = Math.max(s.next || 0, Date.now() + hari * 864e5);
+      localStorage.setItem("cf-ajak", JSON.stringify(s));
+    } catch (e) {}
+  }
+  tundaAjakan(14);
+
   /* ---------- pilih nominal ---------- */
   var amts = $("#amts"), inp = $("#amt");
   amts.innerHTML = PRESET.map(function (v) {
@@ -132,6 +143,7 @@
         : "Pembayaranmu tetap masuk, tetapi pesannya gagal tercatat. Kirim kode di bawah lewat DM Instagram <a href=\"https://www.instagram.com/ali.akbaralqahri/\" target=\"_blank\" rel=\"noopener\">@ali.akbaralqahri</a> supaya bisa dicatat manual.";
       $("#s3Kode").textContent = st.kode + " · " + rp(st.amt + st.unik);
       step(3);
+      tundaAjakan(90);
       st.kode = ""; // dukungan berikutnya dapat kode baru
     }
     if (!ENDPOINT) { done(false); return; }
@@ -150,26 +162,46 @@
     if (d < 86400 * 30) return Math.floor(d / 86400) + " hari lalu";
     return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
   }
-  function wall(j) {
-    var notes = $("#notes"), also = $("#also"), list = (j && j.daftar) || [];
-    var withMsg = list.filter(function (x) { return x.pesan; }), noMsg = list.filter(function (x) { return !x.pesan; });
-    $("#wallSub").textContent = j && j.jumlah
-      ? j.jumlah.toLocaleString("id-ID") + " orang sudah mendukung situs ini. Terima kasih!"
-      : "Belum ada dukungan yang tercatat. Jadilah yang pertama!";
-    notes.innerHTML = withMsg.map(function (x) {
-      return '<figure class="dk-note"><blockquote>' + esc(x.pesan) + "</blockquote><figcaption><b>" + esc(x.nama) + "</b> · " + lalu(x.waktu) + "</figcaption></figure>";
-    }).join("");
-    notes.hidden = !withMsg.length;
-    also.hidden = !noMsg.length;
-    also.innerHTML = noMsg.length ? (withMsg.length ? "Juga didukung oleh " : "Didukung oleh ") + noMsg.map(function (x) { return "<span>" + esc(x.nama) + "</span>"; }).join("") : "";
+  function warna(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return h % 4;
   }
+  function avatar(nama) {
+    var anon = nama === "Anonim", ch = anon ? "♥" : Array.from(nama)[0].toUpperCase();
+    return '<span class="dk-av c' + (anon ? 0 : warna(nama)) + '" aria-hidden="true">' + esc(ch) + "</span>";
+  }
+  function note(x) {
+    var nama = x.nama || "Anonim";
+    return '<li class="dk-note">' + avatar(nama) + '<div class="dk-nb"><p class="dk-who"><b>' + esc(nama) + "</b>" +
+      (x.waktu ? '<time datetime="' + esc(x.waktu) + '">' + lalu(x.waktu) + "</time>" : "") +
+      '</p><p class="dk-msg">' + esc(x.pesan) + "</p></div></li>";
+  }
+  function wall(j) {
+    var notes = $("#notes"), also = $("#also"), list = (j && j.daftar) || [], n = (j && j.jumlah) || 0;
+    var withMsg = list.filter(function (x) { return x.pesan; }), noMsg = list.filter(function (x) { return !x.pesan; });
+    $("#wallLoad").hidden = true;
+    $("#wallCnt").hidden = !n;
+    $("#wallCnt").textContent = n.toLocaleString("id-ID") + " pendukung";
+    notes.innerHTML = withMsg.map(note).join("");
+    notes.hidden = !withMsg.length;
+    also.innerHTML = noMsg.length ? "<span>" + (withMsg.length ? "Juga didukung oleh" : "Didukung oleh") + "</span>" +
+      noMsg.map(function (x) { return '<b class="dk-chip">' + avatar(x.nama || "Anonim") + esc(x.nama || "Anonim") + "</b>"; }).join("") : "";
+    also.hidden = !noMsg.length;
+    $("#empty").hidden = !!list.length;
+    if (!list.length && n) $("#emptyText").innerHTML = "<b>" + n.toLocaleString("id-ID") + " orang sudah mendukung</b> dan memilih tidak ditampilkan. Terima kasih!";
+  }
+  function wallMsg(t) {
+    $("#wallLoad").textContent = t;
+  }
+  $("#emptyGo").addEventListener("click", function () { setTimeout(function () { inp.focus(); }, 300); });
   window.CFDukung = { wall: wall };
   if (!ENDPOINT) {
-    $("#wallSub").textContent = "Dinding terima kasih segera hadir.";
+    wallMsg("Dinding terima kasih segera hadir.");
   } else {
     fetch(ENDPOINT + "?aksi=dinding")
       .then(function (r) { return r.json(); })
-      .then(wall)
-      .catch(function () { $("#wallSub").textContent = "Dinding terima kasih sedang tidak bisa dimuat."; });
+      .then(function (j) { if (!j || !j.ok) throw new Error("gagal"); wall(j); })
+      .catch(function () { wallMsg("Dinding terima kasih sedang tidak bisa dimuat. Coba muat ulang halaman ini nanti."); });
   }
 })();

@@ -17,6 +17,7 @@ var HEADERS = ["Waktu", "Kode", "Nama", "Pesan", "Nominal", "Kode unik", "Total 
 var COL = { waktu: 1, kode: 2, nama: 3, pesan: 4, nominal: 5, unik: 6, total: 7, tampil: 8, status: 9 };
 var MAKS_PER_MENIT = 20;      // batas kiriman global per menit (penahan spam)
 var CACHE_DINDING = 300;      // detik; dihapus otomatis saat sheet diedit
+var CACHE_KEY = "dinding-v2";
 
 /** Jalankan SEKALI dari editor: membuat sheet, judul kolom, dan pilihan Status. */
 function setup() {
@@ -69,29 +70,61 @@ function doPost(e) {
 
 function doGet(e) {
   var aksi = e && e.parameter && e.parameter.aksi;
+  if (aksi === "cek") return json(cekStatus());
   if (aksi !== "dinding") return json({ ok: true, info: "Cari Formasi · dukungan" });
   var cache = CacheService.getScriptCache();
-  var c = cache.get("dinding");
+  var c = cache.get(CACHE_KEY);
   if (c) return ContentService.createTextOutput(c).setMimeType(ContentService.MimeType.JSON);
 
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
-  var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, HEADERS.length).getValues() : [];
-  var diterima = rows.filter(function (r) { return String(r[COL.status - 1]).trim() === "diterima"; });
+  var diterima = barisData().filter(function (r) { return statusDari(r) === "diterima"; });
   var daftar = diterima
-    .filter(function (r) { return String(r[COL.tampil - 1]).trim() === "ya"; })
-    .sort(function (a, b) { return new Date(b[0]) - new Date(a[0]); })
+    .filter(function (r) { var t = norm(r[COL.tampil - 1]); return t === "ya" || t === "true" || t === "y"; })
+    .sort(function (a, b) { return (waktuMs(b[0]) || 0) - (waktuMs(a[0]) || 0); })
     .slice(0, 120)
     .map(function (r) {
-      return { nama: samarkan(String(r[COL.nama - 1])), pesan: sensor(String(r[COL.pesan - 1])), waktu: new Date(r[0]).toISOString() };
+      var ms = waktuMs(r[0]);
+      return { nama: samarkan(String(r[COL.nama - 1])), pesan: sensor(String(r[COL.pesan - 1])), waktu: ms ? new Date(ms).toISOString() : null };
     });
   var out = JSON.stringify({ ok: true, jumlah: diterima.length, daftar: daftar, diperbarui: new Date().toISOString() });
-  cache.put("dinding", out, CACHE_DINDING);
+  cache.put(CACHE_KEY, out, CACHE_DINDING);
   return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Simple trigger: setiap kali kamu mengubah Status, dinding di situs langsung ikut diperbarui. */
+/** Simple trigger: setiap kali kamu mengedit Sheet, dinding di situs langsung ikut diperbarui. */
 function onEdit() {
-  CacheService.getScriptCache().remove("dinding");
+  CacheService.getScriptCache().removeAll([CACHE_KEY, "dinding"]);
+}
+
+/* ---------- membaca Sheet ---------- */
+
+function barisData() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET);
+  return sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, HEADERS.length).getValues() : [];
+}
+
+// Status dibaca longgar: "Diterima", " diterima ", "terima" semuanya dianggap diterima.
+function statusDari(r) {
+  var s = norm(r[COL.status - 1]);
+  if (s === "diterima" || s === "terima" || s === "ok") return "diterima";
+  if (s === "ditolak" || s === "tolak") return "ditolak";
+  if (s === "" || s === "belum dicek" || s === "belum") return "belum dicek";
+  return "lain";
+}
+
+// ?aksi=cek -> jumlah baris per status (tanpa data pribadi), untuk memastikan Status terbaca.
+function cekStatus() {
+  var n = { "belum dicek": 0, diterima: 0, ditolak: 0, lain: 0 };
+  barisData().forEach(function (r) { n[statusDari(r)]++; });
+  return { ok: true, status: n };
+}
+
+function norm(v) {
+  return String(v == null ? "" : v).replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+function waktuMs(v) {
+  var ms = v instanceof Date ? v.getTime() : new Date(v).getTime();
+  return isNaN(ms) ? 0 : ms;
 }
 
 /* ---------- bantuan ---------- */

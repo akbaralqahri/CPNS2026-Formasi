@@ -621,3 +621,26 @@ input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-i
 .jbars b { text-align: right; font-family: var(--font-mono); font-weight: 600; }
 @media (max-width: 760px) { .fextra { display: none; } .fs-tag { display: inline-block; } }
 
+/* ---------- kartu ajakan dukungan (assets/ajakan.js) ---------- */
+.ajak { position: fixed; z-index: 55; right: 20px; bottom: 20px; width: min(360px, calc(100vw - 24px)); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22); padding: 16px 16px 14px; transform: translateY(18px); opacity: 0; transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease; }
+.ajak.on { transform: none; opacity: 1; }
+.ajak-x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; }
+.ajak-x:hover { background: var(--sunken); color: var(--ink); }
+.ajak-k { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.ajak-i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11px; letter-spacing: 0; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.ajak h2 { margin: 0 30px 6px 0; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+.ajak p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.ajak .ajak-s { margin-top: 6px; }
+.ajak-f { display: flex; gap: 8px; margin-top: 14px; }
+.ajak-f > * { flex: 1 1 0; justify-content: center; text-align: center; padding: 10px 10px; font-size: 13.5px; border-radius: 10px; }
+.ajak-doa { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.ajak-doa:hover { border-color: var(--accent); color: var(--accent); }
+.ajak .ajak-ty { display: flex; gap: 10px; align-items: flex-start; padding: 4px 30px 4px 0; font-size: 14px; }
+.ajak .ajak-ty b { color: var(--ink); }
+body.has-cmpbar .ajak { bottom: 88px; }
+@media (max-width: 560px) {
+  .ajak { left: 12px; right: 12px; width: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .ajak { transition: none; } }
+/* HP sempit: header cukup Statistik + Tersimpan; Dukung tetap ada di footer dan kartu ajakan */
+@media (max-width: 520px) { .hmeta .dukbtn { display: none; } }
