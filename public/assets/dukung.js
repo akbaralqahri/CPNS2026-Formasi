@@ -4,7 +4,7 @@
   "use strict";
 
   // URL aplikasi web Apps Script (berakhiran /exec). Kosong = pencatatan & dinding nonaktif.
-  var ENDPOINT = "";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbw_NS7n_ZU3NDbQFzmez0l8t0VQljA7mGMOyPqCCSDzGS-10tPBOWbPc_fWOz435zuenw/exec";
   // Payload QRIS statis (dibaca dari QR merchant). Jangan diubah tangan: ada CRC di akhir.
   var QRIS = "00020101021126610014COM.GO-JEK.WWW01189360091438645969950210G8645969950303UMI51440014ID.CO.QRIS.WWW0215ID10265362706670303UMI5204899953033605802ID5925MUHAMMAD ALI AKBAR AL - Q6007BANDUNG61054028862070703A0163047240";
   var PRESET = [5000, 10000, 25000, 50000, 100000];
