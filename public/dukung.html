@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id" data-style="space">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="@ali.akbaralqahri">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dukung · Cari Formasi CASN 2026</title>
+<meta name="description" content="Cari Formasi gratis dan dibuat secara pribadi. Kalau situs ini membantumu, kamu bisa mendukung pembuatnya lewat QRIS, dengan nominal bebas.">
+<link rel="canonical" href="https://akbaralqahri.github.io/CPNS2026-Formasi/dukung.html">
+<meta name="theme-color" content="#120B0A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FBF6F2" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+/* Apply the saved light/dark choice before first paint (theme is always Sunset Signal). */
+(function () {
+  var r = document.documentElement, m = null;
+  window.__cfHostTheme = r.getAttribute("data-theme");
+  try { m = localStorage.getItem("cf-theme"); } catch (e) {}
+  if (m === "light" || m === "dark") r.setAttribute("data-theme", m);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/dukung.css">
+<script src="assets/qris.js" defer></script>
+<script src="assets/dukung.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><a href="./" aria-label="Cari Formasi, kembali ke pencarian"><img class="mark" src="brand.svg" alt="" width="34" height="34"></a><span class="bn"><a class="home" href="./"><b>Cari Formasi <i class="badge">CASN 2026</i></b></a><small class="by">oleh <a href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener">@ali.akbaralqahri</a></small></span></div>
+    <div class="hmeta"><a class="savedbtn" href="./">← Cari formasi</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero dk-hero">
+    <div class="wrap dk-grid">
+      <div class="dk-intro">
+        <div class="eyebrow">Dukung Cari Formasi</div>
+        <h1>Situs ini gratis. <span class="hl">Kalau membantumu,</span> dukung pembuatnya.</h1>
+        <p class="lede">Cari Formasi dibuat dan dirawat sendiri: memperbarui data SSCASN, memasukkan rilis pelamar BKN, dan menambah fitur. Dukunganmu sukarela dan tidak membuka fitur apa pun. Semua tetap gratis untuk semua orang.</p>
+        <ul class="dk-how">
+          <li><b>1</b><span>Pilih nominal</span></li>
+          <li><b>2</b><span>Tulis nama &amp; pesan</span></li>
+          <li><b>3</b><span>Scan QRIS</span></li>
+        </ul>
+      </div>
+
+      <form class="panel dk-pick" id="pick" novalidate>
+        <h2>Pilih nominal</h2>
+        <div class="dk-amts" id="amts" role="group" aria-label="Nominal cepat"></div>
+        <label class="flabel" for="amt">Atau ketik nominal sendiri</label>
+        <div class="dk-in">
+          <span>Rp</span>
+          <input id="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 15.000" aria-describedby="amtHint">
+        </div>
+        <p class="dk-hint" id="amtHint">Minimal Rp1.000, maksimal Rp10.000.000.</p>
+        <button type="submit" class="cta dk-go" id="go">Lanjut</button>
+        <p class="dk-pay">Bisa dibayar dengan semua aplikasi berlogo QRIS: GoPay, OVO, DANA, ShopeePay, LinkAja, dan m-banking.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap dk-wall" id="dinding" aria-labelledby="wallTitle">
+    <div class="dk-wh">
+      <div>
+        <h2 id="wallTitle">Dinding terima kasih</h2>
+        <p id="wallSub">Memuat…</p>
+      </div>
+    </div>
+    <div class="dk-notes" id="notes"></div>
+    <p class="dk-also" id="also" hidden></p>
+    <p class="dk-fine">Nama disamarkan dan pesan tampil setelah pembayarannya dicocokkan secara manual, biasanya dalam 1×24 jam. Nominal tidak pernah ditampilkan.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sumber: daftar formasi publik di <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">sscasn.bkn.go.id</a>. Situs ini tidak berafiliasi dengan BKN.</span>
+    <nav class="flinks" aria-label="Tautan bawah"><a href="./">Cari formasi</a><a href="statistik.html">Statistik</a><a href="tentang.html">Tentang &amp; cara kerja</a></nav>
+    <p class="copy">© 2026 Cari Formasi · Dibuat oleh <a href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener"><b>@ali.akbaralqahri</b></a></p>
+  </div>
+</footer>
+
+<dialog id="dk" class="welcome dkdlg" aria-labelledby="dkTitle">
+  <!-- langkah 1: nama & pesan -->
+  <form class="wbox" id="s1" novalidate>
+    <div class="dk-top">
+      <p class="weyebrow">Langkah 2 dari 3</p>
+      <button type="button" class="dk-x" data-close aria-label="Tutup">✕</button>
+    </div>
+    <h2 id="dkTitle" class="dk-h">Dukungan <span id="s1Amt">Rp0</span></h2>
+    <div class="pf">
+      <label class="flabel" for="nama">Nama</label>
+      <input class="ctl" id="nama" maxlength="40" autocomplete="name" placeholder="Kosongkan untuk tampil sebagai Anonim">
+    </div>
+    <div class="pf">
+      <label class="flabel" for="pesan">Pesan <small>(opsional)</small></label>
+      <textarea class="ctl dk-ta" id="pesan" maxlength="280" rows="3" placeholder="mis. Makasih, jadi nemu formasi yang linier!"></textarea>
+      <span class="dk-count" id="cnt">0/280</span>
+    </div>
+    <label class="dk-chk"><input type="checkbox" id="tampil" checked><span>Tampilkan di dinding terima kasih <small>(nama disamarkan, mis. <b>M***d A*i</b>)</small></span></label>
+    <div class="dk-hp" aria-hidden="true"><label>Situs <input id="situs" tabindex="-1" autocomplete="off"></label></div>
+    <div class="wf pfoot">
+      <button type="button" class="reset" data-close>Batal</button>
+      <button type="submit" class="cta">Tampilkan QRIS</button>
+    </div>
+  </form>
+
+  <!-- langkah 2: QRIS -->
+  <div class="wbox" id="s2" hidden>
+    <div class="dk-top">
+      <p class="weyebrow">Langkah 3 dari 3 · <span id="s2Kode"></span></p>
+      <button type="button" class="dk-x" data-close aria-label="Tutup">✕</button>
+    </div>
+    <div class="dk-qr">
+      <div class="dk-code" id="qr"></div>
+      <div class="dk-qi">
+        <span class="dk-lbl">Total bayar</span>
+        <b class="dk-total" id="s2Total">Rp0</b>
+        <span class="dk-unik" id="s2Unik"></span>
+        <span class="dk-merchant">MUHAMMAD ALI AKBAR AL - QAHRI<br><small>NMID ID1026536270667</small></span>
+        <button type="button" class="savedbtn" id="dl">Unduh QR</button>
+      </div>
+    </div>
+    <ol class="dk-steps">
+      <li>Buka GoPay, OVO, DANA, ShopeePay, atau m-banking, lalu pilih <b>Scan QRIS</b>.</li>
+      <li>Membuka situs ini di HP? Tekan <b>Unduh QR</b>, lalu di aplikasimu pilih ambil gambar dari galeri.</li>
+      <li>Pastikan nominal yang muncul <b id="s2Again">Rp0</b>, lalu bayar.</li>
+    </ol>
+    <details class="dk-alt">
+      <summary>QR tidak terbaca atau nominal tidak muncul?</summary>
+      <p>Pakai QRIS biasa di bawah ini, lalu ketik nominal <b id="s2Manual">Rp0</b> secara manual.</p>
+      <div class="dk-code sm" id="qrStatic"></div>
+    </details>
+    <div class="wf pfoot">
+      <button type="button" class="reset" id="back">← Ubah pesan</button>
+      <button type="button" class="cta" id="paid">Saya sudah bayar</button>
+    </div>
+  </div>
+
+  <!-- langkah 3: terima kasih -->
+  <div class="wbox dk-done" id="s3" hidden>
+    <div class="dk-heart" aria-hidden="true">♥</div>
+    <h2 id="s3Title">Terima kasih!</h2>
+    <p id="s3Text" class="wlead"></p>
+    <p class="dk-ref">Kode dukungan: <b id="s3Kode"></b></p>
+    <div class="wf"><button type="button" class="cta" data-close>Tutup</button></div>
+  </div>
+</dialog>
+</body>
+</html>
