@@ -2,7 +2,7 @@
 
 Situs tidak resmi untuk mencari formasi CASN 2026 berdasarkan jurusan. Ketik program studi, lalu lihat semua formasi yang bisa dilamar dari CASN Nasional, Sekolah Rakyat, dan Guru Agama Sekolah Rakyat, lengkap dengan lokasi, gaji, dan syarat dokumen.
 
-Situs: https://akbaralqahri.github.io/CPNS2026-Formasi/
+Situs: https://cpns2026-formasi.vercel.app/
 
 Data diambil dari daftar formasi publik [SSCASN](https://sscasn.bkn.go.id/daftar-formasi/). Situs ini tidak berafiliasi dengan BKN.
 

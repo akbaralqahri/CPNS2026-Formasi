@@ -6,18 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cari Formasi CASN 2026 · Formasi sesuai jurusanmu</title>
 <meta name="description" content="Ketik jurusanmu dan lihat semua formasi CASN 2026 yang bisa kamu lamar: CASN Nasional, Sekolah Rakyat, dan Guru Agama Sekolah Rakyat, lengkap dengan lokasi, gaji, dan syarat dokumen. Situs tidak resmi, data dari SSCASN.">
-<link rel="canonical" href="https://akbaralqahri.github.io/CPNS2026-Formasi/">
+<link rel="canonical" href="https://cpns2026-formasi.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Cari Formasi CASN 2026">
 <meta property="og:description" content="Ketik jurusanmu, lihat semua formasi CASN 2026 yang bisa kamu lamar beserta lokasi, gaji, dan syarat dokumennya.">
-<meta property="og:url" content="https://akbaralqahri.github.io/CPNS2026-Formasi/">
-<meta property="og:image" content="https://akbaralqahri.github.io/CPNS2026-Formasi/og.png">
+<meta property="og:url" content="https://cpns2026-formasi.vercel.app/">
+<meta property="og:image" content="https://cpns2026-formasi.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Cari Formasi dan tulisan: Jurusanmu bisa daftar ke formasi mana saja?">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://akbaralqahri.github.io/CPNS2026-Formasi/og.png">
+<meta name="twitter:image" content="https://cpns2026-formasi.vercel.app/og.png">
 <meta name="theme-color" content="#120B0A" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FBF6F2" media="(prefers-color-scheme: light)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
-<script src="assets/ajakan.js" defer></script>
+<script src="assets/situs.js" defer></script>
 <script src="assets/app.js" defer></script>
 </head>
 <body>
@@ -209,8 +209,12 @@
     <ul class="wlist">
       <li><svg class="i"><use href="#i-info"/></svg><span><b>Tidak berafiliasi dengan BKN</b> maupun instansi mana pun. Pendaftaran hanya dilakukan di <a href="https://sscasn.bkn.go.id/" target="_blank" rel="noopener">sscasn.bkn.go.id</a>.</span></li>
       <li><svg class="i"><use href="#i-cal"/></svg><span><b>Data diambil otomatis dari SSCASN</b> setiap 6 jam, jadi bisa terlambat atau keliru. Selalu cek pengumuman resmi instansi sebelum mendaftar.</span></li>
-      <li><svg class="i"><use href="#i-check"/></svg><span><b>Gratis dan tanpa akun.</b> Situs ini tidak pernah meminta biaya, kata sandi, atau data pribadi. Waspadai pihak yang mengatasnamakan situs ini.</span></li>
+      <li><svg class="i"><use href="#i-check"/></svg><span><b>Gratis dan tanpa akun.</b> Situs ini tidak memungut biaya dan tidak pernah meminta kata sandi atau data pribadi. Waspadai pihak yang mengatasnamakan situs ini.</span></li>
     </ul>
+    <div class="wdukung">
+      <span class="wd-i" aria-hidden="true">♥</span>
+      <p><b>Bayarnya cukup dengan doa.</b> Ada rezeki lebih? Kamu juga bisa <a href="dukung.html" data-dukung>dukung pembuatnya lewat QRIS</a>, sukarela.</p>
+    </div>
     <div class="wcontact">
       <span>Ada pertanyaan, data yang salah, atau masukan? Hubungi pembuatnya:</span>
       <a class="igbtn" href="https://www.instagram.com/ali.akbaralqahri/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>@ali.akbaralqahri</a>
@@ -260,5 +264,12 @@
   </form>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<nav class="tabbar" aria-label="Menu utama">
+  <a href="./" data-tab="cari" aria-current="page"><span class="tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Cari</a>
+  <a href="statistik.html" data-tab="statistik"><span class="tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Statistik</a>
+  <a href="./?jalur=tersimpan" data-tab="tersimpan" id="tabSaved"><span class="tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8Z"/></svg><b class="tb-n" id="tabSavedN" hidden>0</b></span>Tersimpan</a>
+  <a href="dukung.html" data-tab="dukung"><span class="tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></span>Dukung</a>
+  <a href="tentang.html" data-tab="tentang"><span class="tb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>Tentang</a>
+</nav>
 </body>
 </html>

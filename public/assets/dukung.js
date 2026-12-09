@@ -16,16 +16,14 @@
 
   var st = { amt: 25000, unik: 0, kode: "", payload: "" };
 
-  // Kartu ajakan (assets/ajakan.js) tidak perlu muncul lagi dalam waktu dekat untuk yang sudah
-  // membuka halaman ini, apalagi yang sudah berdonasi.
+  // Popup dukungan (assets/situs.js) tidak perlu muncul lagi untuk yang sudah berdonasi.
   function tundaAjakan(hari) {
     try {
-      var s = JSON.parse(localStorage.getItem("cf-ajak")) || {};
+      var s = JSON.parse(localStorage.getItem("cf-dukung")) || {};
       s.next = Math.max(s.next || 0, Date.now() + hari * 864e5);
-      localStorage.setItem("cf-ajak", JSON.stringify(s));
+      localStorage.setItem("cf-dukung", JSON.stringify(s));
     } catch (e) {}
   }
-  tundaAjakan(14);
 
   /* ---------- pilih nominal ---------- */
   var amts = $("#amts"), inp = $("#amt");
