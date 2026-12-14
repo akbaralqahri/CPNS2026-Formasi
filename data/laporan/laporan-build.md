@@ -3,7 +3,7 @@
 - Data diambil: 2026-12-14T04:29:49+07:00
 - Data terakhir berubah: 2026-12-09T18:17:03+07:00
 - Total: **30.695 formasi**, **151.465 kebutuhan**, 24 instansi, 4.467 nama pendidikan
-- Pelamar (rilis BKN): 1.170.816 pelamar, 539.239 submit, per 2026-12-11T12:30:00+07:00
+- Pelamar (rilis BKN): 1.344.547 pelamar, 654.546 submit, per 2026-12-13T15:00:00+07:00
 
 ## Per jalur
 
