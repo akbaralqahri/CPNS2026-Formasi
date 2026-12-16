@@ -36,6 +36,10 @@
 .fn { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 78ch; }
 .fn.note { margin-top: 12px; }
 .fn:empty { display: none; }
+.catat { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; background: var(--accent-soft); border-radius: 12px; padding: 11px 13px; margin: 4px 0 14px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.catat p { margin: 0; max-width: 92ch; }
+.catat b { color: var(--ink); }
+.catat svg { width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
 
 /* ranked rows: no | logo | name | bar | value (bar drops under the name on phones) */
 .rk { list-style: none; margin: 0; padding: 0; }
