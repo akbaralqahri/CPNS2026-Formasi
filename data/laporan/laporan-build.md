@@ -1,7 +1,7 @@
 # Laporan build data formasi
 
-- Data diambil: 2026-12-21T12:36:05+07:00
-- Data terakhir berubah: 2026-12-09T18:17:03+07:00
+- Data diambil: 2026-12-21T22:12:14+07:00
+- Data terakhir berubah: 2026-12-21T22:12:14+07:00
 - Total: **30.695 formasi**, **151.465 kebutuhan**, 24 instansi, 4.467 nama pendidikan
 - Pelamar (rilis BKN): 3.217.145 pelamar, 2.577.727 submit, per 2026-12-21T08:00:00+07:00
 
@@ -18,29 +18,29 @@
 | Jalur | Instansi | Pendaftaran | Tautan pengumuman |
 |---|---|---|---|
 | Seleksi CASN Guru Agama Sekolah Rakyat 2026 | Kementerian Sosial | 2026-10-09 s.d. 2026-10-15 | https://bit.ly/3TJNXvM |
-| Seleksi CASN Nasional 2026 | Badan Gizi Nasional | 2026-11-27 s.d. 2026-12-21 | https://www.bgn.go.id/news/pengumuman/pengumuman-seleksi-cpns-badan-gizi-nasional-tahun-anggaran-2026 |
-| Seleksi CASN Nasional 2026 | Badan Intelijen Negara | 2026-11-27 s.d. 2026-12-21 | https://www.bin.go.id/ |
-| Seleksi CASN Nasional 2026 | Badan Pemeriksa Keuangan | 2026-11-27 s.d. 2026-12-21 | https://rekrutmen-asn.bpk.go.id/ |
-| Seleksi CASN Nasional 2026 | Badan Pengawasan Keuangan dan Pembangunan | 2026-11-27 s.d. 2026-12-21 | https://rekrutmen.bpkp.go.id |
-| Seleksi CASN Nasional 2026 | Badan Pusat Statistik | 2026-11-27 s.d. 2026-12-21 | https://casn.bps.go.id/ |
-| Seleksi CASN Nasional 2026 | Badan Siber dan Sandi Negara | 2026-11-27 s.d. 2026-12-21 | https://www.bssn.go.id/cpns-bssn-2026/ |
-| Seleksi CASN Nasional 2026 | Kejaksaan Republik Indonesia | 2026-11-27 s.d. 2026-12-21 | https://rekrutmen.kejaksaan.go.id/ |
-| Seleksi CASN Nasional 2026 | Kementerian Agama | 2026-11-27 s.d. 2026-12-21 | https://kemenag.go.id/informasi/pengumuman-pengadaan-calon-pegawai-negeri-sipil-kementerian-agama-republik-indonesia-tahun-anggaran-2026 |
-| Seleksi CASN Nasional 2026 | Kementerian Hak Asasi Manusia | 2026-11-27 s.d. 2026-12-21 | https://s.kemenham.go.id/seleksi-cpns-2026 |
-| Seleksi CASN Nasional 2026 | Kementerian Hukum | 2026-11-27 s.d. 2026-12-21 | https://casn.kemenkum.go.id/download/1 |
-| Seleksi CASN Nasional 2026 | Kementerian Imigrasi dan Pemasyarakatan | 2026-11-27 s.d. 2026-12-21 | https://seleksicasn.kemenimipas.go.id/pengumuman/seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-imigrasi-dan-pemasyarakatan-tahun-anggaran-2026 |
-| Seleksi CASN Nasional 2026 | Kementerian Kehutanan | 2026-11-27 s.d. 2026-12-21 | - |
-| Seleksi CASN Nasional 2026 | Kementerian Kelautan dan Perikanan | 2026-11-27 s.d. 2026-12-21 | https://sdmao.kkp.go.id/ |
-| Seleksi CASN Nasional 2026 | Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional | 2026-11-27 s.d. 2026-12-21 | https://drive.google.com/drive/folders/1h8uxuCdjRXsDqtqodFoHwDGUXQcRk3ui |
-| Seleksi CASN Nasional 2026 | Kementerian Kesehatan | 2026-11-27 s.d. 2026-12-21 | https://casn.kemkes.go.id |
-| Seleksi CASN Nasional 2026 | Kementerian Keuangan | 2026-11-27 s.d. 2026-12-21 | https://drive.google.com/file/d/1pqq78ZZaKxGykY60JTEuNGXG6ciCBImn/view?usp=sharing |
-| Seleksi CASN Nasional 2026 | Kementerian Koperasi | 2026-11-27 s.d. 2026-12-21 | https://kop.go.id/pengumuman-cpns2026 |
-| Seleksi CASN Nasional 2026 | Kementerian Luar Negeri | 2026-11-27 s.d. 2026-12-21 | https://e-casn.kemlu.go.id/ |
-| Seleksi CASN Nasional 2026 | Kementerian Pendidikan Dasar dan Menengah | 2026-11-27 s.d. 2026-12-21 | https://casn.kemendikdasmen.go.id/ |
-| Seleksi CASN Nasional 2026 | Kementerian Pendidikan Tinggi, Sains, dan Teknologi | 2026-11-27 s.d. 2026-12-21 | https://osdm.kemdiktisaintek.go.id/pengadaan |
-| Seleksi CASN Nasional 2026 | Kementerian Pertanian | 2026-11-27 s.d. 2026-12-21 | https://casn.pertanian.go.id/2026/pengumuman/pengumuman-seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-pertanian-republik-indonesia-tahun-anggaran-2026 |
-| Seleksi CASN Nasional 2026 | Kepolisian Negara | 2026-11-27 s.d. 2026-12-21 | https://drive.google.com/drive/folders/1yAzAmppXB4_e5RJSfW8aWE8ih-iSUCFO?usp=sharing |
-| Seleksi CASN Nasional 2026 | Mahkamah Agung RI | 2026-11-27 s.d. 2026-12-21 | https://www.mahkamahagung.go.id/media/15383 |
+| Seleksi CASN Nasional 2026 | Badan Gizi Nasional | 2026-11-27 s.d. 2026-12-27 | https://www.bgn.go.id/news/pengumuman/pengumuman-seleksi-cpns-badan-gizi-nasional-tahun-anggaran-2026 |
+| Seleksi CASN Nasional 2026 | Badan Intelijen Negara | 2026-11-27 s.d. 2026-12-27 | https://www.bin.go.id/ |
+| Seleksi CASN Nasional 2026 | Badan Pemeriksa Keuangan | 2026-11-27 s.d. 2026-12-27 | https://rekrutmen-asn.bpk.go.id/ |
+| Seleksi CASN Nasional 2026 | Badan Pengawasan Keuangan dan Pembangunan | 2026-11-27 s.d. 2026-12-27 | https://rekrutmen.bpkp.go.id |
+| Seleksi CASN Nasional 2026 | Badan Pusat Statistik | 2026-11-27 s.d. 2026-12-27 | https://casn.bps.go.id/ |
+| Seleksi CASN Nasional 2026 | Badan Siber dan Sandi Negara | 2026-11-27 s.d. 2026-12-27 | https://www.bssn.go.id/cpns-bssn-2026/ |
+| Seleksi CASN Nasional 2026 | Kejaksaan Republik Indonesia | 2026-11-27 s.d. 2026-12-27 | https://rekrutmen.kejaksaan.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Agama | 2026-11-27 s.d. 2026-12-27 | https://kemenag.go.id/informasi/pengumuman-pengadaan-calon-pegawai-negeri-sipil-kementerian-agama-republik-indonesia-tahun-anggaran-2026 |
+| Seleksi CASN Nasional 2026 | Kementerian Hak Asasi Manusia | 2026-11-27 s.d. 2026-12-27 | https://s.kemenham.go.id/seleksi-cpns-2026 |
+| Seleksi CASN Nasional 2026 | Kementerian Hukum | 2026-11-27 s.d. 2026-12-27 | https://casn.kemenkum.go.id/download/1 |
+| Seleksi CASN Nasional 2026 | Kementerian Imigrasi dan Pemasyarakatan | 2026-11-27 s.d. 2026-12-27 | https://seleksicasn.kemenimipas.go.id/pengumuman/seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-imigrasi-dan-pemasyarakatan-tahun-anggaran-2026 |
+| Seleksi CASN Nasional 2026 | Kementerian Kehutanan | 2026-11-27 s.d. 2026-12-27 | - |
+| Seleksi CASN Nasional 2026 | Kementerian Kelautan dan Perikanan | 2026-11-27 s.d. 2026-12-27 | https://sdmao.kkp.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional | 2026-11-27 s.d. 2026-12-27 | https://drive.google.com/drive/folders/1h8uxuCdjRXsDqtqodFoHwDGUXQcRk3ui |
+| Seleksi CASN Nasional 2026 | Kementerian Kesehatan | 2026-11-27 s.d. 2026-12-27 | https://casn.kemkes.go.id |
+| Seleksi CASN Nasional 2026 | Kementerian Keuangan | 2026-11-27 s.d. 2026-12-27 | https://drive.google.com/file/d/1pqq78ZZaKxGykY60JTEuNGXG6ciCBImn/view?usp=sharing |
+| Seleksi CASN Nasional 2026 | Kementerian Koperasi | 2026-11-27 s.d. 2026-12-27 | https://kop.go.id/pengumuman-cpns2026 |
+| Seleksi CASN Nasional 2026 | Kementerian Luar Negeri | 2026-11-27 s.d. 2026-12-27 | https://e-casn.kemlu.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Pendidikan Dasar dan Menengah | 2026-11-27 s.d. 2026-12-27 | https://casn.kemendikdasmen.go.id/ |
+| Seleksi CASN Nasional 2026 | Kementerian Pendidikan Tinggi, Sains, dan Teknologi | 2026-11-27 s.d. 2026-12-27 | https://osdm.kemdiktisaintek.go.id/pengadaan |
+| Seleksi CASN Nasional 2026 | Kementerian Pertanian | 2026-11-27 s.d. 2026-12-27 | https://casn.pertanian.go.id/2026/pengumuman/pengumuman-seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-pertanian-republik-indonesia-tahun-anggaran-2026 |
+| Seleksi CASN Nasional 2026 | Kepolisian Negara | 2026-11-27 s.d. 2026-12-27 | https://drive.google.com/drive/folders/1yAzAmppXB4_e5RJSfW8aWE8ih-iSUCFO?usp=sharing |
+| Seleksi CASN Nasional 2026 | Mahkamah Agung RI | 2026-11-27 s.d. 2026-12-27 | https://www.mahkamahagung.go.id/media/15383 |
 | Seleksi CASN Sekolah Rakyat 2026 | Kementerian Sosial | 2026-06-08 s.d. 2026-06-14 | https://s.kemensos.go.id/1dt6 |
 | Seleksi CASN Sekolah Rakyat 2026 | Kementerian Sosial | 2026-06-08 s.d. 2026-06-14 | https://s.kemensos.go.id/1e6o |
 
