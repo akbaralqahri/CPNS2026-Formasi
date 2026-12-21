@@ -1,6 +1,6 @@
 # Laporan build data formasi
 
-- Data diambil: 2026-12-21T04:34:35+07:00
+- Data diambil: 2026-12-21T12:36:05+07:00
 - Data terakhir berubah: 2026-12-09T18:17:03+07:00
 - Total: **30.695 formasi**, **151.465 kebutuhan**, 24 instansi, 4.467 nama pendidikan
 - Pelamar (rilis BKN): 3.217.145 pelamar, 2.577.727 submit, per 2026-12-21T08:00:00+07:00
